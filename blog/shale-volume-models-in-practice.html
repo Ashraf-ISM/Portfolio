@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shale-Volume Models (Larionov, Steiber, Clavier) | Md Ashraf</title>
+  <meta name="description"
+    content="Linear, Larionov, Steiber, and Clavier applied to one gamma ray log moved net pay by 14%. Learn which Vshale model to choose and how to pick sand/shale lines.">
+  <meta name="author" content="Md Ashraf Ali">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://ash-geophysics.netlify.app/blog/shale-volume-models-in-practice.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Md Ashraf Ali — Applied Geophysicist">
+  <meta property="og:url" content="https://ash-geophysics.netlify.app/blog/shale-volume-models-in-practice.html">
+  <meta property="og:title" content="Four Shale-Volume Models, One Gamma Ray Log">
+  <meta property="og:description"
+    content="The same GR curve, four transforms, a 14% swing in net pay. When each shale-volume model earns its place.">
+  <meta property="og:image" content="https://ash-geophysics.netlify.app/assets/img/social-preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Md Ashraf Ali — Applied Geophysicist, IIT (ISM) Dhanbad">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Four Shale-Volume Models, One Gamma Ray Log">
+  <meta name="twitter:description"
+    content="The same GR curve, four transforms, a 14% swing in net pay. When each shale-volume model earns its place.">
+  <meta name="twitter:image" content="https://ash-geophysics.netlify.app/assets/img/social-preview.png">
+  <link rel="icon" href="/assets/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/icons/apple-touch-icon.png">
+  <meta name="theme-color" content="#0d7377">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/content.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        "headline": "Four shale-volume models, one gamma ray log",
+        "description": "Linear, Larionov, Steiber and Clavier applied to the same GR curve move net pay by 14%.",
+        "image": "https://ash-geophysics.netlify.app/assets/img/social-preview.png",
+        "datePublished": "2026-09-29",
+        "dateModified": "2026-11-29",
+        "author": { "@type": "Person", "@id": "https://ash-geophysics.netlify.app/#person", "name": "Md Ashraf Ali" },
+        "publisher": { "@type": "Person", "@id": "https://ash-geophysics.netlify.app/#person", "name": "Md Ashraf Ali" },
+        "mainEntityOfPage": "https://ash-geophysics.netlify.app/blog/shale-volume-models-in-practice.html",
+        "keywords": "petrophysics, shale volume, Larionov, Steiber, Clavier, gamma ray, formation evaluation, well log analysis"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Portfolio", "item": "https://ash-geophysics.netlify.app/" },
+          { "@type": "ListItem", "position": 2, "name": "Writing", "item": "https://ash-geophysics.netlify.app/blog/" },
+          { "@type": "ListItem", "position": 3, "name": "Four shale-volume models", "item": "https://ash-geophysics.netlify.app/blog/shale-volume-models-in-practice.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="progress" id="progress"></div>
+
+  <header class="doc-header">
+    <div class="doc-header-inner">
+      <a class="doc-brand" href="/">Md Ashraf <span>Ali</span></a>
+      <nav class="doc-nav" aria-label="Site">
+        <a href="/blog/">Writing</a>
+        <a href="/demo/log-analysis-lab.html">Log Lab</a>
+        <a href="/petrophysics_gui.html">PetroARX</a>
+        <a href="/" class="home">← Portfolio</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="article-wrap">
+      <div class="doc-hero">
+        <p class="eyebrow">Petrophysics</p>
+        <h1>Four shale-volume models, one gamma ray log</h1>
+        <p class="standfirst">
+          The transform you pick off the dropdown moves net pay by more than most people expect — and it is
+          almost never the parameter worth arguing about.
+        </p>
+        <div class="doc-meta">
+          <span>29 September 2026</span><span class="dot">·</span>
+          <span>7 min read</span><span class="dot">·</span>
+          <span class="tag">Formation evaluation</span>
+          <span class="tag amber">Well logs</span>
+        </div>
+      </div>
+
+      <article>
+        <p>
+          Every shale-volume calculation starts in the same place. You normalise the gamma ray curve between
+          a clean-sand value and a shale value to get the gamma ray index:
+        </p>
+
+        <div class="eq">
+          I<sub>GR</sub> = (GR − GR<sub>clean</sub>) / (GR<sub>shale</sub> − GR<sub>clean</sub>)
+          <span class="where">Clamped to 0–1. Everything after this is a choice about how to read that number.</span>
+        </div>
+
+        <p>
+          The simplest choice is to treat I<sub>GR</sub> as the shale fraction directly. That is the linear
+          model, and it is wrong in a specific, predictable direction: it overestimates shale. Gamma ray does
+          not measure clay. It measures natural radioactivity, and in a clastic sequence that comes from
+          potassium feldspar, micas, glauconite, zircon and monazite heavy-mineral placers as much as from
+          illite and smectite. A clean arkosic sand full of K-feldspar can read 60 API without containing
+          meaningful clay.
+        </p>
+
+        <p>
+          The non-linear transforms all exist to bend that relationship back toward reality. Three of them
+          are worth knowing.
+        </p>
+
+        <h2>The transforms</h2>
+
+        <div class="eq">
+          Linear &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; V<sub>sh</sub> = I<sub>GR</sub><br>
+          Larionov (Tertiary) &nbsp; V<sub>sh</sub> = 0.083 · (2<sup>3.7·I<sub>GR</sub></sup> − 1)<br>
+          Larionov (older) &nbsp;&nbsp;&nbsp; V<sub>sh</sub> = 0.33 · (2<sup>2·I<sub>GR</sub></sup> − 1)<br>
+          Steiber &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; V<sub>sh</sub> = I<sub>GR</sub> / (3 − 2·I<sub>GR</sub>)<br>
+          Clavier &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; V<sub>sh</sub> = 1.7 − √(3.38 − (I<sub>GR</sub> + 0.7)²)
+        </div>
+
+        <p>
+          Larionov split his correction in two because unconsolidated Tertiary rocks and consolidated older
+          rocks hold clay differently — the Tertiary form is far more aggressive, pulling a mid-range
+          I<sub>GR</sub> of 0.5 down to a V<sub>sh</sub> of about 0.22. The older-rock form leaves the same
+          reading at 0.33. Steiber sits just above the Tertiary curve, and Clavier lands between Steiber and
+          Larionov-older — not, as is often assumed, close to linear.
+        </p>
+
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr><th>I<sub>GR</sub></th><th>Linear</th><th>Larionov older</th><th>Clavier</th><th>Steiber</th><th>Larionov Tertiary</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="num">0.2</td><td class="num">0.200</td><td class="num">0.105</td><td class="num">0.097</td><td class="num">0.077</td><td class="num">0.056</td></tr>
+              <tr><td class="num">0.4</td><td class="num">0.400</td><td class="num">0.245</td><td class="num">0.227</td><td class="num">0.182</td><td class="num">0.149</td></tr>
+              <tr><td class="num">0.6</td><td class="num">0.600</td><td class="num">0.428</td><td class="num">0.400</td><td class="num">0.333</td><td class="num">0.304</td></tr>
+              <tr><td class="num">0.8</td><td class="num">0.800</td><td class="num">0.670</td><td class="num">0.637</td><td class="num">0.571</td><td class="num">0.563</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>
+          Read the bottom-left against the bottom-right of that table. At the same gamma ray reading, linear
+          says the rock is 80% shale and Larionov-Tertiary says 56%. That gap is the whole argument.
+        </p>
+
+        <h2>What it costs you</h2>
+
+        <p>
+          Abstract percentages are easy to shrug at, so here is the same question asked as net pay. I built
+          an <a href="/demo/log-analysis-lab.html">interactive log lab</a> on this site — a modelled
+          sand-shale sequence with a full formation-evaluation chain running live in the browser. Holding
+          every other parameter fixed and changing only the shale-volume transform:
+        </p>
+
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>Transform</th><th>Net pay</th><th>vs. Larionov Tertiary</th></tr></thead>
+            <tbody>
+              <tr><td>Larionov (Tertiary)</td><td class="num">49.0 m</td><td class="num">—</td></tr>
+              <tr><td>Steiber</td><td class="num">47.3 m</td><td class="num">−3.5%</td></tr>
+              <tr><td>Clavier</td><td class="num">43.8 m</td><td class="num">−10.6%</td></tr>
+              <tr><td>Larionov (older)</td><td class="num">42.9 m</td><td class="num">−12.4%</td></tr>
+              <tr><td>Linear</td><td class="num">42.3 m</td><td class="num">−13.7%</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>
+          Nearly seven metres of pay — about 14% — between the top and bottom of that list, on identical
+          logs, with identical cutoffs. Nobody logged anything differently. Somebody changed a dropdown.
+        </p>
+
+        <div class="callout">
+          <div class="callout-title">Go and break it yourself</div>
+          <p>
+            The numbers above are reproducible in about fifteen seconds. Open the
+            <a href="/demo/log-analysis-lab.html">Well-Log Analysis Lab</a>, change the transform, and watch
+            the V<sub>sh</sub> track and the pay flag move together.
+          </p>
+        </div>
+
+        <h2>The parameter that actually matters</h2>
+
+        <p>
+          Here is the part that gets skipped. Before any transform runs, you picked GR<sub>clean</sub> and
+          GR<sub>shale</sub>. Those two numbers set the denominator of I<sub>GR</sub>, and they will move your
+          answer further than the choice of transform ever will.
+        </p>
+
+        <p>
+          Push the shale line from 150 API out to 180 because one hot streak caught your eye, and every
+          V<sub>sh</sub> in the well drops. Pull the sand line up from 20 to 35 and they all rise. The
+          transform then faithfully propagates whatever error you introduced, which is why a defensible
+          picking method beats a confident opinion:
+        </p>
+
+        <ul>
+          <li>
+            <strong>Pick from the histogram, not the curve.</strong> A gamma ray histogram over a thick
+            interval is usually bimodal. The sand and shale modes are where your lines belong.
+          </li>
+          <li>
+            <strong>Use percentiles, not extremes.</strong> P5 and P95 are robust. The minimum and maximum
+            are two samples that might be a washout and a hot streak of volcanic ash.
+          </li>
+          <li>
+            <strong>Re-pick per formation.</strong> One pair of lines for 2,000 m of section across a
+            provenance change is an assumption, not a parameter.
+          </li>
+          <li>
+            <strong>Sanity-check against core or XRD</strong> wherever you have it. That is the only thing
+            in this whole workflow that actually measures clay.
+          </li>
+        </ul>
+
+        <h2>So which one do I use?</h2>
+
+        <p>
+          Larionov-Tertiary for young, unconsolidated clastics — Gulf Coast, Niger Delta, most Neogene
+          deltaic sections. Larionov-older for consolidated Palaeozoic and Mesozoic sandstones. Steiber when
+          you want something between the two without defending a geological age. Clavier when you want a
+          slightly more conservative answer than Steiber without going all the way to the older-rock curve.
+        </p>
+
+        <p>
+          And linear? Linear has one honest use: as the pessimistic bound. Run it alongside your chosen
+          model and you get a free sensitivity case. If your project only works on Larionov-Tertiary numbers
+          and dies on linear, that is worth knowing before anyone spends money, not after.
+        </p>
+
+        <p>
+          That is the actual discipline here. The transform is a modelling assumption, and the professional
+          move is to report the range it produces rather than one number with a confidence it has not
+          earned. Every one of these transforms was fitted to a specific dataset in the 1960s and 70s.
+          None of them knows anything about your basin.
+        </p>
+
+        <div class="takeaways">
+          <h3>Takeaways</h3>
+          <ul>
+            <li>Linear V<sub>sh</sub> overestimates shale because gamma ray responds to K-feldspar, mica and heavy minerals, not clay alone.</li>
+            <li>On identical logs and cutoffs, transform choice alone moved net pay 14% in my test case.</li>
+            <li>The sand and shale line picks move the answer more than the transform does — pick them from a histogram using percentiles, per formation.</li>
+            <li>Report a range across transforms. One number implies a precision the physics does not support.</li>
+          </ul>
+        </div>
+
+        <div class="next-prev">
+          <a href="/blog/isolation-forest-for-log-qc.html">
+            <small>Next</small>
+            <b>Why Isolation Forest earns its place in log QC</b>
+          </a>
+          <a href="/demo/log-analysis-lab.html">
+            <small>Try it</small>
+            <b>Well-Log Analysis Lab →</b>
+          </a>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="doc-foot">
+    <div class="doc-foot-inner">
+      <small>© 2025–2026 Md Ashraf Ali · Applied Geophysicist, IIT (ISM) Dhanbad</small>
+      <nav class="doc-foot-links" aria-label="Related">
+        <a href="/">Portfolio</a>
+        <a href="/blog/">All writing</a>
+        <a href="/demo/log-analysis-lab.html">Log Lab</a>
+        <a href="mailto:ashraf.ism49@gmail.com">Contact</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var bar = document.getElementById('progress'), t = false;
+      function up() {
+        var m = document.documentElement.scrollHeight - window.innerHeight;
+        bar.style.width = (m > 0 ? (window.scrollY / m) * 100 : 0) + '%';
+        t = false;
+      }
+      window.addEventListener('scroll', function () {
+        if (!t) { window.requestAnimationFrame(up); t = true; }
+      }, { passive: true });
+      up();
+    }());
+  </script>
+</body>
+
+</html>

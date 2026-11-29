@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Earthquake Declustering with Statistical & Machine Learning Methods | Md Ashraf Ali</title>
+    <title>ML Earthquake Declustering (GeoNet NZ) | Md Ashraf Ali</title>
     <meta name="description"
-        content="Master's research by Md Ashraf Ali (IIT (ISM) Dhanbad) applying machine learning to separate triggered aftershock sequences from background seismicity in the New Zealand GeoNet earthquake catalogue.">
+        content="IIT (ISM) Dhanbad M.Sc.(Tech.) thesis by Md Ashraf Ali: machine learning earthquake declustering on 396,267 New Zealand GeoNet events using XGBoost and SOM.">
     <meta name="author" content="Md Ashraf Ali">
     <meta name="robots" content="index, follow, max-image-preview:large">
     <link rel="canonical" href="https://ash-geophysics.netlify.app/html/thesis-earthquake-declustering/">
@@ -13,39 +13,57 @@
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="Md Ashraf Ali — Applied Geophysicist">
     <meta property="og:url" content="https://ash-geophysics.netlify.app/html/thesis-earthquake-declustering/">
-    <meta property="og:title" content="Earthquake Declustering with Statistical &amp; Machine Learning Methods | Md Ashraf Ali">
+    <meta property="og:title" content="ML Earthquake Declustering (GeoNet NZ) | Md Ashraf Ali">
     <meta property="og:description"
-        content="Separating triggered aftershocks from background seismicity in the New Zealand GeoNet catalogue using machine learning.">
+        content="Separating triggered aftershocks from background seismicity across 396,267 New Zealand GeoNet earthquakes using XGBoost, SOM, and HDBSCAN.">
     <meta property="og:image" content="https://ash-geophysics.netlify.app/assets/img/social-preview.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="Md Ashraf Ali — Applied Geophysicist, IIT (ISM) Dhanbad">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Earthquake Declustering with Statistical &amp; Machine Learning Methods | Md Ashraf Ali">
+    <meta name="twitter:title" content="ML Earthquake Declustering (GeoNet NZ) | Md Ashraf Ali">
     <meta name="twitter:description"
-        content="Separating triggered aftershocks from background seismicity in the New Zealand GeoNet catalogue using machine learning.">
+        content="Separating triggered aftershocks from background seismicity across 396,267 New Zealand GeoNet earthquakes using XGBoost, SOM, and HDBSCAN.">
     <meta name="twitter:image" content="https://ash-geophysics.netlify.app/assets/img/social-preview.png">
 
     <link rel="icon" href="/assets/favicon.ico" sizes="any">
     <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/icons/apple-touch-icon.png">
     <meta name="theme-color" content="#0f172a">
 
-    <!-- Structured data: the research described on this page -->
+    <!-- Structured data: ScholarlyArticle + Breadcrumbs -->
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
-        "@type": "ScholarlyArticle",
-        "headline": "Machine Learning Approach For Earthquake Declustering: Intelligent Classification of Seismic Events in New Zealand",
-        "author": {
-            "@type": "Person",
-            "@id": "https://ash-geophysics.netlify.app/#person",
-            "name": "Md Ashraf Ali"
-        },
-        "publisher": {
-            "@type": "CollegeOrUniversity",
-            "name": "Indian Institute of Technology (ISM) Dhanbad"
-        },
-        "url": "https://ash-geophysics.netlify.app/html/thesis-earthquake-declustering/"
+        "@graph": [
+            {
+                "@type": "ScholarlyArticle",
+                "headline": "Machine Learning Approach For Earthquake Declustering: Intelligent Classification of Seismic Events in New Zealand",
+                "description": "Master's thesis by Md Ashraf Ali applying XGBoost, Random Forest, SOM, and HDBSCAN to decluster 396,267 earthquakes from the New Zealand GeoNet catalogue.",
+                "image": "https://ash-geophysics.netlify.app/html/thesis-earthquake-declustering/Results/opt/xgb-aftershock-analysis.jpg",
+                "datePublished": "2025-05-01",
+                "dateModified": "2026-11-29",
+                "keywords": "earthquake declustering, machine learning, XGBoost, GeoNet New Zealand, seismology, ETAS, nearest-neighbour distance, ICSAE 2025",
+                "author": {
+                    "@type": "Person",
+                    "@id": "https://ash-geophysics.netlify.app/#person",
+                    "name": "Md Ashraf Ali"
+                },
+                "publisher": {
+                    "@type": "CollegeOrUniversity",
+                    "name": "Indian Institute of Technology (ISM) Dhanbad"
+                },
+                "mainEntityOfPage": "https://ash-geophysics.netlify.app/html/thesis-earthquake-declustering/",
+                "url": "https://ash-geophysics.netlify.app/html/thesis-earthquake-declustering/"
+            },
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    { "@type": "ListItem", "position": 1, "name": "Portfolio", "item": "https://ash-geophysics.netlify.app/" },
+                    { "@type": "ListItem", "position": 2, "name": "Declustering Case Study", "item": "https://ash-geophysics.netlify.app/case-studies/earthquake-declustering.html" },
+                    { "@type": "ListItem", "position": 3, "name": "Thesis Results", "item": "https://ash-geophysics.netlify.app/html/thesis-earthquake-declustering/" }
+                ]
+            }
+        ]
     }
     </script>
     
@@ -85,7 +103,7 @@
                 <li><a href="#impact" class="nav-link">Impact</a></li>
             </ul>
             
-            <button class="mobile-toggle" id="mobileToggle">
+            <button type="button" class="mobile-toggle" id="mobileToggle" aria-label="Toggle navigation menu">
                 <span></span>
                 <span></span>
                 <span></span>
@@ -93,6 +111,7 @@
         </div>
     </nav>
 
+    <main id="main">
     <!-- Hero -->
     <section class="hero" id="hero">
         <div class="hero-bg">
@@ -704,6 +723,10 @@
                     <span class="btn-icon">📄</span>
                     Download Thesis Report
                 </a>
+                <a href="/case-studies/earthquake-declustering.html" class="btn btn-secondary">
+                    <span class="btn-icon">📝</span>
+                    Read Case Study
+                </a>
                 <a href="/" class="btn btn-tertiary">
                     <span class="btn-icon">←</span>
                     Back to Portfolio
@@ -711,6 +734,7 @@
             </div>
         </div>
     </section>
+    </main>
 
     <!-- Footer -->
     <footer class="footer">
@@ -731,18 +755,19 @@
                 <div class="footer-col">
                     <h3>Access</h3>
                     <div class="footer-links">
-                        <a href="https://github.com/Ashraf-ISM/master-thesis-declustering-using-ml/tree/main" target="_blank" rel="noopener">GitHub Repository</a>
-                        <a href="5th-sem-final.pdf" target="_blank">Download PDF</a>
+                        <a href="https://github.com/Ashraf-ISM/master-thesis-declustering-using-ml/tree/main" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
+                        <a href="5th-sem-final.pdf" target="_blank" rel="noopener noreferrer">Download PDF</a>
+                        <a href="/case-studies/earthquake-declustering.html">Case Study</a>
                         <a href="/">Portfolio Home</a>
                     </div>
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2024 Md Ashraf Ali · IIT (ISM) Dhanbad · All rights reserved</p>
+                <p>&copy; 2024–2026 Md Ashraf Ali · IIT (ISM) Dhanbad · All rights reserved</p>
             </div>
         </div>
     </footer>
 
-    <script src="script.js"></script>
+    <script src="script.js" defer></script>
 </body>
 </html>

@@ -109,10 +109,12 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // keyboard shortcut: "/" or Ctrl+K focuses search
+  // keyboard shortcut: "/" (outside text inputs/textareas) or Ctrl+K focuses search
   const search = document.getElementById("global-search");
   document.addEventListener("keydown", (e) => {
-    if ((e.key === "/" && document.activeElement.tagName !== "INPUT") ||
+    const el = document.activeElement;
+    const typing = el && (["INPUT", "TEXTAREA", "SELECT"].includes(el.tagName) || el.isContentEditable);
+    if ((e.key === "/" && !typing) ||
         ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k")) {
       e.preventDefault();
       search?.focus();

@@ -12,14 +12,18 @@ window.ASHRAF_VAULT_CONFIG = {
   SUPABASE_URL: "https://YOUR-PROJECT-REF.supabase.co",
   SUPABASE_ANON_KEY: "YOUR-PUBLIC-ANON-KEY",
 
-  // Storage bucket name (must match schema.sql)
+  // Storage bucket names (must match schema.sql)
   BUCKET: "vault-files",
+  BLOG_BUCKET: "blog-media",
 
   // Soft limits enforced client-side before upload (server-side limits should
   // also be set in Supabase Storage settings for the bucket)
   MAX_FILE_SIZE_MB: 100,
+  MAX_BLOG_MEDIA_MB: 50,
   ALLOWED_EXTENSIONS: [
     "pdf","doc","docx","xls","xlsx","ppt","pptx","txt","csv","zip",
     "png","jpg","jpeg","webp"
-  ]
+  ],
+  ALLOWED_BLOG_IMAGE_EXTS: ["png","jpg","jpeg","webp","gif","avif"],
+  ALLOWED_BLOG_VIDEO_EXTS: ["mp4","webm","mov","ogg"]
 };

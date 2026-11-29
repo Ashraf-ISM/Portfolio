@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blog Studio — Ashraf Vault</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/assets/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/img/icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+<div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+<div class="app-shell">
+
+  <!-- ============================== SIDEBAR ============================== -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 8.7 8 11 4.6-2.3 8-6 8-11V5l-8-3Z"/></svg>
+      </div>
+      <div class="brand-text">
+        <h1>Ashraf Vault</h1>
+        <span>Admin Panel</span>
+      </div>
+    </div>
+
+    <nav class="side-scroll" aria-label="Admin navigation">
+      <div class="side-section-title">Overview</div>
+      <a class="nav-link" href="dashboard.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+        Dashboard
+      </a>
+
+      <div class="side-section-title">Publishing</div>
+      <a class="nav-link active" href="blog.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
+        Blog Studio
+      </a>
+      <a class="nav-link" href="/blog/" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        View Live Blog
+      </a>
+
+      <div class="side-section-title">File Management</div>
+      <a class="nav-link" href="dashboard.html?view=files">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></svg>
+        My Files
+      </a>
+
+      <div class="side-section-title">Account</div>
+      <a class="nav-link" href="settings.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6V21a2 2 0 1 1-4 0v-.2a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.6-1H3a2 2 0 1 1 0-4h.2a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.6V3a2 2 0 1 1 4 0v.2a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.6 1H21a2 2 0 1 1 0 4h-.2a1.7 1.7 0 0 0-1.5 1Z"/></svg>
+        Settings
+      </a>
+      <a class="nav-link" href="#" data-action="logout">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+        Logout
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="profile-row" data-action="logout" title="Click to sign out">
+        <div class="avatar" data-user-initials>A</div>
+        <div>
+          <div class="who" data-user-name>Ashraf</div>
+          <div class="role">Administrator</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ============================== MAIN ============================== -->
+  <div class="main-col">
+    <header class="topbar">
+      <button type="button" class="icon-btn" id="mobile-menu-btn" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+
+      <div class="search-bar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="global-search" type="search" placeholder="Search blog posts by title or tag…" aria-label="Search blog posts">
+        <span class="kbd">/</span>
+      </div>
+
+      <div class="topbar-right">
+        <button type="button" class="btn btn-primary" id="new-post-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          New Article
+        </button>
+        <div class="topbar-profile" data-action="logout" title="Click to sign out">
+          <div class="avatar" data-user-initials>A</div>
+          <div>
+            <div class="who" data-user-name>Ashraf</div>
+            <div class="role">Administrator</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="content">
+      <div class="page-head" style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+        <div>
+          <h2 id="studio-heading">Blog Studio</h2>
+          <p id="studio-subtitle">Write, upload photos &amp; videos, preview in real time, and publish directly to your portfolio.</p>
+        </div>
+        <div id="composer-top-actions" class="hidden" style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-ghost" id="back-to-list-btn">← All Posts</button>
+          <button type="button" class="btn btn-ghost" id="export-html-btn" title="Download standalone SEO HTML file for /blog/">Download HTML</button>
+        </div>
+      </div>
+
+      <!-- Setup Notice (shown only if Supabase blog_posts table isn't created yet) -->
+      <div class="card panel blog-setup-banner hidden" id="setup-banner" role="alert">
+        <h3>One-time Supabase setup needed</h3>
+        <p>Run the updated <code>manage/admin/schema.sql</code> (Sections 6 &amp; 7: <code>blog_posts</code> table and <code>blog-media</code> storage bucket) in your Supabase SQL Editor, then refresh this page.</p>
+      </div>
+
+      <!-- ======================== POSTS LIST VIEW ======================== -->
+      <div id="posts-list-view">
+        <section class="stat-grid" style="grid-template-columns:repeat(3,1fr);">
+          <div class="card stat-card">
+            <div class="stat-top">
+              <span class="stat-label">Total CMS Posts</span>
+              <div class="stat-icon purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg></div>
+            </div>
+            <div class="stat-value" id="stat-posts-total">0</div>
+            <div class="stat-delta"><span>Managed via Supabase</span></div>
+          </div>
+          <div class="card stat-card">
+            <div class="stat-top">
+              <span class="stat-label">Published Live</span>
+              <div class="stat-icon cyan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+            </div>
+            <div class="stat-value" id="stat-posts-published">0</div>
+            <div class="stat-delta"><span>Visible on homepage &amp; /blog/</span></div>
+          </div>
+          <div class="card stat-card">
+            <div class="stat-top">
+              <span class="stat-label">Drafts</span>
+              <div class="stat-icon amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg></div>
+            </div>
+            <div class="stat-value" id="stat-posts-drafts">0</div>
+            <div class="stat-delta"><span>Private to admin</span></div>
+          </div>
+        </section>
+
+        <section class="card panel">
+          <div class="panel-head">
+            <div>
+              <h3>Your Articles</h3>
+              <div class="sub">Published posts appear automatically on your homepage Blog section and /blog/.</div>
+            </div>
+            <div class="blog-filter-pills" role="group" aria-label="Filter posts by status">
+              <button type="button" class="btn btn-sm btn-primary" data-status-filter="all" aria-pressed="true">All</button>
+              <button type="button" class="btn btn-sm btn-ghost" data-status-filter="published" aria-pressed="false">Published</button>
+              <button type="button" class="btn btn-sm btn-ghost" data-status-filter="draft" aria-pressed="false">Drafts</button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="files-table">
+              <thead>
+                <tr>
+                  <th>Article</th>
+                  <th>Category</th>
+                  <th>Status</th>
+                  <th>Read Time</th>
+                  <th>Updated</th>
+                  <th style="text-align:right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="posts-tbody">
+                <tr><td colspan="6"><div class="empty-state"><p>Loading articles…</p></div></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <!-- ======================== POST COMPOSER VIEW ======================== -->
+      <div id="post-composer-view" class="hidden">
+        <form id="post-form" novalidate aria-labelledby="studio-heading">
+          <input type="hidden" id="post-id" name="id">
+
+          <div class="composer-meta-grid">
+            <!-- Left: core article fields -->
+            <div class="card panel">
+              <div class="field">
+                <label for="post-title">Article Title <span aria-hidden="true" style="color:var(--accent-hi)">*</span></label>
+                <input type="text" id="post-title" name="title" required maxlength="140"
+                  placeholder="e.g., Physics-Informed Neural Networks in Seismic Inversion" enterkeyhint="next">
+              </div>
+
+              <div class="composer-row-2">
+                <div class="field">
+                  <label for="post-slug">URL Slug <span aria-hidden="true" style="color:var(--accent-hi)">*</span></label>
+                  <input type="text" id="post-slug" name="slug" required maxlength="100"
+                    autocorrect="off" autocapitalize="none" spellcheck="false"
+                    placeholder="physics-informed-seismic-inversion" aria-describedby="slug-help">
+                  <span id="slug-help" class="field-hint">Live URL: <code>/blog/post.html?slug=…</code></span>
+                </div>
+
+                <div class="field">
+                  <label for="post-category">Category</label>
+                  <select id="post-category" name="category" class="admin-input">
+                    <option value="Geoscience AI/ML">Geoscience AI/ML</option>
+                    <option value="Petrophysics">Petrophysics</option>
+                    <option value="Seismology">Seismology</option>
+                    <option value="Formation Evaluation">Formation Evaluation</option>
+                    <option value="Software &amp; Python">Software &amp; Python</option>
+                    <option value="Field Notes">Field Notes</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="post-excerpt">Standfirst / Summary <span aria-hidden="true" style="color:var(--accent-hi)">*</span></label>
+                <textarea id="post-excerpt" name="excerpt" rows="2" required maxlength="280" class="admin-textarea"
+                  placeholder="A crisp 1–2 sentence summary shown on blog cards and below the headline."></textarea>
+              </div>
+
+              <div class="composer-row-2">
+                <div class="field">
+                  <label for="post-tags">Tags (comma-separated)</label>
+                  <input type="text" id="post-tags" name="tags" placeholder="Machine Learning, Petrophysics, Python">
+                </div>
+                <div class="field">
+                  <label for="post-readtime">Estimated Read Time (min)</label>
+                  <input type="number" id="post-readtime" name="read_time_min" min="1" max="120" value="5">
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: cover photo + SEO -->
+            <div class="card panel">
+              <div class="field">
+                <label for="cover-url-input">Cover Photo</label>
+                <div class="cover-uploader" id="cover-uploader">
+                  <img id="cover-preview-img" class="hidden" src="" alt="Cover preview">
+                  <div class="cover-placeholder" id="cover-placeholder">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="28" height="28" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                    <span>Upload cover photo (JPG, PNG, WebP)</span>
+                  </div>
+                  <input type="file" id="cover-file-input" accept="image/*" hidden>
+                </div>
+                <div style="display:flex;gap:8px;margin-top:8px;">
+                  <button type="button" class="btn btn-ghost btn-sm" id="upload-cover-btn">Upload Image</button>
+                  <button type="button" class="btn btn-ghost btn-sm hidden" id="remove-cover-btn">Remove</button>
+                  <span id="cover-upload-status" class="field-hint" aria-live="polite" style="margin:auto 0 auto auto;"></span>
+                </div>
+                <input type="url" id="cover-url-input" name="cover_image_url" style="margin-top:8px;"
+                  autocorrect="off" autocapitalize="none" spellcheck="false"
+                  placeholder="Or paste an image URL (https://…)">
+              </div>
+
+              <div class="field">
+                <label for="cover-alt-input">Cover Image Alt Text (SEO &amp; Accessibility)</label>
+                <input type="text" id="cover-alt-input" name="cover_image_alt"
+                  placeholder="Describe the chart, outcrop, or figure shown in the cover">
+              </div>
+
+              <details class="seo-details">
+                <summary>SEO &amp; Google SERP Preview</summary>
+                <div class="seo-details-body">
+                  <div class="field">
+                    <label for="seo-title">SEO Title <span class="char-counter" id="seo-title-count">0/60</span></label>
+                    <input type="text" id="seo-title" name="seo_title" maxlength="80" placeholder="Defaults to Article Title">
+                  </div>
+                  <div class="field">
+                    <label for="seo-desc">Meta Description <span class="char-counter" id="seo-desc-count">0/160</span></label>
+                    <textarea id="seo-desc" name="seo_description" rows="2" maxlength="200" class="admin-textarea"
+                      placeholder="Defaults to Standfirst / Summary"></textarea>
+                  </div>
+                  <div class="serp-preview" aria-label="Google search result preview">
+                    <div class="serp-url">ash-geophysics.netlify.app › blog › <span id="serp-slug">your-article</span></div>
+                    <div class="serp-title" id="serp-title">Your Article Title | Md Ashraf Ali</div>
+                    <div class="serp-desc" id="serp-desc">Your meta description will preview here…</div>
+                  </div>
+                </div>
+              </details>
+            </div>
+          </div>
+
+          <!-- Hidden inline media uploaders -->
+          <input type="file" id="inline-photo-input" accept="image/*" hidden>
+          <input type="file" id="inline-video-input" accept="video/mp4,video/webm,video/ogg,video/quicktime" hidden>
+
+          <!-- Editor + Live Preview Card -->
+          <div class="card panel" style="margin-top:18px;">
+            <div class="editor-toolbar" role="toolbar" aria-label="Formatting and media tools">
+              <button type="button" class="tb-btn" data-md="h2" title="Section heading">H2</button>
+              <button type="button" class="tb-btn" data-md="h3" title="Subheading">H3</button>
+              <button type="button" class="tb-btn" data-md="bold" title="Bold"><b>B</b></button>
+              <button type="button" class="tb-btn" data-md="italic" title="Italic"><i>I</i></button>
+              <button type="button" class="tb-btn" data-md="code" title="Inline code">&lt;/&gt;</button>
+              <button type="button" class="tb-btn" data-md="codeblock" title="Code block">Code Block</button>
+              <button type="button" class="tb-btn" data-md="quote" title="Blockquote">Quote</button>
+              <button type="button" class="tb-btn" data-md="callout" title="Callout box">Callout</button>
+              <button type="button" class="tb-btn" data-md="table" title="Insert table">Table</button>
+              <button type="button" class="tb-btn" data-md="link" title="Insert link">Link</button>
+              <span class="tb-sep" aria-hidden="true"></span>
+              <button type="button" class="tb-btn tb-media" id="insert-photo-btn" title="Upload photo to Supabase and insert">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                Photo
+              </button>
+              <button type="button" class="tb-btn tb-media" id="insert-video-btn" title="Upload MP4/WebM video to Supabase and insert">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14" aria-hidden="true"><rect x="2" y="5" width="15" height="14" rx="2"/><polygon points="22 7 17 12 22 17 22 7"/></svg>
+                Video
+              </button>
+              <button type="button" class="tb-btn tb-media" id="insert-embed-btn" title="Embed a YouTube or Vimeo video">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                YouTube / Vimeo
+              </button>
+
+              <span id="media-upload-progress" class="tb-status" aria-live="polite"></span>
+
+              <div class="view-toggle" style="margin-left:auto;">
+                <button type="button" class="active" data-editor-mode="split">Split</button>
+                <button type="button" data-editor-mode="write">Write</button>
+                <button type="button" data-editor-mode="preview">Preview</button>
+              </div>
+            </div>
+
+            <div class="editor-split mode-split" id="editor-split">
+              <div class="editor-pane">
+                <label for="post-content" class="sr-only">Article Body (Markdown)</label>
+                <textarea id="post-content" name="content_md" required class="editor-textarea"
+                  placeholder="Write your article in Markdown… Use the toolbar above to upload photos, videos, YouTube/Vimeo embeds, tables, callouts, and code blocks."></textarea>
+              </div>
+              <div class="preview-pane" aria-label="Live article preview">
+                <div class="preview-paper">
+                  <div class="preview-eyebrow" id="pv-cat">Geoscience AI/ML</div>
+                  <h1 class="preview-h1" id="pv-title">Article Headline Preview</h1>
+                  <p class="preview-standfirst" id="pv-excerpt"></p>
+                  <figure class="preview-cover hidden" id="pv-cover"><img id="pv-cover-img" src="" alt=""></figure>
+                  <div class="preview-article" id="pv-body"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="composer-footer">
+              <div class="composer-status" id="composer-status" role="status" aria-live="polite"></div>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;margin-left:auto;">
+                <button type="button" class="btn btn-ghost" id="save-draft-btn">Save as Draft</button>
+                <button type="submit" class="btn btn-primary" id="publish-btn">Publish Live</button>
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- Confirm modal -->
+<div class="modal-backdrop" id="confirm-modal">
+  <div class="modal">
+    <h3>Are you sure?</h3>
+    <p>This action cannot be undone.</p>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-ghost" data-confirm-cancel>Cancel</button>
+      <button type="button" class="btn btn-danger" data-confirm-ok>Confirm</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-stack" id="toast-stack"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/config.js"></script>
+<script src="js/supabase-client.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/app.js"></script>
+<script src="/assets/js/blog-engine.js"></script>
+<script src="js/blog-admin.js"></script>
+</body>
+</html>

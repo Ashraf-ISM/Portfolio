@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI &amp; ML in Geoscience: Where It Actually Works | Md Ashraf</title>
+  <meta name="description"
+    content="A practical guide to AI and machine learning in geoscience — from well-log QC and electrofacies to seismic attributes and earthquake declustering.">
+  <meta name="author" content="Md Ashraf Ali">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://ash-geophysics.netlify.app/blog/ai-ml-in-geoscience.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Md Ashraf Ali — Applied Geophysicist">
+  <meta property="og:url" content="https://ash-geophysics.netlify.app/blog/ai-ml-in-geoscience.html">
+  <meta property="og:title" content="AI &amp; Machine Learning in Geoscience: Where It Actually Works">
+  <meta property="og:description"
+    content="Where machine learning outperforms classical geophysics workflows, why textbook ML breaks on subsurface data, and how physics-informed features bridge the gap.">
+  <meta property="og:image" content="https://ash-geophysics.netlify.app/assets/img/opt/thumbs/ml-facies-classification-900.jpg">
+  <meta property="og:image:width" content="863">
+  <meta property="og:image:height" content="823">
+  <meta property="og:image:alt" content="Machine learning electrofacies classification compared against interpreted well logs">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AI &amp; Machine Learning in Geoscience: Where It Actually Works">
+  <meta name="twitter:description"
+    content="Where machine learning outperforms classical geophysics workflows, why textbook ML breaks on subsurface data, and how physics-informed features bridge the gap.">
+  <meta name="twitter:image" content="https://ash-geophysics.netlify.app/assets/img/opt/thumbs/ml-facies-classification-900.jpg">
+  <link rel="icon" href="/assets/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/icons/apple-touch-icon.png">
+  <meta name="theme-color" content="#0d7377">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/content.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        "headline": "AI & Machine Learning in Geoscience: Where It Actually Works",
+        "description": "A practical guide to AI and machine learning in geoscience — from well-log QC and electrofacies to seismic attributes and earthquake declustering.",
+        "image": "https://ash-geophysics.netlify.app/assets/img/opt/thumbs/ml-facies-classification-900.jpg",
+        "datePublished": "2026-11-29",
+        "dateModified": "2026-11-29",
+        "author": { "@type": "Person", "@id": "https://ash-geophysics.netlify.app/#person", "name": "Md Ashraf Ali" },
+        "publisher": { "@type": "Person", "@id": "https://ash-geophysics.netlify.app/#person", "name": "Md Ashraf Ali" },
+        "mainEntityOfPage": "https://ash-geophysics.netlify.app/blog/ai-ml-in-geoscience.html",
+        "keywords": "AI in geoscience, machine learning geophysics, petrophysics machine learning, electrofacies classification, seismic interpretation AI, earthquake declustering, physics-informed machine learning"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Portfolio", "item": "https://ash-geophysics.netlify.app/" },
+          { "@type": "ListItem", "position": 2, "name": "Writing", "item": "https://ash-geophysics.netlify.app/blog/" },
+          { "@type": "ListItem", "position": 3, "name": "AI & ML in Geoscience", "item": "https://ash-geophysics.netlify.app/blog/ai-ml-in-geoscience.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="progress" id="progress"></div>
+
+  <header class="doc-header">
+    <div class="doc-header-inner">
+      <a class="doc-brand" href="/">Md Ashraf <span>Ali</span></a>
+      <nav class="doc-nav" aria-label="Site">
+        <a href="/blog/">Writing</a>
+        <a href="/demo/log-analysis-lab.html">Log Lab</a>
+        <a href="/petrophysics_gui.html">PetroARX</a>
+        <a href="/" class="home">← Portfolio</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="article-wrap">
+      <div class="doc-hero">
+        <p class="eyebrow">Geoscience AI &amp; ML</p>
+        <h1>AI &amp; Machine Learning in Geoscience: Where It Actually Works</h1>
+        <p class="standfirst">
+          Subsurface data is noisy, spatially correlated, and almost never comes with clean labels. That is
+          why off-the-shelf machine learning pipelines look impressive in notebooks and fail quietly on real
+          basins — and why physics-grounded ML is genuinely transforming geophysics.
+        </p>
+        <div class="doc-meta">
+          <span>29 November 2026</span><span class="dot">·</span>
+          <span>10 min read</span><span class="dot">·</span>
+          <span class="tag">Geoscience AI/ML</span>
+          <span class="tag amber">Applied Geophysics</span>
+        </div>
+      </div>
+
+      <article>
+        <p>
+          Every few months a benchmark paper announces a deep neural network that predicts lithology or faults
+          at 98% accuracy. Yet when you hand the same model an unseen well two kilometres away — or a seismic
+          survey from a different basin — the score collapses. The problem is rarely the model architecture.
+          It is a mismatch between how textbook machine learning assumes data behaves and how the Earth
+          actually behaves.
+        </p>
+
+        <p>
+          After building machine-learning workflows across petrophysics (<a href="/petrophysics_gui.html">PetroARX</a>),
+          electrofacies prediction, and earthquake seismology (<a href="/case-studies/earthquake-declustering.html">New Zealand
+          GeoNet declustering</a>), a clear pattern emerges: <strong>AI delivers its biggest gains in geoscience
+          when it accelerates pattern recognition inside a physical workflow, not when it tries to replace
+          physics.</strong>
+        </p>
+
+        <h2>Why subsurface data breaks textbook ML</h2>
+
+        <p>
+          Standard tabular and vision ML assumes samples are independent and identically distributed (i.i.d.)
+          with reliable ground-truth labels. Earth science violates every one of those assumptions:
+        </p>
+
+        <ul>
+          <li>
+            <strong>Strong spatial and temporal autocorrelation.</strong> A well log sampled every 0.15 m is
+            a continuous geological sequence, not independent rows. Randomly splitting depth samples 80/20
+            between train and test puts a sample at 2,410.15 m in training and 2,410.30 m in testing — the
+            model memorises depth rather than rock physics.
+          </li>
+          <li>
+            <strong>Missing or interpretive ground truth.</strong> Core covers only a tiny fraction of most
+            wells. In earthquake catalogues, nobody directly measures whether an event was triggered or
+            background — triggering is an inference, not a sensor reading.
+          </li>
+          <li>
+            <strong>Domain shift across basins and tools.</strong> Changing borehole fluid, logging vintage,
+            depositional environment, or tectonic regime shifts the joint distribution of every curve.
+          </li>
+          <li>
+            <strong>Rare events are the signal.</strong> Thin pay zones, fault planes, and major mainshocks
+            sit in the minority class. Accuracy alone is an almost useless metric.
+          </li>
+        </ul>
+
+        <div class="callout warn">
+          <div class="callout-title">The single fastest sanity check in geoscience ML</div>
+          <p>
+            If a well-log classifier was evaluated with a random row split instead of a
+            <strong>blind-well split</strong> (holding out entire wells for testing), treat the reported
+            accuracy as an upper bound on memorisation — not a measure of geological generalisation.
+          </p>
+        </div>
+
+        <h2>Four domains where ML genuinely earns its place</h2>
+
+        <p>
+          Despite those constraints, four areas of applied geophysics consistently see measurable, defensible
+          gains from machine learning:
+        </p>
+
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Geoscience Task</th>
+                <th>Models That Hold Up</th>
+                <th>Key Domain Input</th>
+                <th>Human Role</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Well-Log QC &amp; Triage</strong></td>
+                <td>Isolation Forest, Local Outlier Factor</td>
+                <td>Rolling σ, 1st derivative, MAD score, caliper-RHOB coupling</td>
+                <td>Distinguish real geology (coal, ash) from tool errors</td>
+              </tr>
+              <tr>
+                <td><strong>Electrofacies &amp; Curve Synthesis</strong></td>
+                <td>XGBoost, Random Forest, LightGBM</td>
+                <td>GR, RHOB, NPHI, DT, PE + stratigraphic thickness &amp; gradients</td>
+                <td>Core calibration &amp; blind-well validation</td>
+              </tr>
+              <tr>
+                <td><strong>Seismic Fault &amp; Horizon Picking</strong></td>
+                <td>2D/3D U-Net, CNNs on seismic attributes</td>
+                <td>Amplitude, coherence, dip, spectral decomposition</td>
+                <td>Structural consistency &amp; geological plausibility</td>
+              </tr>
+              <tr>
+                <td><strong>Earthquake Declustering</strong></td>
+                <td>XGBoost + SOM / HDBSCAN cross-check</td>
+                <td>Rescaled space-time NND (T⁺, R⁺, N⁺), magnitude gaps</td>
+                <td>Statistical seismology &amp; Poissonian validation</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>1 · Multivariate Well-Log Quality Control</h3>
+        <p>
+          A multi-well study easily contains hundreds of thousands of depth samples. Classical univariate
+          z-scores fail because clastic gamma-ray distributions are bimodal (sand and shale populations) and
+          cannot see cross-curve relationships like a density drop paired with a caliper washout.
+          <strong>Isolation Forest</strong> requires no unimodal assumption and naturally detects multivariate
+          departures — turning raw QC into a ranked review shortlist. I broke down the feature engineering
+          behind this in <a href="/blog/isolation-forest-for-log-qc.html">Why Isolation Forest earns its place
+          in log QC</a>.
+        </p>
+
+        <h3>2 · Electrofacies Classification &amp; Missing Log Prediction</h3>
+        <p>
+          Older wells frequently lack photoelectric factor (PE), shear sonic (DTS), or density curves. Tree
+          ensembles like <strong>XGBoost</strong> and <strong>Random Forest</strong> excel at reconstructing
+          missing logs and classifying electrofacies across multi-well fields because they handle non-linear
+          cross-plot boundaries and mixed scales natively. In <a href="/petrophysics_gui.html">PetroARX</a>,
+          an ensemble of Random Forest, XGBoost, and SVM achieved <strong>92.4% accuracy (F1 = 0.91)</strong>
+          across six lithofacies classes once depth-derivative and rolling-window features were added.
+        </p>
+
+        <figure class="blog-media-figure">
+          <picture>
+            <source type="image/webp"
+              srcset="/assets/img/opt/thumbs/ml-facies-classification-480.webp 480w, /assets/img/opt/thumbs/ml-facies-classification-900.webp 900w"
+              sizes="(min-width: 800px) 720px, 95vw">
+            <img src="/assets/img/opt/thumbs/ml-facies-classification-900.jpg"
+              alt="Well log track comparing machine-learning predicted electrofacies against interpreted core facies"
+              width="863" height="823" loading="lazy" decoding="async">
+          </picture>
+          <figcaption>
+            Electrofacies prediction comparing model output against interpreted lithofacies across wireline
+            curves — feature engineering around bed boundaries and multi-curve interactions drives most of the
+            gain over raw curve inputs.
+          </figcaption>
+        </figure>
+
+        <h3>3 · Seismic Interpretation &amp; Attribute Fusion</h3>
+        <p>
+          In 3D reflection seismic, convolutional architectures (especially 3D U-Nets trained on synthetic
+          structural volumes) have dramatically shortened first-pass fault detection and salt-body delineation.
+          The winning workflow is never "press button and drill" — it is generating a consistent 3D fault
+          probability cube in hours rather than weeks, freeing the interpreter to focus on trap integrity,
+          seismic-to-well ties, and stratigraphic risk.
+        </p>
+
+        <h3>4 · Statistical Seismology &amp; Earthquake Declustering</h3>
+        <p>
+          Probabilistic seismic hazard analysis requires separating independent background seismicity from
+          triggered aftershocks. Classical windowing rules (Gardner-Knopoff, Reasenberg) rely on fixed regional
+          parameters. In my M.Sc.(Tech.) thesis on <strong>396,267 events in the New Zealand GeoNet
+          catalogue</strong>, training XGBoost on ETAS-simulated catalogues with rescaled nearest-neighbour
+          features (<em>T</em><sup>+</sup>, <em>R</em><sup>+</sup>, sibling counts <em>N</em><sup>+</sup>)
+          reached <strong>0.98 ROC AUC</strong> on synthetic holdouts — and critically, we cross-checked the
+          real-catalogue separation (58.2% background / 41.8% triggered) against unsupervised
+          <strong>Self-Organizing Maps (SOM)</strong> and <strong>HDBSCAN</strong> so the result was not a
+          black box.
+        </p>
+
+        <figure class="blog-media-figure">
+          <picture>
+            <source type="image/webp"
+              srcset="/assets/img/opt/thumbs/earthquake-declustering-clusters-480.webp 480w, /assets/img/opt/thumbs/earthquake-declustering-clusters-900.webp 900w"
+              sizes="(min-width: 800px) 720px, 95vw">
+            <img src="/assets/img/opt/thumbs/earthquake-declustering-clusters-900.jpg"
+              alt="Spatiotemporal clustering of the New Zealand GeoNet earthquake catalogue separating background seismicity from aftershocks"
+              width="900" height="933" loading="lazy" decoding="async">
+          </picture>
+          <figcaption>
+            Separating triggered aftershock sequences from background seismicity across the New Zealand GeoNet
+            catalogue using physics-derived spatiotemporal neighbourhood features. Full results on the
+            <a href="/html/thesis-earthquake-declustering/">thesis page</a>.
+          </figcaption>
+        </figure>
+
+        <h2>Physics-informed features beat bigger models</h2>
+
+        <p>
+          If you only remember one engineering rule for geoscience ML, make it this: <strong>put the physics
+          into the features and constraints before switching to a deeper network.</strong>
+        </p>
+
+        <pre><code class="language-python"># Example: physics-aware feature engineering for well-log ML (blind-well safe)
+def build_petrophysical_features(df, window=7):
+    out = df[["GR", "RHOB", "NPHI", "RT"]].copy()
+    # Density-neutron separation captures gas effect and clay volume
+    out["DN_SEP"] = out["NPHI"] - (2.65 - out["RHOB"]) / (2.65 - 1.0)
+    # Local texture &amp; bed-boundary gradients (respecting depth order)
+    for col in ("GR", "RHOB", "NPHI"):
+        out[f"{col}_GRAD"] = out[col].diff().fillna(0.0)
+        out[f"{col}_STD"]  = out[col].rolling(window, center=True, min_periods=1).std().fillna(0.0)
+    return out</code></pre>
+
+        <p>
+          Notice what happens when you feed density-neutron separation and bed-boundary gradients into a
+          gradient-boosted tree: you encode rock-physics intuition directly into the input space, keep the
+          model interpretable via feature importance, and drastically reduce the data volume needed to
+          generalise to a blind well.
+        </p>
+
+        <h2>A practical checklist before trusting any geoscience ML model</h2>
+
+        <ol>
+          <li>
+            <strong>Split by well, survey, or time window — never by random row.</strong> GroupKFold by
+            <code>well_id</code> prevents spatial data leakage immediately.
+          </li>
+          <li>
+            <strong>Benchmark against the simplest physical baseline first.</strong> Compare ML saturation
+            against <a href="/blog/archie-assumptions.html">Archie / Simandoux</a>, ML shale volume against
+            <a href="/blog/shale-volume-models-in-practice.html">Larionov</a>, and ML declustering against
+            Gardner-Knopoff or Zaliapin NND.
+          </li>
+          <li>
+            <strong>Check physical bounds on every prediction.</strong> Porosity cannot be negative; water
+            saturation stays in [0, 1]; velocities respect Hashin-Shtrikman bounds.
+          </li>
+          <li>
+            <strong>Report uncertainty and out-of-distribution flags.</strong> Probabilities and prediction
+            intervals are actionable in exploration risk; hard labels hide where the model is guessing.
+          </li>
+          <li>
+            <strong>Keep a geoscientist in the loop.</strong> Thin coal seams, ash beds, and overpressured
+            zones look like outliers to every algorithm — and are often the exact intervals that matter most.
+          </li>
+        </ol>
+
+        <div class="takeaways">
+          <h3>Takeaways</h3>
+          <ul>
+            <li>Random row splits leak depth/spatial context; always validate with blind wells or held-out surveys.</li>
+            <li>Tree ensembles (XGBoost, Random Forest, Isolation Forest) + physics-derived features beat naive deep learning on most tabular petrophysics and catalogue tasks.</li>
+            <li>When ground truth is missing, pair synthetic physics simulations (like ETAS) with unsupervised cross-checks (SOM, HDBSCAN) and report the assumptions openly.</li>
+            <li>Machine learning is a force multiplier for geophysical interpretation — never a substitute for rock physics or geological review.</li>
+          </ul>
+        </div>
+
+        <div class="next-prev">
+          <a href="/blog/isolation-forest-for-log-qc.html">
+            <small>Related</small>
+            <b>Why Isolation Forest earns its place in log QC →</b>
+          </a>
+          <a href="/demo/log-analysis-lab.html">
+            <small>Interactive demo</small>
+            <b>Try the Well-Log Analysis Lab →</b>
+          </a>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="doc-foot">
+    <div class="doc-foot-inner">
+      <small>© 2025–2026 Md Ashraf Ali · Applied Geophysicist, IIT (ISM) Dhanbad</small>
+      <nav class="doc-foot-links" aria-label="Related">
+        <a href="/">Portfolio</a>
+        <a href="/blog/">All writing</a>
+        <a href="/case-studies/petroarx.html">PetroARX case study</a>
+        <a href="mailto:ashraf.ism49@gmail.com">Contact</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var bar = document.getElementById('progress'), t = false;
+      function up() {
+        var m = document.documentElement.scrollHeight - window.innerHeight;
+        bar.style.width = (m > 0 ? (window.scrollY / m) * 100 : 0) + '%';
+        t = false;
+      }
+      window.addEventListener('scroll', function () {
+        if (!t) { window.requestAnimationFrame(up); t = true; }
+      }, { passive: true });
+      up();
+    }());
+  </script>
+</body>
+
+</html>

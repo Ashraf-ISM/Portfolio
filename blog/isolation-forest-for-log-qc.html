@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Isolation Forest for Well-Log QC | Md Ashraf Ali</title>
+  <meta name="description"
+    content="Z-score and threshold QC fail on multimodal, multivariate well logs. Learn how Isolation Forest and derived features fix log QC without erasing geology.">
+  <meta name="author" content="Md Ashraf Ali">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://ash-geophysics.netlify.app/blog/isolation-forest-for-log-qc.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Md Ashraf Ali — Applied Geophysicist">
+  <meta property="og:url" content="https://ash-geophysics.netlify.app/blog/isolation-forest-for-log-qc.html">
+  <meta property="og:title" content="Why Isolation Forest Earns Its Place in Well-Log QC">
+  <meta property="og:description"
+    content="Well logs are multimodal and multivariate. Univariate QC cannot see that. Here is what changes when you switch to Isolation Forest.">
+  <meta property="og:image" content="https://ash-geophysics.netlify.app/assets/img/social-preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Md Ashraf Ali — Applied Geophysicist, IIT (ISM) Dhanbad">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Why Isolation Forest Earns Its Place in Well-Log QC">
+  <meta name="twitter:description"
+    content="Well logs are multimodal and multivariate. Univariate QC cannot see that. Here is what changes when you switch to Isolation Forest.">
+  <meta name="twitter:image" content="https://ash-geophysics.netlify.app/assets/img/social-preview.png">
+  <link rel="icon" href="/assets/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/icons/apple-touch-icon.png">
+  <meta name="theme-color" content="#0d7377">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/content.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        "headline": "Why Isolation Forest earns its place in log QC",
+        "description": "Threshold and z-score QC fail on well logs because logs are multimodal and multivariate.",
+        "image": "https://ash-geophysics.netlify.app/assets/img/social-preview.png",
+        "datePublished": "2026-09-29",
+        "dateModified": "2026-11-29",
+        "author": { "@type": "Person", "@id": "https://ash-geophysics.netlify.app/#person", "name": "Md Ashraf Ali" },
+        "publisher": { "@type": "Person", "@id": "https://ash-geophysics.netlify.app/#person", "name": "Md Ashraf Ali" },
+        "mainEntityOfPage": "https://ash-geophysics.netlify.app/blog/isolation-forest-for-log-qc.html",
+        "keywords": "Isolation Forest, anomaly detection, well log quality control, petrophysics, machine learning, outlier detection"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Portfolio", "item": "https://ash-geophysics.netlify.app/" },
+          { "@type": "ListItem", "position": 2, "name": "Writing", "item": "https://ash-geophysics.netlify.app/blog/" },
+          { "@type": "ListItem", "position": 3, "name": "Isolation Forest for Log QC", "item": "https://ash-geophysics.netlify.app/blog/isolation-forest-for-log-qc.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="progress" id="progress"></div>
+
+  <header class="doc-header">
+    <div class="doc-header-inner">
+      <a class="doc-brand" href="/">Md Ashraf <span>Ali</span></a>
+      <nav class="doc-nav" aria-label="Site">
+        <a href="/blog/">Writing</a>
+        <a href="/demo/log-analysis-lab.html">Log Lab</a>
+        <a href="/petrophysics_gui.html">PetroARX</a>
+        <a href="/" class="home">← Portfolio</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="article-wrap">
+      <div class="doc-hero">
+        <p class="eyebrow">Machine learning</p>
+        <h1>Why Isolation Forest earns its place in log QC</h1>
+        <p class="standfirst">
+          Not because it is machine learning. Because well logs are multimodal and multivariate, and the
+          methods most QC scripts use are neither.
+        </p>
+        <div class="doc-meta">
+          <span>29 September 2026</span><span class="dot">·</span>
+          <span>8 min read</span><span class="dot">·</span>
+          <span class="tag">Quality control</span>
+          <span class="tag amber">Machine learning</span>
+        </div>
+      </div>
+
+      <article>
+        <p>
+          A 3,000 m well logged at 0.15 m with ten curves is 200,000 numbers. Nobody inspects that by eye,
+          so everybody automates it, and most automation reaches for one of two tools: a fixed threshold or
+          a z-score. Both are reasonable first instincts. Both break on log data for the same underlying
+          reason.
+        </p>
+
+        <h2>Why the obvious methods fail</h2>
+
+        <p>
+          <strong>Fixed thresholds have no context.</strong> Flagging every gamma ray reading above 250 API
+          catches the tool spikes and misses everything that matters. A 180 API reading inside a clean sand
+          is deeply suspicious. The same 180 API in the middle of a shale is just a shale. The number alone
+          cannot distinguish them, because the information is in the neighbourhood, not the value.
+        </p>
+
+        <p>
+          <strong>Z-scores assume a shape the data does not have.</strong> A z-score asks how many standard
+          deviations a point sits from the mean, which quietly assumes one mean and one mode. A gamma ray
+          histogram across a clastic sequence is bimodal — a sand population and a shale population. The mean
+          sits in the trough between them, where comparatively few real samples live. Points near that mean
+          score as unremarkable when they are geologically the least common, and the tails of both genuine
+          populations get flagged as outliers because they are far from a centre that describes nothing.
+          Interquartile range is more robust but has the same blind spot.
+        </p>
+
+        <p>
+          <strong>Both are univariate.</strong> They score one curve at a time. But the most informative QC
+          signal in a log suite is cross-curve. A density spike that lines up with a caliper enlargement is
+          explainable — the tool lost pad contact in a washout. The identical spike against a smooth caliper
+          is a real problem. Score RHOB on its own and those two are the same number.
+        </p>
+
+        <h2>What Isolation Forest does differently</h2>
+
+        <p>
+          The algorithm inverts the usual framing. Instead of modelling what normal looks like and measuring
+          distance from it, it asks how hard each point is to isolate. Build a tree by repeatedly picking a
+          random feature and a random split value. Points in dense regions need many splits before they end
+          up alone. Points sitting apart from everything fall out in a handful. Average the path length over
+          a forest of such trees and you have an anomaly score.
+        </p>
+
+        <div class="callout">
+          <div class="callout-title">The property that matters</div>
+          <p>
+            Anomalies are isolated in fewer splits <em>because they are few and different</em> — which is the
+            definition of an anomaly, not a proxy for it. No distributional assumption is required anywhere in
+            that argument.
+          </p>
+        </div>
+
+        <p>That buys four things that matter specifically for logs:</p>
+
+        <ul>
+          <li><strong>No distribution assumed.</strong> Bimodal sand-shale data is fine. So is trimodal, or a carbonate section with a completely different character.</li>
+          <li><strong>Natively multivariate.</strong> The splits happen across all supplied features, so a density-caliper relationship is visible to the model without you hand-coding the rule.</li>
+          <li><strong>A score, not a verdict.</strong> You get a ranking. That turns QC from a binary gate into a triage queue, which is what a human reviewer actually needs.</li>
+          <li><strong>Linear time and low memory.</strong> 200,000 samples is nothing. It subsamples by design.</li>
+        </ul>
+
+        <h2>The real work is in the features</h2>
+
+        <p>
+          Here is the part that gets left out of most write-ups. Feeding the raw curves in and accepting the
+          output underperforms badly. Raw values carry no information about local context, and local context
+          is where log problems live. The features that change the result are derived ones:
+        </p>
+
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>Feature</th><th>What it exposes</th></tr></thead>
+            <tbody>
+              <tr><td>Raw curve values</td><td>Absolute out-of-range readings</td></tr>
+              <tr><td>Rolling standard deviation</td><td>Texture — a curve that has gone abnormally quiet or noisy</td></tr>
+              <tr><td>First derivative</td><td>Spikes and steps that no bed boundary explains</td></tr>
+              <tr><td>Residual from a smoothed curve</td><td>Local departures the trend cannot account for</td></tr>
+              <tr><td>MAD score in a moving window</td><td>Robust local outlierness, immune to the global distribution</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>
+          In the QC module I built into <a href="/petrophysics_gui.html">PetroARX</a>, the feature set that
+          performed is exactly this mix: the raw curves under test plus rolling standard deviation, gradient,
+          residual and a MAD score. The algorithm is the easy part. Deciding what to show it is the
+          petrophysics.
+        </p>
+
+        <h2>Contamination is a prior, not a discovery</h2>
+
+        <p>
+          Isolation Forest takes a <code>contamination</code> parameter — the fraction of the data you expect
+          to be anomalous. It sets the threshold on the score distribution. This trips people up constantly,
+          so it is worth being blunt about:
+        </p>
+
+        <blockquote>
+          <p>
+            If you set contamination to 5% and the model flags 5% of your samples, you have learned nothing
+            about your data. You told it how many to flag and it obliged.
+          </p>
+        </blockquote>
+
+        <p>
+          On a 1,495-sample demonstration well in PetroARX, 5% contamination returned 69 flagged samples —
+          4.6%. That number is the parameter reflected back, not evidence about the well. What is genuinely
+          informative is <em>which</em> samples got flagged, how their scores are distributed, and which
+          features drove each detection. A tight cluster of high-scoring samples over a two-metre interval is
+          a finding. Sixty-nine samples scattered uniformly is the algorithm meeting its quota.
+        </p>
+
+        <p>
+          So sweep it. Run 1%, 3%, 5%, 10% and watch which detections survive at the strictest setting. Those
+          are your real problems. The ones that only appear at 10% are the model padding to fill the
+          allocation you gave it.
+        </p>
+
+        <h2>What it cannot tell you</h2>
+
+        <p>
+          This is the caveat that should travel with every anomaly report: <strong>Isolation Forest finds
+          statistically unusual, not wrong.</strong> On a clastic section those overlap often enough to be
+          useful. They are not the same thing, and the gap is full of geology:
+        </p>
+
+        <ul>
+          <li>A thin coal seam is a density and gamma ray anomaly. It is also completely real.</li>
+          <li>A volcanic ash bed spikes gamma ray hard. Real.</li>
+          <li>A tight carbonate stringer in a sand is a resistivity and density anomaly. Real.</li>
+          <li>A genuinely excellent thin reservoir bed is, by construction, unlike its neighbours. Real, and the last thing you want smoothed away.</li>
+        </ul>
+
+        <p>
+          Every one of those will be flagged, and an automated pipeline that deletes or interpolates flagged
+          samples will quietly destroy the most interesting intervals in the well. The output is a list of
+          places a petrophysicist should look. It is not a correction, and it should never be wired directly
+          into one.
+        </p>
+
+        <p>
+          Which is, in the end, the argument for the whole approach. Not that the model knows something you
+          do not — it does not. It reads 200,000 numbers you were never going to read and hands you a ranked
+          shortlist of the two hundred worth your attention. That is a scheduling improvement, and on a
+          multi-well project a scheduling improvement is worth more than a cleverer algorithm.
+        </p>
+
+        <div class="takeaways">
+          <h3>Takeaways</h3>
+          <ul>
+            <li>Z-score QC assumes unimodality; log suites are bimodal by nature, so the mean describes a population that barely exists.</li>
+            <li>The strongest QC signal is cross-curve, which univariate methods cannot see at all.</li>
+            <li>Derived features — rolling σ, gradient, residual, MAD — matter more than the choice of algorithm.</li>
+            <li>Contamination is an instruction, not a measurement. Sweep it and keep the detections that survive the strictest setting.</li>
+            <li>Anomalous ≠ wrong. Never auto-correct on the output; coal, ash and thin pay all flag.</li>
+          </ul>
+        </div>
+
+        <div class="next-prev">
+          <a href="/blog/archie-assumptions.html">
+            <small>Next</small>
+            <b>Archie's four assumptions and where they break</b>
+          </a>
+          <a href="/blog/shale-volume-models-in-practice.html">
+            <small>Previous</small>
+            <b>Four shale-volume models, one gamma ray log</b>
+          </a>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="doc-foot">
+    <div class="doc-foot-inner">
+      <small>© 2025–2026 Md Ashraf Ali · Applied Geophysicist, IIT (ISM) Dhanbad</small>
+      <nav class="doc-foot-links" aria-label="Related">
+        <a href="/">Portfolio</a>
+        <a href="/blog/">All writing</a>
+        <a href="/demo/log-analysis-lab.html">Log Lab</a>
+        <a href="mailto:ashraf.ism49@gmail.com">Contact</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var bar = document.getElementById('progress'), t = false;
+      function up() {
+        var m = document.documentElement.scrollHeight - window.innerHeight;
+        bar.style.width = (m > 0 ? (window.scrollY / m) * 100 : 0) + '%';
+        t = false;
+      }
+      window.addEventListener('scroll', function () {
+        if (!t) { window.requestAnimationFrame(up); t = true; }
+      }, { passive: true });
+      up();
+    }());
+  </script>
+</body>
+
+</html>

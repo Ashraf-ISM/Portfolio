@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Article — Geophysics &amp; Petrophysics Writing | Md Ashraf Ali</title>
+  <meta name="description"
+    content="Technical article on applied geophysics, petrophysics, and machine learning for geoscience by Md Ashraf Ali, IIT (ISM) Dhanbad.">
+  <meta name="author" content="Md Ashraf Ali">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://ash-geophysics.netlify.app/blog/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Md Ashraf Ali — Applied Geophysicist">
+  <meta property="og:title" content="Geophysics &amp; Petrophysics Writing | Md Ashraf Ali">
+  <meta property="og:description"
+    content="Technical notes on applied geophysics, petrophysics, and machine learning for geoscience.">
+  <meta property="og:image" content="https://ash-geophysics.netlify.app/assets/img/social-preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/icons/apple-touch-icon.png">
+  <meta name="theme-color" content="#0d7377">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/content.css">
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="progress" id="progress"></div>
+
+  <header class="doc-header">
+    <div class="doc-header-inner">
+      <a class="doc-brand" href="/">Md Ashraf <span>Ali</span></a>
+      <nav class="doc-nav" aria-label="Site">
+        <a href="/blog/">Writing</a>
+        <a href="/demo/log-analysis-lab.html">Log Lab</a>
+        <a href="/petrophysics_gui.html">PetroARX</a>
+        <a href="/" class="home">← Portfolio</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="article-wrap">
+      <div id="post-state" class="doc-hero" role="status" aria-live="polite">
+        <p class="eyebrow">Loading article</p>
+        <h1>Fetching post…</h1>
+        <p class="standfirst">Please wait a moment while we load this technical article.</p>
+      </div>
+
+      <div id="post-shell" hidden>
+        <div class="doc-hero">
+          <p class="eyebrow" id="post-category">Geoscience</p>
+          <h1 id="post-title"></h1>
+          <p class="standfirst" id="post-excerpt"></p>
+          <div class="doc-meta" id="post-meta"></div>
+        </div>
+
+        <figure class="blog-cover" id="post-cover" hidden>
+          <img id="post-cover-img" src="" alt="" fetchpriority="high" decoding="async">
+        </figure>
+
+        <article id="post-body"></article>
+
+        <div class="next-prev">
+          <a href="/blog/">
+            <small>All articles</small>
+            <b>← Back to Writing</b>
+          </a>
+          <a href="/demo/log-analysis-lab.html">
+            <small>Interactive tool</small>
+            <b>Well-Log Analysis Lab →</b>
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="doc-foot">
+    <div class="doc-foot-inner">
+      <small>© 2025–2026 Md Ashraf Ali · Applied Geophysicist, IIT (ISM) Dhanbad</small>
+      <nav class="doc-foot-links" aria-label="Related">
+        <a href="/">Portfolio</a>
+        <a href="/blog/">All writing</a>
+        <a href="/demo/log-analysis-lab.html">Log Lab</a>
+        <a href="mailto:ashraf.ism49@gmail.com">Contact</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="/assets/js/blog-engine.js" defer></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", async function () {
+      var bar = document.getElementById("progress"), ticking = false;
+      function updateBar() {
+        var m = document.documentElement.scrollHeight - window.innerHeight;
+        bar.style.width = (m > 0 ? (window.scrollY / m) * 100 : 0) + "%";
+        ticking = false;
+      }
+      window.addEventListener("scroll", function () {
+        if (!ticking) { window.requestAnimationFrame(updateBar); ticking = true; }
+      }, { passive: true });
+
+      var params = new URLSearchParams(window.location.search);
+      var slug = (params.get("slug") || "").trim();
+      var stateEl = document.getElementById("post-state");
+      var shellEl = document.getElementById("post-shell");
+
+      if (!slug || !window.BlogEngine) {
+        stateEl.innerHTML =
+          '<p class="eyebrow">Not found</p>' +
+          '<h1>Article not specified</h1>' +
+          '<p class="standfirst">Browse all published articles on the <a href="/blog/">Writing page</a>.</p>';
+        return;
+      }
+
+      var post = await window.BlogEngine.fetchPostBySlug(slug);
+      if (!post) {
+        stateEl.innerHTML =
+          '<p class="eyebrow">404 · Not found</p>' +
+          '<h1>Article not found</h1>' +
+          '<p class="standfirst">This post may be unpublished or moved. Return to <a href="/blog/">all writing</a>.</p>';
+        return;
+      }
+
+      var E = window.BlogEngine;
+      var pageTitle = (post.seo_title || post.title) + " | Md Ashraf Ali";
+      var pageDesc = post.seo_description || post.excerpt || post.title;
+      document.title = pageTitle;
+      var descMeta = document.querySelector('meta[name="description"]');
+      if (descMeta) descMeta.setAttribute("content", pageDesc);
+      var canon = document.querySelector('link[rel="canonical"]');
+      if (canon) canon.setAttribute("href", "https://ash-geophysics.netlify.app/blog/post.html?slug=" + encodeURIComponent(post.slug));
+
+      document.getElementById("post-category").textContent = post.category || "Geoscience";
+      document.getElementById("post-title").textContent = post.title;
+      document.getElementById("post-excerpt").textContent = post.excerpt || "";
+
+      var metaParts = [];
+      var dateStr = E.formatDate(post.published_at || post.created_at);
+      if (dateStr) metaParts.push("<span>" + E.escapeHtml(dateStr) + "</span>");
+      metaParts.push('<span class="dot">·</span><span>' + (post.read_time_min || E.estimateReadTime(post.content_md)) + " min read</span>");
+      if (Array.isArray(post.tags)) {
+        post.tags.slice(0, 4).forEach(function (t, idx) {
+          if (!t) return;
+          metaParts.push('<span class="tag' + (idx % 2 === 1 ? " amber" : "") + '">' + E.escapeHtml(t) + "</span>");
+        });
+      }
+      document.getElementById("post-meta").innerHTML = metaParts.join(" ");
+
+      var coverSrc = E.safeUrl(post.cover_image_url, false);
+      if (coverSrc) {
+        var coverImg = document.getElementById("post-cover-img");
+        coverImg.src = coverSrc;
+        coverImg.alt = post.cover_image_alt || post.title;
+        document.getElementById("post-cover").hidden = false;
+      }
+
+      await E.renderMarkdownInto(document.getElementById("post-body"), post.content_md || "");
+
+      // Inject BlogPosting JSON-LD for search engines that execute JS
+      var ld = document.createElement("script");
+      ld.type = "application/ld+json";
+      ld.textContent = JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        headline: post.title,
+        description: pageDesc,
+        image: coverSrc || "https://ash-geophysics.netlify.app/assets/img/social-preview.png",
+        datePublished: (post.published_at || post.created_at || "").slice(0, 10),
+        dateModified: (post.updated_at || post.published_at || post.created_at || "").slice(0, 10),
+        author: { "@type": "Person", "@id": "https://ash-geophysics.netlify.app/#person", name: "Md Ashraf Ali" },
+        mainEntityOfPage: "https://ash-geophysics.netlify.app/blog/post.html?slug=" + encodeURIComponent(post.slug)
+      });
+      document.head.appendChild(ld);
+
+      stateEl.hidden = true;
+      shellEl.hidden = false;
+      updateBar();
+    });
+  </script>
+</body>
+
+</html>

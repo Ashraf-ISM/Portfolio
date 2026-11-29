@@ -6,9 +6,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <!-- Primary meta -->
-  <title>PetroARX — Python Petrophysics Interpretation Platform | Md Ashraf Ali</title>
+  <title>PetroARX — Python Petrophysics Platform | Md Ashraf Ali</title>
   <meta name="description"
-    content="PetroARX is a PyQt5 petrophysics interpretation platform by Md Ashraf Ali — LAS parsing, ML log QC, formation evaluation and 3D wellbore visualisation.">
+    content="PetroARX is a PyQt5 petrophysics platform by Md Ashraf Ali — LAS parsing, ML log QC, formation evaluation, and 3D wellbore visualisation.">
   <meta name="author" content="Md Ashraf Ali">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://ash-geophysics.netlify.app/petrophysics_gui.html">
@@ -48,35 +48,47 @@
   <link rel="preload" as="image" href="assets/img/petroarx-ui/splash-1536.webp" type="image/webp"
     fetchpriority="high">
 
-  <!-- Structured data: the application described on this page -->
+  <!-- Structured data: SoftwareApplication + Breadcrumbs -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "PetroARX",
-    "alternateName": "PetroARX Petrophysics Interpretation Platform",
-    "softwareVersion": "1.0",
-    "applicationCategory": "GeoscienceApplication",
-    "operatingSystem": "Windows, Linux, macOS",
-    "description": "Desktop platform built with Python and PyQt5 for petrophysical well log interpretation: LAS 2.0/3.0 and CSV ingestion, statistical and machine-learning quality control, shale volume, porosity, water saturation, permeability and net pay workflows, 3D wellbore visualisation, multi-mineral inversion and facies classification.",
-    "featureList": [
-      "LAS 2.0/3.0 and CSV ingestion with curve metadata and unit validation",
-      "Statistical and Isolation Forest log quality control",
-      "Multi-track log plotting, crossplots and histograms",
-      "3D well trajectory visualisation with log ribbons",
-      "Shale volume, porosity, water saturation, permeability and net pay",
-      "Multi-mineral (ELAN) least-squares inversion",
-      "Machine-learning facies classification and missing log prediction",
-      "Embedded Python scripting console"
-    ],
-    "author": {
-      "@type": "Person",
-      "@id": "https://ash-geophysics.netlify.app/#person",
-      "name": "Md Ashraf Ali"
-    },
-    "url": "https://ash-geophysics.netlify.app/petrophysics_gui.html",
-    "screenshot": "https://ash-geophysics.netlify.app/assets/img/petroarx-ui/dashboard-1600.jpg",
-    "softwareHelp": "https://ash-geophysics.netlify.app/user-doc.html"
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "PetroARX",
+        "alternateName": "PetroARX Petrophysics Interpretation Platform",
+        "softwareVersion": "1.0",
+        "applicationCategory": "GeoscienceApplication",
+        "operatingSystem": "Windows, Linux, macOS",
+        "description": "Desktop platform built with Python and PyQt5 for petrophysical well log interpretation: LAS 2.0/3.0 and CSV ingestion, statistical and machine-learning quality control, shale volume, porosity, water saturation, permeability and net pay workflows, 3D wellbore visualisation, multi-mineral inversion and facies classification.",
+        "featureList": [
+          "LAS 2.0/3.0 and CSV ingestion with curve metadata and unit validation",
+          "Statistical and Isolation Forest log quality control",
+          "Multi-track log plotting, crossplots and histograms",
+          "3D well trajectory visualisation with log ribbons",
+          "Shale volume, porosity, water saturation, permeability and net pay",
+          "Multi-mineral (ELAN) least-squares inversion",
+          "Machine-learning facies classification and missing log prediction",
+          "Embedded Python scripting console"
+        ],
+        "author": {
+          "@type": "Person",
+          "@id": "https://ash-geophysics.netlify.app/#person",
+          "name": "Md Ashraf Ali"
+        },
+        "url": "https://ash-geophysics.netlify.app/petrophysics_gui.html",
+        "image": "https://ash-geophysics.netlify.app/assets/img/petroarx-ui/splash-1536.jpg",
+        "screenshot": "https://ash-geophysics.netlify.app/assets/img/petroarx-ui/dashboard-1600.jpg",
+        "softwareHelp": "https://ash-geophysics.netlify.app/user-doc.html"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Portfolio", "item": "https://ash-geophysics.netlify.app/" },
+          { "@type": "ListItem", "position": 2, "name": "PetroARX", "item": "https://ash-geophysics.netlify.app/petrophysics_gui.html" }
+        ]
+      }
+    ]
   }
   </script>
 
@@ -604,7 +616,7 @@
         <div class="hero-grid">
           <div>
             <p class="hero-tagline">Petrophysics · Intelligence · Insight</p>
-            <h1>PetroARX<br><span class="accent">Interpretation Platform</span></h1>
+            <h1>PetroARX <br><span class="accent">Interpretation Platform</span></h1>
             <p class="hero-lede">
               A desktop platform for well-log interpretation, built in Python and PyQt5. It takes a LAS file
               from raw curves through quality control, formation evaluation and machine-learning analytics
@@ -644,7 +656,7 @@
     </section>
 
     <!-- ============================================ STAT BAND ====== -->
-    <section class="stat-band" aria-label="Platform at a glance">
+    <section class="stat-band" id="overview" aria-label="Platform at a glance">
       <div class="wrap">
         <div class="stat-grid">
           <div class="stat">

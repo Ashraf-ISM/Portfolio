@@ -3,45 +3,67 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PetroARX User Guide — Petrophysical Analysis Desktop App | Md Ashraf Ali</title>
-    <meta name="description" content="User documentation for PetroARX, the Python desktop application for petrophysical well log analysis built by Md Ashraf Ali — installation, data loading, visualization, and formation evaluation.">
+    <title>PetroARX User Guide &amp; Documentation | Md Ashraf Ali</title>
+    <meta name="description" content="Complete user guide for PetroARX, a Python PyQt5 desktop app for well-log analysis — covering installation, LAS loading, QC, and formation evaluation.">
     <meta name="author" content="Md Ashraf Ali">
     <meta name="robots" content="index, follow, max-image-preview:large">
     <link rel="canonical" href="https://ash-geophysics.netlify.app/user-doc.html">
-    <meta property="og:type" content="website">
+    <meta property="og:type" content="article">
     <meta property="og:site_name" content="Md Ashraf Ali — Applied Geophysicist">
     <meta property="og:url" content="https://ash-geophysics.netlify.app/user-doc.html">
-    <meta property="og:title" content="PetroARX User Guide — Petrophysical Analysis Desktop App | Md Ashraf Ali">
-    <meta property="og:description" content="User documentation for PetroARX, the Python desktop application for petrophysical well log analysis built by Md Ashraf Ali — installation, data loading, visualization, and formation evaluation.">
+    <meta property="og:title" content="PetroARX User Guide &amp; Documentation | Md Ashraf Ali">
+    <meta property="og:description" content="Complete user guide for PetroARX, a Python PyQt5 desktop app for well-log analysis — covering installation, LAS loading, QC, and formation evaluation.">
     <meta property="og:image" content="https://ash-geophysics.netlify.app/assets/img/social-preview.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="Md Ashraf Ali — Applied Geophysicist, IIT (ISM) Dhanbad">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="PetroARX User Guide — Petrophysical Analysis Desktop App | Md Ashraf Ali">
-    <meta name="twitter:description" content="User documentation for PetroARX, the Python desktop application for petrophysical well log analysis built by Md Ashraf Ali — installation, data loading, visualization, and formation evaluation.">
+    <meta name="twitter:title" content="PetroARX User Guide &amp; Documentation | Md Ashraf Ali">
+    <meta name="twitter:description" content="Complete user guide for PetroARX, a Python PyQt5 desktop app for well-log analysis — covering installation, LAS loading, QC, and formation evaluation.">
     <meta name="twitter:image" content="https://ash-geophysics.netlify.app/assets/img/social-preview.png">
     <link rel="icon" href="/assets/favicon.ico" sizes="any">
     <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/icons/apple-touch-icon.png">
     <meta name="theme-color" content="#0f172a">
 
-    <!-- Structured data: technical documentation -->
+    <!-- Structured data: TechArticle + Breadcrumbs -->
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
-        "@type": "TechArticle",
-        "headline": "PetroARX User Guide and Documentation",
-        "description": "Comprehensive user manual for the PetroARX petrophysical analysis desktop application.",
-        "author": {
-            "@type": "Person",
-            "@id": "https://ash-geophysics.netlify.app/#person",
-            "name": "Md Ashraf Ali"
-        },
-        "about": {
-            "@type": "SoftwareApplication",
-            "name": "PetroARX"
-        },
-        "url": "https://ash-geophysics.netlify.app/user-doc.html"
+        "@graph": [
+            {
+                "@type": "TechArticle",
+                "headline": "PetroARX User Guide and Documentation",
+                "description": "Complete user guide for PetroARX, a Python PyQt5 desktop app for well-log analysis — covering installation, LAS loading, QC, and formation evaluation.",
+                "image": "https://ash-geophysics.netlify.app/assets/img/petroarx-ui/dashboard-1600.jpg",
+                "datePublished": "2024-11-01",
+                "dateModified": "2026-11-29",
+                "author": {
+                    "@type": "Person",
+                    "@id": "https://ash-geophysics.netlify.app/#person",
+                    "name": "Md Ashraf Ali"
+                },
+                "publisher": {
+                    "@type": "Person",
+                    "@id": "https://ash-geophysics.netlify.app/#person",
+                    "name": "Md Ashraf Ali"
+                },
+                "about": {
+                    "@type": "SoftwareApplication",
+                    "name": "PetroARX",
+                    "url": "https://ash-geophysics.netlify.app/petrophysics_gui.html"
+                },
+                "mainEntityOfPage": "https://ash-geophysics.netlify.app/user-doc.html",
+                "url": "https://ash-geophysics.netlify.app/user-doc.html"
+            },
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    { "@type": "ListItem", "position": 1, "name": "Portfolio", "item": "https://ash-geophysics.netlify.app/" },
+                    { "@type": "ListItem", "position": 2, "name": "PetroARX", "item": "https://ash-geophysics.netlify.app/petrophysics_gui.html" },
+                    { "@type": "ListItem", "position": 3, "name": "User Guide", "item": "https://ash-geophysics.netlify.app/user-doc.html" }
+                ]
+            }
+        ]
     }
     </script>
 
@@ -385,7 +407,7 @@
 
     <main>
         <header style="text-align: center; margin-bottom: 2rem; padding-bottom: 2rem; border-bottom: 1px solid var(--border-color);">
-            <h1 style="font-size: 3rem; color: #fff;">PetroARX</h1>
+            <h1 style="font-size: 3rem; color: #fff;">PetroARX User Guide</h1>
             <p style="font-size: 1.5rem; color: var(--accent-primary);">Petrophysics Analysis Desktop Application</p>
             <p style="color: var(--text-secondary);">Version 1.0 | Developed by Md Ashraf Ali at IIT (ISM) Dhanbad | Sep - Nov 2024</p>
         </header>

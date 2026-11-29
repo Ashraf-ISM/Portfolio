@@ -184,6 +184,91 @@ create policy "vault_delete_own" on storage.objects
   );
 
 -- ============================================================================
+-- 6. BLOG POSTS (CMS managed in /manage/admin/blog.html, public read when published)
+-- ============================================================================
+create table if not exists public.blog_posts (
+  id               uuid primary key default gen_random_uuid(),
+  user_id          uuid not null references auth.users(id) on delete cascade,
+  title            text not null,
+  slug             text not null unique,
+  excerpt          text not null default '',
+  category         text not null default 'Geoscience AI/ML',
+  tags             text[] not null default '{}',
+  cover_image_url  text,
+  cover_image_alt  text,
+  content_md       text not null default '',
+  read_time_min    integer not null default 5,
+  status           text not null default 'draft' check (status in ('draft', 'published')),
+  featured         boolean not null default false,
+  seo_title        text,
+  seo_description  text,
+  published_at     timestamptz,
+  created_at       timestamptz not null default now(),
+  updated_at       timestamptz not null default now()
+);
+
+create index if not exists blog_posts_status_pub_idx on public.blog_posts (status, published_at desc);
+create index if not exists blog_posts_slug_idx       on public.blog_posts (slug);
+create index if not exists blog_posts_user_idx       on public.blog_posts (user_id, updated_at desc);
+
+drop trigger if exists trg_blog_posts_updated_at on public.blog_posts;
+create trigger trg_blog_posts_updated_at
+  before update on public.blog_posts
+  for each row execute function public.set_updated_at();
+
+alter table public.blog_posts enable row level security;
+
+-- Anyone (including anonymous portfolio visitors) can read published posts
+drop policy if exists "blog_select_published" on public.blog_posts;
+create policy "blog_select_published" on public.blog_posts
+  for select using (status = 'published' or auth.uid() = user_id);
+
+-- Only the signed-in owner can create, edit, or delete posts
+drop policy if exists "blog_insert_own" on public.blog_posts;
+create policy "blog_insert_own" on public.blog_posts
+  for insert with check (auth.uid() = user_id);
+
+drop policy if exists "blog_update_own" on public.blog_posts;
+create policy "blog_update_own" on public.blog_posts
+  for update using (auth.uid() = user_id) with check (auth.uid() = user_id);
+
+drop policy if exists "blog_delete_own" on public.blog_posts;
+create policy "blog_delete_own" on public.blog_posts
+  for delete using (auth.uid() = user_id);
+
+-- ============================================================================
+-- 7. BLOG MEDIA STORAGE BUCKET (public read for blog photos & videos; owner write)
+-- ============================================================================
+insert into storage.buckets (id, name, public)
+values ('blog-media', 'blog-media', true)
+on conflict (id) do update set public = true;
+
+drop policy if exists "blog_media_public_read" on storage.objects;
+create policy "blog_media_public_read" on storage.objects
+  for select using (bucket_id = 'blog-media');
+
+drop policy if exists "blog_media_insert_own" on storage.objects;
+create policy "blog_media_insert_own" on storage.objects
+  for insert with check (
+    bucket_id = 'blog-media'
+    and auth.uid()::text = (storage.foldername(name))[1]
+  );
+
+drop policy if exists "blog_media_update_own" on storage.objects;
+create policy "blog_media_update_own" on storage.objects
+  for update using (
+    bucket_id = 'blog-media'
+    and auth.uid()::text = (storage.foldername(name))[1]
+  );
+
+drop policy if exists "blog_media_delete_own" on storage.objects;
+create policy "blog_media_delete_own" on storage.objects
+  for delete using (
+    bucket_id = 'blog-media'
+    and auth.uid()::text = (storage.foldername(name))[1]
+  );
+
+-- ============================================================================
 -- Done. Next steps live in README-ADMIN.md:
 --   1. Enable Email auth provider, create your one admin account.
 --   2. Copy your Project URL + anon key into admin/js/config.js (gitignored).
