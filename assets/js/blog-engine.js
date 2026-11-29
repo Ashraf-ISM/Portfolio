@@ -6,19 +6,15 @@
 (function (global) {
   "use strict";
 
-  const PUBLIC_SUPABASE_URL = "https://yeahjajalcrilrwjknrt.supabase.co";
-  const PUBLIC_SUPABASE_ANON = "sb_publishable_fJVkOz10DEYJMmRkCI1yMA_3jRIFZe1";
-
   function getConfig() {
     const cfg = global.ASHRAF_VAULT_CONFIG || {};
-    return {
-      url: (cfg.SUPABASE_URL && !cfg.SUPABASE_URL.includes("YOUR-PROJECT-REF"))
-        ? cfg.SUPABASE_URL
-        : PUBLIC_SUPABASE_URL,
-      anonKey: (cfg.SUPABASE_ANON_KEY && !cfg.SUPABASE_ANON_KEY.includes("YOUR-PUBLIC"))
-        ? cfg.SUPABASE_ANON_KEY
-        : PUBLIC_SUPABASE_ANON,
-    };
+    const url = (cfg.SUPABASE_URL && !cfg.SUPABASE_URL.includes("YOUR-PROJECT-REF"))
+      ? cfg.SUPABASE_URL
+      : "";
+    const anonKey = (cfg.SUPABASE_ANON_KEY && !cfg.SUPABASE_ANON_KEY.includes("YOUR-PUBLIC"))
+      ? cfg.SUPABASE_ANON_KEY
+      : "";
+    return { url, anonKey };
   }
 
   function escapeHtml(str) {

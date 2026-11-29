@@ -56,13 +56,21 @@ else
   fi
 fi
 
-# 4. Push Well-log to GitHub
+# 4. Push Well-log and keep main in sync (Netlify production builds from main)
 echo "Pushing ${TARGET_BRANCH} to origin..."
 git push origin "${TARGET_BRANCH}"
 
-# 5. Return to the branch you started on
-if [[ "${CURRENT_BRANCH}" != "${TARGET_BRANCH}" ]]; then
+if [[ "${CURRENT_BRANCH}" == "${TARGET_BRANCH}" ]]; then
+  echo "Syncing main with ${TARGET_BRANCH}..."
+  git checkout main
+  if git show-ref --verify --quiet "refs/remotes/origin/main"; then
+    git merge --no-edit origin/main
+  fi
+  git merge --no-edit "${TARGET_BRANCH}"
+  git push origin main
+  git checkout "${TARGET_BRANCH}"
+else
   git checkout "${CURRENT_BRANCH}"
 fi
 
-echo "Done! Changes pushed to origin/${TARGET_BRANCH}."
+echo "Done! Both Well-log and main are synced and pushed to origin."
