@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ML Earthquake Declustering Case Study | Md Ashraf Ali</title>
+  <meta name="description"
+    content="How Md Ashraf Ali declustered 396,267 New Zealand GeoNet earthquakes with XGBoost, SOM, and HDBSCAN — tackling missing ground-truth labels and validation.">
+  <meta name="author" content="Md Ashraf Ali">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://ash-geophysics.netlify.app/case-studies/earthquake-declustering.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Md Ashraf Ali — Applied Geophysicist">
+  <meta property="og:url" content="https://ash-geophysics.netlify.app/case-studies/earthquake-declustering.html">
+  <meta property="og:title" content="Case Study: Machine-Learning Earthquake Declustering">
+  <meta property="og:description"
+    content="396,267 New Zealand GeoNet events, no ground truth, and the methodological problem that shaped the whole project.">
+  <meta property="og:image" content="https://ash-geophysics.netlify.app/assets/img/social-preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Md Ashraf Ali — Applied Geophysicist, IIT (ISM) Dhanbad">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Case Study: Machine-Learning Earthquake Declustering">
+  <meta name="twitter:description"
+    content="396,267 New Zealand GeoNet events, no ground truth, and the methodological problem that shaped the whole project.">
+  <meta name="twitter:image" content="https://ash-geophysics.netlify.app/assets/img/social-preview.png">
+  <link rel="icon" href="/assets/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/icons/apple-touch-icon.png">
+  <meta name="theme-color" content="#0d7377">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/content.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Case study: Machine-learning earthquake declustering",
+        "description": "Separating background from triggered seismicity in the New Zealand GeoNet catalogue using machine learning.",
+        "image": "https://ash-geophysics.netlify.app/assets/img/social-preview.png",
+        "datePublished": "2026-09-29",
+        "dateModified": "2026-11-29",
+        "author": { "@type": "Person", "@id": "https://ash-geophysics.netlify.app/#person", "name": "Md Ashraf Ali" },
+        "publisher": { "@type": "Person", "@id": "https://ash-geophysics.netlify.app/#person", "name": "Md Ashraf Ali" },
+        "mainEntityOfPage": "https://ash-geophysics.netlify.app/case-studies/earthquake-declustering.html",
+        "keywords": "earthquake declustering, machine learning, GeoNet New Zealand, XGBoost, SOM, HDBSCAN, seismology"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Portfolio", "item": "https://ash-geophysics.netlify.app/" },
+          { "@type": "ListItem", "position": 2, "name": "Earthquake Declustering Case Study", "item": "https://ash-geophysics.netlify.app/case-studies/earthquake-declustering.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="progress" id="progress"></div>
+
+  <header class="doc-header">
+    <div class="doc-header-inner">
+      <a class="doc-brand" href="/">Md Ashraf <span>Ali</span></a>
+      <nav class="doc-nav" aria-label="Site">
+        <a href="/#services">Projects</a>
+        <a href="/blog/">Writing</a>
+        <a href="/html/thesis-earthquake-declustering/">Full results</a>
+        <a href="/" class="home">← Portfolio</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="article-wrap">
+      <div class="doc-hero">
+        <p class="eyebrow">Case study · Master's research</p>
+        <h1>Teaching a model to tell an aftershock from an earthquake</h1>
+        <p class="standfirst">
+          396,267 events in the New Zealand GeoNet catalogue, no ground-truth labels anywhere in it, and a
+          hazard calculation downstream that assumes you got the separation right.
+        </p>
+        <div class="doc-meta">
+          <span class="tag">Seismology</span>
+          <span class="tag amber">Machine learning</span>
+          <span>M.Sc (Tech) thesis · IIT (ISM) Dhanbad</span><span class="dot">·</span>
+          <span>2024–2025</span>
+        </div>
+      </div>
+
+      <article>
+
+        <div class="metric-row">
+          <div class="metric"><b>396,267</b><span>Events processed</span></div>
+          <div class="metric"><b>58.2%</b><span>Classified background</span></div>
+          <div class="metric"><b>41.8%</b><span>Classified triggered</span></div>
+          <div class="metric"><b>0.98</b><span>ROC AUC (synthetic test)</span></div>
+        </div>
+
+        <div class="phase">
+          <p class="phase-label">Problem</p>
+          <h2>Hazard maths assumes something the catalogue does not provide</h2>
+          <p>
+            Probabilistic seismic hazard analysis rests on an assumption that earthquakes arrive as a
+            Poisson process — independent events at a stationary rate. Real catalogues violate that badly.
+            A single mainshock generates thousands of aftershocks, and those are not independent of anything.
+            Leave them in and you overestimate the background rate; the hazard curve, the building code
+            derived from it and the insurance model behind that all inherit the error.
+          </p>
+          <p>
+            So catalogues get <em>declustered</em> before use. The classical methods — Gardner-Knopoff
+            space-time windows, Reasenberg's interaction zones, Zaliapin's nearest-neighbour distance — all
+            work, and all carry the same weakness: they depend on parameters chosen by the analyst and tuned
+            to a particular region. Two competent seismologists can decluster the same catalogue and disagree
+            about the background rate by a wide margin, with no experiment available to settle it.
+          </p>
+        </div>
+
+        <div class="phase">
+          <p class="phase-label">Data</p>
+          <h2>New Zealand, because it is a natural laboratory</h2>
+          <p>
+            The GeoNet catalogue covers one of the most seismically active and best-instrumented plate
+            boundaries on earth — oblique subduction along the Hikurangi margin in the north giving way to
+            the transpressive Alpine Fault in the south. It is dense, it is long, and it contains several
+            well-documented aftershock sequences whose behaviour is independently understood.
+          </p>
+          <p>
+            That last point matters more than the size. A catalogue where the answer is partly known from
+            other evidence gives you something to check against, which is exactly what this problem is
+            otherwise short of.
+          </p>
+        </div>
+
+        <div class="phase">
+          <p class="phase-label">The hard part</p>
+          <h2>There are no labels, and that shapes everything</h2>
+          <p>
+            Supervised classification needs examples of both classes. Nobody has ever observed an earthquake
+            and recorded, as a matter of fact, that it was triggered rather than background. Triggering is an
+            inference, not a measurement. The catalogue has an origin time, a location, a depth and a
+            magnitude, and that is all it has.
+          </p>
+          <blockquote>
+            <p>
+              The central methodological problem is not choosing a classifier. It is manufacturing a
+              training set for a phenomenon nobody can label.
+            </p>
+          </blockquote>
+          <p>
+            There is no way around this that does not cost you something. Label the real catalogue with a
+            classical declustering algorithm and your model learns to imitate Gardner-Knopoff, inheriting its
+            assumptions while obscuring them behind a neural network — strictly worse than using
+            Gardner-Knopoff honestly. Or simulate catalogues from a triggering model where every event's
+            parentage is known by construction, train there, and accept that your model has learned the
+            simulator's physics and may not transfer.
+          </p>
+          <p>
+            I took the second route, and the whole credibility of the result rests on how openly that
+            trade-off is reported.
+          </p>
+        </div>
+
+        <div class="phase">
+          <p class="phase-label">Approach</p>
+          <h2>Supervised on synthetic, unsupervised as the check</h2>
+          <p>
+            Two lines of attack, chosen so that their failure modes do not overlap:
+          </p>
+          <ul>
+            <li>
+              <strong>Gradient boosting (XGBoost) trained on simulated catalogues.</strong> Events carry
+              features derived from their spatiotemporal neighbourhood — separations in time, distance and
+              magnitude from candidate parents, local rate, and the rescaled nearest-neighbour distances that
+              make clustered and background populations separable. Ground truth exists because the simulator
+              assigned it.
+            </li>
+            <li>
+              <strong>Unsupervised structure-finding (SOM and HDBSCAN) on the real catalogue.</strong>
+              These need no labels at all, so they cannot inherit the simulator's assumptions. If the
+              supervised model and the clustering independently carve the catalogue the same way, that
+              agreement is evidence. If they disagree, the disagreement is the finding.
+            </li>
+          </ul>
+          <p>
+            The point of running both was never to pick a winner on a leaderboard. It was to get two
+            opinions that could not have copied each other.
+          </p>
+        </div>
+
+        <div class="phase">
+          <p class="phase-label">Result</p>
+          <h2>What the numbers say — and what they do not</h2>
+          <p>
+            On held-out synthetic data the XGBoost classifier reached <strong>97.44% accuracy</strong> with a
+            <strong>ROC AUC of 0.98</strong>. Applied to the real GeoNet catalogue, it separated the 396,267
+            events into <strong>230,758 background (58.23%)</strong> and <strong>165,509 triggered
+            (41.77%)</strong>.
+          </p>
+          <div class="callout warn">
+            <div class="callout-title">Read the accuracy figure carefully</div>
+            <p>
+              97.44% is performance <em>on synthetic test data</em>. It is a statement about how well the
+              model recovers labels from the process that generated them — not a claim that 97.44% of real
+              New Zealand earthquakes were classified correctly. That second number is unmeasurable, because
+              the real catalogue has no labels to be right or wrong about. Any write-up that blurs the two is
+              overselling.
+            </p>
+          </div>
+          <p>
+            What can honestly be claimed is narrower and still useful: the classifier learns the triggering
+            structure of a simulated catalogue almost perfectly; applied to real data it produces a
+            background fraction consistent with the unsupervised clustering; and the resulting background
+            events look Poissonian under the tests that declustering is supposed to deliver. The full
+            methodology, per-model scores and figures are on the
+            <a href="/html/thesis-earthquake-declustering/">detailed results page</a>.
+          </p>
+        </div>
+
+        <div class="phase">
+          <p class="phase-label">Reflection</p>
+          <h2>What I would do differently</h2>
+          <ul>
+            <li>
+              <strong>Simulate a wider family of catalogues.</strong> Training on one triggering
+              parameterisation teaches the model one world. Sweeping the productivity, decay and
+              magnitude-distribution parameters across their plausible ranges would produce a classifier that
+              is less accurate on any single simulation and considerably more trustworthy on real data. That
+              is the trade I would now take.
+            </li>
+            <li>
+              <strong>Report uncertainty per event, not just a class.</strong> A calibrated probability that
+              an event is triggered is far more useful downstream than a hard label, because hazard
+              calculations can propagate it. Hard labels throw that information away at the last step.
+            </li>
+            <li>
+              <strong>Benchmark against the classical methods on the same catalogue.</strong> The interesting
+              question is not whether the model is accurate in the abstract but where it and Gardner-Knopoff
+              disagree, and whether those specific events have anything in common. That comparison is the
+              natural next paper.
+            </li>
+          </ul>
+        </div>
+
+        <hr>
+
+        <p style="font-size:.93rem;color:var(--ink-mute);">
+          Supervised by Dr. Niptika Jana, Department of Applied Geophysics, IIT (ISM) Dhanbad.
+          Accepted at ICSAE 2025 (Paper ID ICSAE2025-11005).
+        </p>
+
+        <div class="next-prev">
+          <a href="/html/thesis-earthquake-declustering/">
+            <small>Full technical detail</small>
+            <b>Methodology, models and figures →</b>
+          </a>
+          <a href="https://github.com/Ashraf-ISM/master-thesis-declustering-using-ml/tree/main" target="_blank" rel="noopener">
+            <small>Source</small>
+            <b>GitHub repository →</b>
+          </a>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="doc-foot">
+    <div class="doc-foot-inner">
+      <small>© 2025–2026 Md Ashraf Ali · Applied Geophysicist, IIT (ISM) Dhanbad</small>
+      <nav class="doc-foot-links" aria-label="Related">
+        <a href="/">Portfolio</a>
+        <a href="/case-studies/petroarx.html">PetroARX case study</a>
+        <a href="/blog/">Writing</a>
+        <a href="mailto:ashraf.ism49@gmail.com">Contact</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var bar = document.getElementById('progress'), t = false;
+      function up() {
+        var m = document.documentElement.scrollHeight - window.innerHeight;
+        bar.style.width = (m > 0 ? (window.scrollY / m) * 100 : 0) + '%';
+        t = false;
+      }
+      window.addEventListener('scroll', function () {
+        if (!t) { window.requestAnimationFrame(up); t = true; }
+      }, { passive: true });
+      up();
+    }());
+  </script>
+</body>
+
+</html>

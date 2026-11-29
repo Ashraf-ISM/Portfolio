@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Archie's Four Assumptions &amp; Where They Break | Md Ashraf</title>
+  <meta name="description"
+    content="Archie's equation assumes clean, water-wet sandstone. See all four assumptions, which direction each failure pushes Sw, and when to use shaly-sand models.">
+  <meta name="author" content="Md Ashraf Ali">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://ash-geophysics.netlify.app/blog/archie-assumptions.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Md Ashraf Ali — Applied Geophysicist">
+  <meta property="og:url" content="https://ash-geophysics.netlify.app/blog/archie-assumptions.html">
+  <meta property="og:title" content="Archie's Four Assumptions and Where They Break">
+  <meta property="og:description"
+    content="Four conditions, four failure modes, and which direction each violation pushes water saturation (Sw).">
+  <meta property="og:image" content="https://ash-geophysics.netlify.app/assets/img/social-preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Md Ashraf Ali — Applied Geophysicist, IIT (ISM) Dhanbad">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Archie's Four Assumptions and Where They Break">
+  <meta name="twitter:description"
+    content="Four conditions, four failure modes, and which direction each violation pushes water saturation (Sw).">
+  <meta name="twitter:image" content="https://ash-geophysics.netlify.app/assets/img/social-preview.png">
+  <link rel="icon" href="/assets/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/icons/apple-touch-icon.png">
+  <meta name="theme-color" content="#0d7377">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/content.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        "headline": "Archie's four assumptions and where they break",
+        "description": "The four conditions Archie's equation assumes, and which direction each violation pushes water saturation.",
+        "image": "https://ash-geophysics.netlify.app/assets/img/social-preview.png",
+        "datePublished": "2026-09-29",
+        "dateModified": "2026-11-29",
+        "author": { "@type": "Person", "@id": "https://ash-geophysics.netlify.app/#person", "name": "Md Ashraf Ali" },
+        "publisher": { "@type": "Person", "@id": "https://ash-geophysics.netlify.app/#person", "name": "Md Ashraf Ali" },
+        "mainEntityOfPage": "https://ash-geophysics.netlify.app/blog/archie-assumptions.html",
+        "keywords": "Archie equation, water saturation, cementation exponent, Waxman-Smits, petrophysics, Pickett plot"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Portfolio", "item": "https://ash-geophysics.netlify.app/" },
+          { "@type": "ListItem", "position": 2, "name": "Writing", "item": "https://ash-geophysics.netlify.app/blog/" },
+          { "@type": "ListItem", "position": 3, "name": "Archie's four assumptions", "item": "https://ash-geophysics.netlify.app/blog/archie-assumptions.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="progress" id="progress"></div>
+
+  <header class="doc-header">
+    <div class="doc-header-inner">
+      <a class="doc-brand" href="/">Md Ashraf <span>Ali</span></a>
+      <nav class="doc-nav" aria-label="Site">
+        <a href="/blog/">Writing</a>
+        <a href="/demo/log-analysis-lab.html">Log Lab</a>
+        <a href="/petrophysics_gui.html">PetroARX</a>
+        <a href="/" class="home">← Portfolio</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="article-wrap">
+      <div class="doc-hero">
+        <p class="eyebrow">Formation evaluation</p>
+        <h1>Archie's four assumptions and where they break</h1>
+        <p class="standfirst">
+          It is an empirical curve fit to a handful of clean Gulf Coast sandstone cores from 1942. It is also
+          load-bearing for most of the world's reserves. Both of those are true at once.
+        </p>
+        <div class="doc-meta">
+          <span>29 September 2026</span><span class="dot">·</span>
+          <span>9 min read</span><span class="dot">·</span>
+          <span class="tag">Petrophysics</span>
+          <span class="tag amber">Saturation</span>
+        </div>
+      </div>
+
+      <article>
+        <p>
+          Gus Archie published the relationship in 1942 after measuring resistivity on brine-saturated
+          sandstone cores. There is no derivation from first principles. It is a fit:
+        </p>
+
+        <div class="eq">
+          S<sub>w</sub> = [ (a · R<sub>w</sub>) / (Φ<sup>m</sup> · R<sub>t</sub>) ]<sup>1/n</sup>
+          <span class="where">
+            a — tortuosity factor · m — cementation exponent · n — saturation exponent ·
+            R<sub>w</sub> — formation water resistivity · R<sub>t</sub> — true formation resistivity
+          </span>
+        </div>
+
+        <p>
+          The equation carries four assumptions. None of them is exotic, all of them are routinely violated,
+          and the useful thing is not knowing <em>that</em> they break but knowing <em>which direction</em>
+          each failure pushes your answer.
+        </p>
+
+        <h2>1 · The formation is clean</h2>
+
+        <p>
+          Archie assumes the only conductive path through the rock is the brine in the pores. The matrix is
+          an insulator. Clay minerals are not insulators — the electrical double layer on clay surfaces
+          carries current independently of how much water sits in the pore space.
+        </p>
+
+        <p>
+          So in a shaly sand, the measured R<sub>t</sub> is lower than a clean rock at the same hydrocarbon
+          saturation would give. Feed that lower R<sub>t</sub> into Archie and saturation comes out
+          <strong>too high</strong>. Archie is <em>pessimistic</em> in shaly sands — it hides pay.
+        </p>
+
+        <div class="callout warn">
+          <div class="callout-title">Direction of error</div>
+          <p>
+            Clay conductivity → R<sub>t</sub> reads low → S<sub>w</sub> computes high → hydrocarbon volume
+            underestimated. If your shaly sands look wet and the mud log disagrees, this is the first thing
+            to check.
+          </p>
+        </div>
+
+        <p>
+          The shaly-sand models all exist to subtract the clay's contribution before solving for saturation.
+          <strong>Waxman-Smits</strong> works from cation exchange capacity, which is rigorous and demands
+          core data you often do not have. <strong>Dual-Water</strong> separates bound from free water.
+          <strong>Simandoux</strong> and the <strong>Indonesia equation</strong> are log-driven
+          approximations — Indonesia was developed specifically for the fresh formation waters and high clay
+          content of Southeast Asian deltaics, and is still the pragmatic default in that setting.
+        </p>
+
+        <h2>2 · The rock is water-wet</h2>
+
+        <p>
+          The saturation exponent <em>n</em> is usually set to 2, and that number encodes a physical
+          assumption: that water coats the grain surfaces in a continuous conductive film, so current can
+          flow even at low water saturation.
+        </p>
+
+        <p>
+          In oil-wet rock, that film is oil. Water sits as disconnected droplets in the pore centres and the
+          conductive path is broken. The rock reads far more resistive than water-wet rock at the same
+          saturation, and the measured <em>n</em> climbs — values of 4 to 8 are documented in strongly
+          oil-wet carbonates.
+        </p>
+
+        <p>
+          Use n = 2 there and you get a saturation that is <strong>too low</strong>. This error runs the
+          opposite way to the shaly-sand one: it is <em>optimistic</em>. It books reserves that are not
+          there. Wettability is measured on preserved core, and if nobody preserved any, n = 2 is a guess
+          wearing a lab coat.
+        </p>
+
+        <h2>3 · R<sub>w</sub> is known and constant</h2>
+
+        <p>
+          Formation water resistivity is frequently the largest single uncertainty in the calculation, and
+          it is the one most often inherited from a spreadsheet nobody has audited. R<sub>w</sub> varies with
+          salinity and strongly with temperature, so a value that is right at 60 °C is wrong at reservoir
+          conditions.
+        </p>
+
+        <p>
+          With n = 2, saturation scales as the square root of R<sub>w</sub>. Get R<sub>w</sub> wrong by a
+          factor of two and every saturation in the well is off by about 41%. Worth more scrutiny than it
+          usually gets. Sources, in rough order of trustworthiness: a produced water sample analysis, a
+          Pickett plot from a known wet zone, the SP curve, then a regional map.
+        </p>
+
+        <h2>4 · Porosity is intergranular</h2>
+
+        <p>
+          The cementation exponent <em>m</em> describes how tortuous the conductive path through the pore
+          network is. Archie's cores were intergranular sandstone and gave m ≈ 2. That value travelled, and
+          it now gets applied to rocks that look nothing like his.
+        </p>
+
+        <ul>
+          <li><strong>Vuggy and moldic carbonates</strong> — isolated pores do not conduct. Tortuosity rises and m can reach 2.5 to 3 or beyond.</li>
+          <li><strong>Fractured rock</strong> — fractures are a short circuit. m drops, sometimes well below 2.</li>
+          <li><strong>Unconsolidated sands</strong> — m sits nearer 1.8.</li>
+        </ul>
+
+        <p>
+          And m is an exponent on porosity, which makes it the most leveraged parameter in the equation. I
+          tested exactly this in the <a href="/demo/log-analysis-lab.html">log lab</a> on this site, holding
+          every other input fixed and moving only m:
+        </p>
+
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>Cementation exponent m</th><th>Net pay</th><th>Change</th></tr></thead>
+            <tbody>
+              <tr><td class="num">1.70</td><td class="num">58.0 m</td><td class="num">+18.4%</td></tr>
+              <tr><td class="num">2.00</td><td class="num">49.0 m</td><td class="num">base case</td></tr>
+              <tr><td class="num">2.30</td><td class="num">42.4 m</td><td class="num">−13.5%</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>
+          A swing of 0.6 in a single exponent moved net pay by 15.6 m — around a third of the base-case
+          answer. People will argue for an hour about whether the porosity cutoff should be 0.10 or 0.12
+          while m sits at its default, unexamined, doing several times as much damage.
+        </p>
+
+        <h2>The discipline that follows</h2>
+
+        <p>
+          None of this makes Archie unusable. It makes it a model with a stated domain of validity, which is
+          all any model ever is. Three habits follow:
+        </p>
+
+        <ul>
+          <li>
+            <strong>Get m and R<sub>w</sub> from the data, not the defaults.</strong> A Pickett plot —
+            log R<sub>t</sub> against log Φ — gives you both graphically. In a 100% water-bearing interval the
+            points fall on a line whose slope is −m and whose intercept resolves a·R<sub>w</sub>. Two
+            parameters for the price of one crossplot, and it costs nothing.
+          </li>
+          <li>
+            <strong>Pick the saturation model from the rock, not from habit.</strong> Clean sand: Archie.
+            Shaly sand with core CEC: Waxman-Smits. Shaly sand without: Indonesia or Simandoux. Carbonate:
+            Archie with an m you have justified.
+          </li>
+          <li>
+            <strong>Report a range.</strong> Run your saturation at the low, mid and high case for m and
+            R<sub>w</sub>. If the project only works at the optimistic corner, that is the single most
+            important sentence in your report.
+          </li>
+        </ul>
+
+        <p>
+          Archie has survived eighty years because it is simple enough to compute on a slide rule and right
+          enough in clean water-wet sandstone to book reserves against. What it has never been is a law of
+          nature. The petrophysicist's job is knowing which of its four assumptions the rock in front of
+          them is quietly breaking, and in which direction.
+        </p>
+
+        <div class="takeaways">
+          <h3>Takeaways</h3>
+          <ul>
+            <li><strong>Shaly sand:</strong> clay conduction makes Archie read S<sub>w</sub> too high — pessimistic, hides pay.</li>
+            <li><strong>Oil-wet rock:</strong> n = 2 makes Archie read S<sub>w</sub> too low — optimistic, books absent reserves.</li>
+            <li><strong>R<sub>w</sub>:</strong> S<sub>w</sub> scales as √R<sub>w</sub> at n = 2; a 2× error is a 41% saturation error.</li>
+            <li><strong>m:</strong> the most leveraged parameter — 0.6 of exponent moved net pay by a third in my test.</li>
+            <li>Derive m and R<sub>w</sub> from a Pickett plot, then report a sensitivity range rather than a single number.</li>
+          </ul>
+        </div>
+
+        <p style="font-size:.88rem;color:var(--ink-mute);margin-top:2.5em;">
+          Archie, G.E. (1942). <em>The Electrical Resistivity Log as an Aid in Determining Some Reservoir
+          Characteristics.</em> Transactions of the AIME, 146(1), 54–62.
+        </p>
+
+        <div class="next-prev">
+          <a href="/blog/shale-volume-models-in-practice.html">
+            <small>Previous</small>
+            <b>Four shale-volume models, one gamma ray log</b>
+          </a>
+          <a href="/demo/log-analysis-lab.html">
+            <small>Try it</small>
+            <b>Move m yourself in the Log Lab →</b>
+          </a>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="doc-foot">
+    <div class="doc-foot-inner">
+      <small>© 2025–2026 Md Ashraf Ali · Applied Geophysicist, IIT (ISM) Dhanbad</small>
+      <nav class="doc-foot-links" aria-label="Related">
+        <a href="/">Portfolio</a>
+        <a href="/blog/">All writing</a>
+        <a href="/demo/log-analysis-lab.html">Log Lab</a>
+        <a href="mailto:ashraf.ism49@gmail.com">Contact</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var bar = document.getElementById('progress'), t = false;
+      function up() {
+        var m = document.documentElement.scrollHeight - window.innerHeight;
+        bar.style.width = (m > 0 ? (window.scrollY / m) * 100 : 0) + '%';
+        t = false;
+      }
+      window.addEventListener('scroll', function () {
+        if (!t) { window.requestAnimationFrame(up); t = true; }
+      }, { passive: true });
+      up();
+    }());
+  </script>
+</body>
+
+</html>

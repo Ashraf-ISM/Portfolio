@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PetroARX Case Study — Petrophysics Platform | Md Ashraf Ali</title>
+  <meta name="description"
+    content="How Md Ashraf Ali built PetroARX, a 13-module Python PyQt5 petrophysics platform — architecture choices, dependency-graph state management, and results.">
+  <meta name="author" content="Md Ashraf Ali">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://ash-geophysics.netlify.app/case-studies/petroarx.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Md Ashraf Ali — Applied Geophysicist">
+  <meta property="og:url" content="https://ash-geophysics.netlify.app/case-studies/petroarx.html">
+  <meta property="og:title" content="Case Study: Building PetroARX, a Python Petrophysics Platform">
+  <meta property="og:description"
+    content="Thirteen interpretation modules, one developer, and a dependency graph that turned out to be the actual problem.">
+  <meta property="og:image" content="https://ash-geophysics.netlify.app/assets/img/petroarx-ui/dashboard-1600.jpg">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="900">
+  <meta property="og:image:alt" content="PetroARX petrophysics platform dashboard">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Case Study: Building PetroARX, a Python Petrophysics Platform">
+  <meta name="twitter:description"
+    content="Thirteen interpretation modules, one developer, and a dependency graph that turned out to be the actual problem.">
+  <meta name="twitter:image" content="https://ash-geophysics.netlify.app/assets/img/petroarx-ui/dashboard-1600.jpg">
+  <link rel="icon" href="/assets/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/icons/apple-touch-icon.png">
+  <meta name="theme-color" content="#0d7377">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/content.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Case study: Building PetroARX, a petrophysics interpretation platform",
+        "description": "Design decisions, the state-management problem, and results from building a 13-module PyQt5 petrophysics platform.",
+        "image": "https://ash-geophysics.netlify.app/assets/img/petroarx-ui/dashboard-1600.jpg",
+        "datePublished": "2026-09-29",
+        "dateModified": "2026-11-29",
+        "author": { "@type": "Person", "@id": "https://ash-geophysics.netlify.app/#person", "name": "Md Ashraf Ali" },
+        "publisher": { "@type": "Person", "@id": "https://ash-geophysics.netlify.app/#person", "name": "Md Ashraf Ali" },
+        "mainEntityOfPage": "https://ash-geophysics.netlify.app/case-studies/petroarx.html",
+        "keywords": "PetroARX, Python petrophysics software, PyQt5, LAS well log analysis, formation evaluation"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Portfolio", "item": "https://ash-geophysics.netlify.app/" },
+          { "@type": "ListItem", "position": 2, "name": "PetroARX Case Study", "item": "https://ash-geophysics.netlify.app/case-studies/petroarx.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="progress" id="progress"></div>
+
+  <header class="doc-header">
+    <div class="doc-header-inner">
+      <a class="doc-brand" href="/">Md Ashraf <span>Ali</span></a>
+      <nav class="doc-nav" aria-label="Site">
+        <a href="/#services">Projects</a>
+        <a href="/blog/">Writing</a>
+        <a href="/petrophysics_gui.html">The product</a>
+        <a href="/" class="home">← Portfolio</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="article-wrap">
+      <div class="doc-hero">
+        <p class="eyebrow">Case study · Software</p>
+        <h1>Building a petrophysics platform on my own</h1>
+        <p class="standfirst">
+          Thirteen interpretation modules, a machine-learning layer and a 3D viewer — and the genuinely hard
+          problem turned out to be none of those.
+        </p>
+        <div class="doc-meta">
+          <span class="tag">Python</span>
+          <span class="tag">PyQt5</span>
+          <span class="tag amber">Petrophysics</span>
+          <span>IIT (ISM) Dhanbad</span>
+        </div>
+      </div>
+
+      <article>
+
+        <div class="metric-row">
+          <div class="metric"><b>13</b><span>Interpretation tabs</span></div>
+          <div class="metric"><b>92.4%</b><span>Facies classification</span></div>
+          <div class="metric"><b>150+</b><span>Open data sources indexed</span></div>
+          <div class="metric"><b>3</b><span>Operating systems</span></div>
+        </div>
+
+        <div class="phase">
+          <p class="phase-label">Problem</p>
+          <h2>The software that does this costs more than a department budget</h2>
+          <p>
+            Petrophysical interpretation is not algorithmically exotic. Shale volume, porosity, saturation
+            and net pay are equations that fit on one page, and this site has
+            <a href="/demo/log-analysis-lab.html">a browser demo</a> running the whole chain in a few hundred
+            lines. What makes it hard in practice is everything around the equations: parsing real LAS files
+            with their inconsistent headers and null conventions, plotting depth-registered multi-track
+            displays, keeping a dozen derived curves consistent, and doing it fast enough to iterate.
+          </p>
+          <p>
+            That infrastructure is what commercial packages sell, at licence costs that put them out of reach
+            of most university departments and every independent researcher. The result is that students
+            learn petrophysics through screenshots of software they will not touch until they are employed.
+          </p>
+          <p>
+            There is a second problem underneath the first one. A GUI click-path is not a reproducible
+            workflow. When an interpretation lives as a sequence of dialogue boxes somebody clicked through
+            once, the parameters that produced the answer are not recorded anywhere a reviewer can inspect.
+          </p>
+        </div>
+
+        <div class="phase">
+          <p class="phase-label">Constraints</p>
+          <h2>One developer, student hardware, real files</h2>
+          <ul>
+            <li><strong>Solo build.</strong> Every architectural decision had to be one a single person could maintain and defend.</li>
+            <li><strong>Runs on a student laptop.</strong> No GPU requirement for the core workflow, modest memory.</li>
+            <li><strong>Real LAS 2.0 and 3.0</strong>, not a tidy demo subset — including the malformed headers that make up a good fraction of public data.</li>
+            <li><strong>Cross-platform</strong> from one codebase: Windows, Linux, macOS.</li>
+          </ul>
+        </div>
+
+        <div class="phase">
+          <p class="phase-label">Approach</p>
+          <h2>Four decisions worth defending</h2>
+
+          <h3>Desktop, not web</h3>
+          <p>
+            The obvious modern choice is a web app, and it is the wrong one here. Well data is frequently
+            confidential, and asking a company to upload a log suite to someone's server ends the
+            conversation. A desktop application reads a local file and nothing leaves the machine. LAS files
+            are also large enough that the upload step alone would dominate the interaction.
+          </p>
+
+          <h3>The tab order is the methodology</h3>
+          <p>
+            The interpretation tabs run Dashboard → Data Info → Log Plots → 3D Well → Quality Control →
+            Shale Volume → Porosity → Water Saturation → Formation Evaluation → Permeability → Net Pay →
+            Correlation → Multi-Mineral. That is not an arbitrary arrangement; it is the order the work has
+            to happen in, because each step consumes the previous one's output.
+          </p>
+          <p>
+            Encoding the sequence in the interface means a student who has never done formation evaluation is
+            walked through it by the layout. The software carries the method, which for a tool aimed partly
+            at teaching is most of the point.
+          </p>
+
+          <h3>Statistical QC and ML QC are separate tabs</h3>
+          <p>
+            It would have been tidier to present one "quality control" button backed by whichever method
+            performed better. I deliberately did not. The statistical checks — missing values, IQR outliers,
+            spike detection — are transparent and auditable. The Isolation Forest pass is more capable and
+            considerably less explainable. Presenting them side by side keeps the simple method visible
+            rather than hiding it behind the clever one, and lets the user see where the two disagree. I have
+            written separately about
+            <a href="/blog/isolation-forest-for-log-qc.html">why anomaly detection belongs in log QC and
+            what it cannot tell you</a>.
+          </p>
+
+          <h3>An embedded Python console</h3>
+          <p>
+            The active well is exposed as a DataFrame inside a scripting console. This is an admission built
+            into the design: no GUI will ever cover every workflow, and the alternative to an escape hatch is
+            a user who hits the ceiling and exports to CSV, at which point the tool has lost them. The
+            console means the interface is a floor rather than a limit.
+          </p>
+        </div>
+
+        <div class="phase">
+          <p class="phase-label">The hard part</p>
+          <h2>It was never the petrophysics — it was the dependency graph</h2>
+          <p>
+            Every equation in this application is undergraduate material. What is not trivial is that the
+            outputs form a chain, and the chain has to stay consistent while a user moves around it freely.
+          </p>
+          <blockquote>
+            <p>
+              Shale volume feeds porosity. Porosity feeds saturation. Saturation feeds net pay. Change the
+              sand line on the first tab and four tabs downstream are silently wrong.
+            </p>
+          </blockquote>
+          <p>
+            A user will absolutely compute saturation, go back to reconsider the shale-volume transform, and
+            return to a net-pay number that was produced under the old assumption. Nothing on screen has to
+            look broken for the answer to be wrong. That is the failure mode that matters in an
+            interpretation tool, and it is a state-management problem, not a geoscience one.
+          </p>
+          <p>
+            Getting invalidation right — knowing what each result depends on and marking it stale when an
+            upstream input moves — consumed more design effort than every petrophysical calculation in the
+            application combined. I underestimated it substantially at the start, on the reasonable-sounding
+            but wrong assumption that the modules were independent features rather than nodes in a graph.
+          </p>
+        </div>
+
+        <div class="phase">
+          <p class="phase-label">Result</p>
+          <h2>Where it landed</h2>
+          <p>
+            PetroARX v1.0 runs a complete interpretation from LAS ingestion to a net-pay summary, with a
+            machine-learning layer on top: a Random Forest / XGBoost / SVM ensemble classifying six
+            electrofacies at <strong>92.4% accuracy (F1 0.91)</strong>, an XGBoost regressor reconstructing
+            missing curves from complete wells, and Isolation Forest anomaly detection for QC. A data
+            downloader indexes <strong>150+ public geoscience sources</strong>, which addresses the other half
+            of the access problem — students without proprietary data now have somewhere to start.
+          </p>
+          <p>
+            The <a href="/petrophysics_gui.html">interface gallery</a> shows every module, and the
+            <a href="/user-doc.html">user guide</a> documents the workflows.
+          </p>
+        </div>
+
+        <div class="phase">
+          <p class="phase-label">Reflection</p>
+          <h2>What I would do differently</h2>
+          <ul>
+            <li>
+              <strong>Separate the computation core from Qt on day one.</strong> The petrophysics should be
+              an importable library with the GUI as one consumer of it. As built, the calculations are more
+              entangled with the interface than they should be, which makes them harder to unit-test and
+              impossible to use from a notebook. This is the change I would make first.
+            </li>
+            <li>
+              <strong>Persist the full parameter set with the project file.</strong> Saving the curves but
+              not every cutoff, exponent and line pick that produced the answer means the reproducibility
+              problem I set out to solve is only half solved. An interpretation should reopen as the exact
+              state that generated it.
+            </li>
+            <li>
+              <strong>Validate against a public benchmark well.</strong> The right proof is reproducing a
+              published interpretation on open data — Volve or Poseidon — to within a stated tolerance.
+              "Looks right" is not a test, and it is the honest gap in the current release.
+            </li>
+            <li>
+              <strong>Fewer modules, more depth.</strong> Thirteen tabs from one developer means some are
+              considerably more mature than others. Given the time again I would ship six modules I could
+              defend completely rather than thirteen of uneven confidence.
+            </li>
+          </ul>
+        </div>
+
+        <div class="next-prev">
+          <a href="/demo/log-analysis-lab.html">
+            <small>Try the workflow</small>
+            <b>Well-Log Analysis Lab →</b>
+          </a>
+          <a href="/petrophysics_gui.html">
+            <small>See every module</small>
+            <b>PetroARX interface gallery →</b>
+          </a>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="doc-foot">
+    <div class="doc-foot-inner">
+      <small>© 2025–2026 Md Ashraf Ali · Applied Geophysicist, IIT (ISM) Dhanbad</small>
+      <nav class="doc-foot-links" aria-label="Related">
+        <a href="/">Portfolio</a>
+        <a href="/case-studies/earthquake-declustering.html">Declustering case study</a>
+        <a href="/blog/">Writing</a>
+        <a href="mailto:ashraf.ism49@gmail.com">Contact</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var bar = document.getElementById('progress'), t = false;
+      function up() {
+        var m = document.documentElement.scrollHeight - window.innerHeight;
+        bar.style.width = (m > 0 ? (window.scrollY / m) * 100 : 0) + '%';
+        t = false;
+      }
+      window.addEventListener('scroll', function () {
+        if (!t) { window.requestAnimationFrame(up); t = true; }
+      }, { passive: true });
+      up();
+    }());
+  </script>
+</body>
+
+</html>

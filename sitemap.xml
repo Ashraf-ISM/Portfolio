@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Public, canonical pages only.
+  Deliberately excluded: /manage/ (admin), /404.html, and any non-canonical
+  duplicate of the homepage. Update <lastmod> whenever a page is edited.
+-->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://ash-geophysics.netlify.app/</loc>
+    <lastmod>2026-11-29</lastmod>
+  </url>
+  <url>
+    <loc>https://ash-geophysics.netlify.app/petrophysics_gui.html</loc>
+    <lastmod>2026-11-29</lastmod>
+  </url>
+  <url>
+    <loc>https://ash-geophysics.netlify.app/demo/log-analysis-lab.html</loc>
+    <lastmod>2026-11-29</lastmod>
+  </url>
+  <url>
+    <loc>https://ash-geophysics.netlify.app/case-studies/petroarx.html</loc>
+    <lastmod>2026-11-29</lastmod>
+  </url>
+  <url>
+    <loc>https://ash-geophysics.netlify.app/case-studies/earthquake-declustering.html</loc>
+    <lastmod>2026-11-29</lastmod>
+  </url>
+  <url>
+    <loc>https://ash-geophysics.netlify.app/html/thesis-earthquake-declustering/</loc>
+    <lastmod>2026-11-29</lastmod>
+  </url>
+  <url>
+    <loc>https://ash-geophysics.netlify.app/blog/</loc>
+    <lastmod>2026-11-29</lastmod>
+  </url>
+  <url>
+    <loc>https://ash-geophysics.netlify.app/blog/ai-ml-in-geoscience.html</loc>
+    <lastmod>2026-11-29</lastmod>
+  </url>
+  <url>
+    <loc>https://ash-geophysics.netlify.app/blog/shale-volume-models-in-practice.html</loc>
+    <lastmod>2026-11-29</lastmod>
+  </url>
+  <url>
+    <loc>https://ash-geophysics.netlify.app/blog/isolation-forest-for-log-qc.html</loc>
+    <lastmod>2026-11-29</lastmod>
+  </url>
+  <url>
+    <loc>https://ash-geophysics.netlify.app/blog/archie-assumptions.html</loc>
+    <lastmod>2026-11-29</lastmod>
+  </url>
+  <url>
+    <loc>https://ash-geophysics.netlify.app/user-doc.html</loc>
+    <lastmod>2026-11-29</lastmod>
+  </url>
+</urlset>

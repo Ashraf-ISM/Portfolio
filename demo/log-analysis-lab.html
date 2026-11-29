@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Well-Log Analysis Lab — Petrophysics Demo | Md Ashraf Ali</title>
+  <meta name="description"
+    content="Interactive petrophysics demo by Md Ashraf Ali: adjust shale-volume models, Archie parameters, and cutoffs to compute net pay live in your browser.">
+  <meta name="author" content="Md Ashraf Ali">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://ash-geophysics.netlify.app/demo/log-analysis-lab.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Md Ashraf Ali — Applied Geophysicist">
+  <meta property="og:url" content="https://ash-geophysics.netlify.app/demo/log-analysis-lab.html">
+  <meta property="og:title" content="Well-Log Analysis Lab — Interactive Petrophysics Demo">
+  <meta property="og:description"
+    content="Drag the cutoffs, switch shale-volume models, change Archie's exponents — and watch net pay recompute in your browser.">
+  <meta property="og:image" content="https://ash-geophysics.netlify.app/assets/img/social-preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Well-Log Analysis Lab by Md Ashraf Ali">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Well-Log Analysis Lab — Interactive Petrophysics Demo">
+  <meta name="twitter:description"
+    content="Drag the cutoffs, switch shale-volume models, change Archie's exponents — and watch net pay recompute live in your browser.">
+  <meta name="twitter:image" content="https://ash-geophysics.netlify.app/assets/img/social-preview.png">
+
+  <link rel="icon" href="/assets/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/icons/apple-touch-icon.png">
+  <meta name="theme-color" content="#050a14">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Well-Log Analysis Lab",
+        "applicationCategory": "GeoscienceApplication",
+        "operatingSystem": "Any (browser)",
+        "description": "An interactive browser demonstration of a petrophysical formation-evaluation workflow: shale volume from gamma ray, density-neutron effective porosity, Archie water saturation, and net pay from user-defined cutoffs.",
+        "author": {
+          "@type": "Person",
+          "@id": "https://ash-geophysics.netlify.app/#person",
+          "name": "Md Ashraf Ali"
+        },
+        "url": "https://ash-geophysics.netlify.app/demo/log-analysis-lab.html",
+        "image": "https://ash-geophysics.netlify.app/assets/img/social-preview.png",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Portfolio", "item": "https://ash-geophysics.netlify.app/" },
+          { "@type": "ListItem", "position": 2, "name": "Well-Log Analysis Lab", "item": "https://ash-geophysics.netlify.app/demo/log-analysis-lab.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #050a14;
+      --surface: #0c1524;
+      --surface-2: #111d30;
+      --border: rgba(148, 163, 184, .14);
+      --border-strong: rgba(148, 163, 184, .28);
+      --text: #e8eef8;
+      --text-2: #aebdd4;
+      --muted: #7e90ab;
+
+      --teal: #14919b;
+      --teal-deep: #0d7377;
+      --amber: #d4920b;
+      --blue: #3b9eff;
+      --green: #34d399;
+      --red: #ff7b7b;
+
+      --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      --display: 'Space Grotesk', var(--sans);
+      --radius: 13px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      font-family: var(--sans); line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    body::before {
+      content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+      background:
+        radial-gradient(800px 460px at 10% -5%, rgba(13, 115, 119, .22), transparent 62%),
+        radial-gradient(700px 400px at 95% 5%, rgba(59, 158, 255, .10), transparent 64%);
+    }
+
+    a { color: var(--blue); }
+    :focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; border-radius: 6px; }
+
+    .skip-link {
+      position: absolute; left: -9999px; top: 0; z-index: 200;
+      background: var(--teal); color: #00212b; padding: 12px 20px;
+      font-weight: 700; border-radius: 0 0 8px 0; text-decoration: none;
+    }
+    .skip-link:focus { left: 0; }
+
+    .wrap { max-width: 1400px; margin: 0 auto; padding: 0 22px; }
+
+    /* ---------------------------------------------------------- header -- */
+    .site-header {
+      position: sticky; top: 0; z-index: 60;
+      background: rgba(5, 10, 20, .84);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .site-header .wrap { display: flex; align-items: center; gap: 18px; height: 62px; }
+    .brand {
+      display: flex; align-items: center; gap: 10px;
+      text-decoration: none; color: var(--text); font-family: var(--display);
+      font-weight: 700; letter-spacing: -.02em;
+    }
+    .brand-mark {
+      width: 28px; height: 28px; border-radius: 8px;
+      background: linear-gradient(145deg, var(--teal-deep), var(--teal));
+      display: grid; place-items: center; font-size: .74rem; color: #02171a; font-weight: 800;
+    }
+    .site-nav { margin-left: auto; display: flex; gap: 5px; align-items: center; }
+    .site-nav a {
+      color: var(--text-2); text-decoration: none; font-size: .88rem; font-weight: 500;
+      padding: 7px 12px; border-radius: 8px; white-space: nowrap;
+      transition: background .18s, color .18s;
+    }
+    .site-nav a:hover { background: rgba(148, 163, 184, .1); color: var(--text); }
+    .site-nav a.home { border: 1px solid var(--border-strong); color: var(--text); }
+    @media (max-width: 760px) { .site-nav a:not(.home) { display: none; } }
+
+    /* ------------------------------------------------------------ hero -- */
+    .hero { padding: clamp(30px, 5vw, 54px) 0 clamp(20px, 3vw, 30px); }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 9px;
+      font-family: var(--mono); font-size: .72rem; letter-spacing: .15em;
+      text-transform: uppercase; color: var(--teal);
+    }
+    .eyebrow::before { content: ""; width: 22px; height: 1px; background: var(--teal); opacity: .6; }
+    .hero h1 {
+      font-family: var(--display); font-weight: 700;
+      font-size: clamp(1.9rem, 4.4vw, 2.85rem); letter-spacing: -.03em;
+      line-height: 1.15; margin: 14px 0 12px;
+    }
+    .hero p { color: var(--text-2); max-width: 74ch; margin: 0; font-size: 1.04rem; }
+
+    .synthetic-note {
+      margin: 20px 0 0; padding: 13px 18px; border-radius: 10px;
+      border: 1px solid rgba(212, 146, 11, .3); background: rgba(212, 146, 11, .08);
+      color: #f0cd8a; font-size: .9rem; max-width: 84ch;
+      display: flex; gap: 10px; align-items: flex-start;
+    }
+
+    /* ------------------------------------------------------------- lab -- */
+    .lab {
+      display: grid; grid-template-columns: 330px minmax(0, 1fr);
+      gap: 20px; margin: 30px 0 50px; align-items: start;
+    }
+    @media (max-width: 1080px) { .lab { grid-template-columns: 1fr; } }
+
+    .panel {
+      background: linear-gradient(170deg, var(--surface-2), var(--surface));
+      border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 20px;
+    }
+    .panel + .panel { margin-top: 16px; }
+    .panel h2 {
+      font-family: var(--display); font-size: .82rem; font-weight: 700;
+      letter-spacing: .13em; text-transform: uppercase; color: var(--teal);
+      margin: 0 0 16px; padding-bottom: 10px; border-bottom: 1px solid var(--border);
+    }
+
+    .ctrl { margin-bottom: 17px; }
+    .ctrl:last-child { margin-bottom: 0; }
+    .ctrl-head {
+      display: flex; justify-content: space-between; align-items: baseline;
+      gap: 10px; margin-bottom: 7px;
+    }
+    .ctrl-head label { font-size: .86rem; color: var(--text-2); font-weight: 500; }
+    .ctrl-val {
+      font-family: var(--mono); font-size: .84rem; color: var(--text);
+      background: rgba(20, 145, 155, .12); border: 1px solid rgba(20, 145, 155, .28);
+      padding: 1px 8px; border-radius: 6px; white-space: nowrap;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none; appearance: none;
+      width: 100%; height: 4px; border-radius: 3px; background: rgba(148, 163, 184, .22);
+      outline: none; cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none; appearance: none;
+      width: 17px; height: 17px; border-radius: 50%; cursor: pointer;
+      background: linear-gradient(145deg, var(--teal), var(--teal-deep));
+      border: 2px solid #0b1a2b; box-shadow: 0 0 0 1px rgba(20, 145, 155, .6);
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 15px; height: 15px; border-radius: 50%; cursor: pointer; border: 2px solid #0b1a2b;
+      background: var(--teal); box-shadow: 0 0 0 1px rgba(20, 145, 155, .6);
+    }
+
+    select {
+      width: 100%; padding: 8px 11px; border-radius: 8px;
+      background: rgba(10, 18, 32, .9); color: var(--text);
+      border: 1px solid var(--border-strong); font-family: inherit; font-size: .88rem;
+      cursor: pointer;
+    }
+
+    .num-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .num-field label {
+      display: block; font-size: .74rem; color: var(--muted); margin-bottom: 4px;
+      font-family: var(--mono); letter-spacing: .04em;
+    }
+    .num-field input {
+      width: 100%; padding: 7px 10px; border-radius: 7px;
+      background: rgba(10, 18, 32, .9); color: var(--text);
+      border: 1px solid var(--border-strong); font-family: var(--mono); font-size: .85rem;
+    }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      width: 100%; padding: 10px 16px; border-radius: 9px; cursor: pointer;
+      font-family: inherit; font-size: .88rem; font-weight: 600;
+      background: rgba(148, 163, 184, .08); color: var(--text);
+      border: 1px solid var(--border-strong); transition: background .2s, border-color .2s;
+    }
+    .btn:hover { background: rgba(20, 145, 155, .16); border-color: var(--teal); }
+
+    /* --------------------------------------------------------- results -- */
+    .results {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr));
+      gap: 1px; background: var(--border); border: 1px solid var(--border);
+      border-radius: var(--radius); overflow: hidden; margin-bottom: 16px;
+    }
+    .result { background: var(--surface); padding: 15px 16px; }
+    .result b {
+      display: block; font-family: var(--display); font-size: 1.5rem; font-weight: 700;
+      letter-spacing: -.02em; line-height: 1.15; color: var(--text);
+    }
+    .result.pay b { color: var(--green); }
+    .result span { display: block; font-size: .73rem; color: var(--muted); margin-top: 3px; }
+
+    .plot-shell {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 14px; overflow-x: auto;
+    }
+    canvas { display: block; width: 100%; height: auto; touch-action: pan-y; }
+
+    .legend {
+      display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 12px;
+      font-size: .78rem; color: var(--muted); font-family: var(--mono);
+    }
+    .legend i { display: inline-block; width: 14px; height: 2px; vertical-align: middle; margin-right: 6px; }
+
+    /* ---------------------------------------------------------- method -- */
+    .method { padding: 0 0 70px; }
+    .method h2 {
+      font-family: var(--display); font-size: clamp(1.5rem, 3vw, 2rem);
+      letter-spacing: -.02em; margin: 0 0 14px;
+    }
+    .method-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px;
+    }
+    .method-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 22px 24px;
+    }
+    .method-card h3 {
+      font-family: var(--display); font-size: 1.02rem; margin: 0 0 10px; font-weight: 650;
+    }
+    .method-card p { color: var(--text-2); font-size: .92rem; margin: 0 0 12px; }
+    .method-card p:last-child { margin-bottom: 0; }
+    .formula {
+      font-family: var(--mono); font-size: .85rem; color: var(--teal);
+      background: rgba(13, 115, 119, .1); border: 1px solid rgba(20, 145, 155, .22);
+      padding: 9px 12px; border-radius: 7px; margin: 10px 0; overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    .site-footer { border-top: 1px solid var(--border); padding: 36px 0 50px; }
+    .footer-grid {
+      display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; align-items: center;
+    }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 20px; }
+    .footer-links a { color: var(--text-2); text-decoration: none; font-size: .9rem; }
+    .footer-links a:hover { color: var(--teal); }
+    .footer-meta { color: var(--muted); font-size: .84rem; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+
+<body>
+  <a class="skip-link" href="#lab">Skip to the lab</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">MA</span>
+        <span>Md Ashraf Ali</span>
+      </a>
+      <nav class="site-nav" aria-label="Site">
+        <a href="/#services">Projects</a>
+        <a href="/petrophysics_gui.html">PetroARX</a>
+        <a href="/blog/">Writing</a>
+        <a href="/" class="home">← Portfolio</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <p class="eyebrow">Interactive demo</p>
+        <h1>Well-Log Analysis Lab</h1>
+        <p>
+          A complete formation-evaluation chain running in your browser. Change a shale-volume model,
+          move Archie's exponents, drag the pay cutoffs — every track and the net-pay number recompute
+          on the spot. This is the same workflow
+          <a href="/petrophysics_gui.html">PetroARX</a> runs on real LAS files, reduced to its essentials.
+        </p>
+        <p class="synthetic-note">
+          <span aria-hidden="true">⚠</span>
+          <span><strong>The well is modelled, not measured.</strong> I forward-modelled a layered
+            sand–shale sequence and generated GR, RHOB, NPHI and RT from it, so the logs respond the way
+            real ones do without publishing anyone's proprietary data. The interpretation maths below is
+            exactly what you would apply to a real well.</span>
+        </p>
+      </div>
+    </section>
+
+    <section id="lab">
+      <div class="wrap">
+        <div class="lab">
+
+          <!-- ===================================== CONTROLS ========== -->
+          <div>
+            <div class="panel">
+              <h2>Shale volume</h2>
+
+              <div class="ctrl">
+                <div class="ctrl-head"><label for="vshMethod">Transform</label></div>
+                <select id="vshMethod">
+                  <option value="larionovT" selected>Larionov — Tertiary</option>
+                  <option value="larionovO">Larionov — older rocks</option>
+                  <option value="steiber">Steiber</option>
+                  <option value="clavier">Clavier</option>
+                  <option value="linear">Linear (I&#8202;GR)</option>
+                </select>
+              </div>
+
+              <div class="ctrl">
+                <div class="ctrl-head">
+                  <label for="grClean">GR clean (sand line)</label>
+                  <span class="ctrl-val" id="grCleanVal">20 API</span>
+                </div>
+                <input type="range" id="grClean" min="5" max="60" step="1" value="20">
+              </div>
+
+              <div class="ctrl">
+                <div class="ctrl-head">
+                  <label for="grShale">GR shale (shale line)</label>
+                  <span class="ctrl-val" id="grShaleVal">150 API</span>
+                </div>
+                <input type="range" id="grShale" min="90" max="220" step="1" value="150">
+              </div>
+            </div>
+
+            <div class="panel">
+              <h2>Porosity &amp; saturation</h2>
+
+              <div class="ctrl">
+                <div class="num-grid">
+                  <div class="num-field">
+                    <label for="rhoMa">ρ&#8202;ma g/cc</label>
+                    <input type="number" id="rhoMa" value="2.65" step="0.01" min="2.2" max="3.1">
+                  </div>
+                  <div class="num-field">
+                    <label for="rhoF">ρ&#8202;fluid g/cc</label>
+                    <input type="number" id="rhoF" value="1.00" step="0.01" min="0.6" max="1.2">
+                  </div>
+                  <div class="num-field">
+                    <label for="rw">Rw ohm·m</label>
+                    <input type="number" id="rw" value="0.05" step="0.005" min="0.01" max="1">
+                  </div>
+                  <div class="num-field">
+                    <label for="aFactor">a tortuosity</label>
+                    <input type="number" id="aFactor" value="1.00" step="0.05" min="0.5" max="2">
+                  </div>
+                  <div class="num-field">
+                    <label for="mExp">m cementation</label>
+                    <input type="number" id="mExp" value="2.00" step="0.05" min="1.4" max="3">
+                  </div>
+                  <div class="num-field">
+                    <label for="nExp">n saturation</label>
+                    <input type="number" id="nExp" value="2.00" step="0.05" min="1.4" max="3">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <h2>Pay cutoffs</h2>
+
+              <div class="ctrl">
+                <div class="ctrl-head">
+                  <label for="vshCut">V&#8202;sh maximum</label>
+                  <span class="ctrl-val" id="vshCutVal">0.40 v/v</span>
+                </div>
+                <input type="range" id="vshCut" min="0" max="1" step="0.01" value="0.40">
+              </div>
+
+              <div class="ctrl">
+                <div class="ctrl-head">
+                  <label for="phiCut">Φ&#8202;e minimum</label>
+                  <span class="ctrl-val" id="phiCutVal">0.10 v/v</span>
+                </div>
+                <input type="range" id="phiCut" min="0" max="0.35" step="0.005" value="0.10">
+              </div>
+
+              <div class="ctrl">
+                <div class="ctrl-head">
+                  <label for="swCut">S&#8202;w maximum</label>
+                  <span class="ctrl-val" id="swCutVal">0.60 v/v</span>
+                </div>
+                <input type="range" id="swCut" min="0" max="1" step="0.01" value="0.60">
+              </div>
+
+              <div class="ctrl">
+                <button class="btn" id="resetBtn" type="button">Reset to PetroARX defaults</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- ===================================== OUTPUT ============ -->
+          <div>
+            <div class="results" id="results">
+              <div class="result pay">
+                <b id="outNetPay">—</b><span>Net pay (m)</span>
+              </div>
+              <div class="result">
+                <b id="outGross">—</b><span>Gross interval (m)</span>
+              </div>
+              <div class="result">
+                <b id="outNTG">—</b><span>Net-to-gross</span>
+              </div>
+              <div class="result">
+                <b id="outPhi">—</b><span>Avg Φe in pay</span>
+              </div>
+              <div class="result">
+                <b id="outSw">—</b><span>Avg Sw in pay</span>
+              </div>
+              <div class="result">
+                <b id="outTruth">—</b><span>Modelled truth (m)</span>
+              </div>
+            </div>
+
+            <div class="plot-shell">
+              <canvas id="logCanvas" role="img"
+                aria-label="Five well-log tracks plotted against depth: gamma ray, bulk density with neutron porosity, deep resistivity, computed shale volume with effective porosity, and water saturation with a net-pay flag."></canvas>
+              <div class="legend">
+                <span><i style="background:#4ade80"></i>GR</span>
+                <span><i style="background:#f59e0b"></i>RHOB</span>
+                <span><i style="background:#38bdf8"></i>NPHI</span>
+                <span><i style="background:#f87171"></i>RT</span>
+                <span><i style="background:#a78bfa"></i>Vsh</span>
+                <span><i style="background:#2dd4bf"></i>Φe</span>
+                <span><i style="background:#60a5fa"></i>Sw</span>
+                <span><i style="background:#34d399"></i>Pay flag</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================== METHOD ============== -->
+    <section class="method">
+      <div class="wrap">
+        <h2>What the lab is computing</h2>
+        <div class="method-grid">
+
+          <div class="method-card">
+            <h3>1 · Shale volume</h3>
+            <p>The gamma ray index normalises GR between the sand and shale lines you set:</p>
+            <div class="formula">I&#8202;GR = (GR − GR&#8202;clean) / (GR&#8202;shale − GR&#8202;clean)</div>
+            <p>Linear Vsh assumes I&#8202;GR <em>is</em> the shale fraction, which nearly always
+              overestimates it. The non-linear transforms correct for the fact that gamma ray responds to
+              radioactive minerals, not clay alone:</p>
+            <div class="formula">Larionov (Tertiary): V&#8202;sh = 0.083 (2^3.7·I&#8202;GR − 1)</div>
+            <div class="formula">Steiber: V&#8202;sh = I&#8202;GR / (3 − 2·I&#8202;GR)</div>
+          </div>
+
+          <div class="method-card">
+            <h3>2 · Effective porosity</h3>
+            <p>Density porosity comes from the bulk density, then density and neutron are averaged and
+              corrected for the clay-bound water that inflates the neutron reading in shale:</p>
+            <div class="formula">Φ&#8202;D = (ρ&#8202;ma − ρ&#8202;b) / (ρ&#8202;ma − ρ&#8202;f)</div>
+            <div class="formula">Φ&#8202;e = ½[(Φ&#8202;D − V&#8202;sh·Φ&#8202;Dsh) + (Φ&#8202;N − V&#8202;sh·Φ&#8202;Nsh)]</div>
+            <p>Watch the density and neutron curves cross over in the shales — that separation is the
+              shale signature the correction removes.</p>
+          </div>
+
+          <div class="method-card">
+            <h3>3 · Water saturation</h3>
+            <p>Archie relates saturation to the deep resistivity through porosity:</p>
+            <div class="formula">S&#8202;w = [ (a · R&#8202;w) / (Φ&#8202;e^m · R&#8202;t) ]^(1/n)</div>
+            <p>Raise <em>m</em> and saturation rises with it — which is why cementation exponent is the
+              parameter worth arguing about before anyone argues about the cutoffs. Archie also assumes a
+              clean formation, so in the shaliest intervals here it reads pessimistically high.</p>
+          </div>
+
+          <div class="method-card">
+            <h3>4 · Net pay</h3>
+            <p>A sample counts as pay when it passes all three cutoffs at once:</p>
+            <div class="formula">V&#8202;sh ≤ cut &nbsp;∧&nbsp; Φ&#8202;e ≥ cut &nbsp;∧&nbsp; S&#8202;w ≤ cut</div>
+            <p>Net pay is then the summed thickness of passing samples. The <em>modelled truth</em> figure
+              is the pay thickness in the layer model the logs were generated from — a target to see how
+              close your parameter choices land, which you never get on a real well.</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <p style="font-weight:700; margin:0 0 4px; font-family:var(--display);">Well-Log Analysis Lab</p>
+          <p class="footer-meta">Built by Md Ashraf Ali · no dependencies, no data leaves your browser</p>
+        </div>
+        <nav class="footer-links" aria-label="Related">
+          <a href="/">Portfolio</a>
+          <a href="/petrophysics_gui.html">PetroARX</a>
+          <a href="/case-studies/petroarx.html">Case study</a>
+          <a href="/blog/">Writing</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+  (function () {
+    'use strict';
+
+    /* ====================================================================
+       1. FORWARD MODEL — build a layered sand/shale sequence, then generate
+          the logs a tool would record over it. Everything downstream reads
+          only the logs, exactly as it would on a real well.
+       ==================================================================== */
+
+    var TOP = 2000, BASE = 2200, STEP = 0.15;          // metres
+    var GR_CLEAN_TRUE = 20, GR_SHALE_TRUE = 150;       // API
+    var RHO_QTZ = 2.65, RHO_CLAY = 2.72, RHO_W = 1.00, RHO_HC = 0.75;
+    var RW_TRUE = 0.05, A_TRUE = 1, M_TRUE = 2, N_TRUE = 2, R_SHALE = 2.2;
+    var PHI_D_SH = 0.06, PHI_N_SH = 0.35;              // shale end points
+
+    // top, base, true shale fraction, true porosity, true water saturation
+    var LAYERS = [
+      [2000, 2018, 0.88, 0.09, 1.00],
+      [2018, 2031, 0.12, 0.24, 0.28],
+      [2031, 2036, 0.45, 0.15, 0.62],
+      [2036, 2052, 0.91, 0.08, 1.00],
+      [2052, 2064, 0.07, 0.27, 0.22],
+      [2064, 2071, 0.09, 0.25, 0.85],
+      [2071, 2090, 0.86, 0.10, 1.00],
+      [2090, 2097, 0.30, 0.17, 0.45],
+      [2097, 2112, 0.93, 0.07, 1.00],
+      [2112, 2119, 0.10, 0.06, 0.80],
+      [2119, 2134, 0.89, 0.09, 1.00],
+      [2134, 2151, 0.06, 0.29, 0.18],
+      [2151, 2158, 0.35, 0.16, 0.55],
+      [2158, 2176, 0.90, 0.08, 1.00],
+      [2176, 2187, 0.14, 0.22, 0.95],
+      [2187, 2200, 0.87, 0.09, 1.00]
+    ];
+
+    function mulberry32(seed) {
+      return function () {
+        seed |= 0; seed = seed + 0x6D2B79F5 | 0;
+        var t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+        t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+        return ((t ^ t >>> 14) >>> 0) / 4294967296;
+      };
+    }
+    var rand = mulberry32(20260929);
+    function gauss(sd) {                                 // Box–Muller
+      var u = 1 - rand(), v = rand();
+      return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v) * sd;
+    }
+
+    var n = Math.round((BASE - TOP) / STEP) + 1;
+    var depth = new Float64Array(n);
+    var vshT = new Float64Array(n), phiT = new Float64Array(n), swT = new Float64Array(n);
+    var GR = new Float64Array(n), RHOB = new Float64Array(n),
+        NPHI = new Float64Array(n), RT = new Float64Array(n);
+
+    for (var i = 0; i < n; i++) {
+      var d = TOP + i * STEP;
+      depth[i] = d;
+      var L = LAYERS[LAYERS.length - 1];
+      for (var k = 0; k < LAYERS.length; k++) {
+        if (d >= LAYERS[k][0] && d < LAYERS[k][1]) { L = LAYERS[k]; break; }
+      }
+      var vs = L[2], ph = L[3], sw = L[4];
+      // Gentle within-bed variation so the curves are not flat slabs.
+      var wobble = Math.sin(d * 1.7) * 0.012 + Math.sin(d * 0.41) * 0.008;
+      ph = Math.max(0.02, ph + wobble);
+      vs = Math.min(1, Math.max(0, vs + wobble * 0.5));
+
+      vshT[i] = vs; phiT[i] = ph; swT[i] = sw;
+
+      GR[i] = GR_CLEAN_TRUE + vs * (GR_SHALE_TRUE - GR_CLEAN_TRUE) + gauss(3);
+
+      var rhoMaEff = (1 - vs) * RHO_QTZ + vs * RHO_CLAY;
+      var rhoFl = sw * RHO_W + (1 - sw) * RHO_HC;
+      RHOB[i] = ph * rhoFl + (1 - ph) * rhoMaEff + gauss(0.012);
+
+      NPHI[i] = ph + vs * 0.30 - (1 - sw) * ph * 0.04 + gauss(0.008);
+
+      var rtArchie = (A_TRUE * RW_TRUE) / (Math.pow(ph, M_TRUE) * Math.pow(sw, N_TRUE));
+      var ct = 1 / rtArchie + vs / R_SHALE;             // parallel shale conduction
+      RT[i] = (1 / ct) * (1 + gauss(0.04));
+      if (RT[i] < 0.05) RT[i] = 0.05;
+    }
+
+    // Logging tools average over a window — smooth the curves, not the model.
+    function smooth(arr, half) {
+      var out = new Float64Array(arr.length);
+      for (var i = 0; i < arr.length; i++) {
+        var s = 0, c = 0;
+        for (var j = i - half; j <= i + half; j++) {
+          if (j >= 0 && j < arr.length) { s += arr[j]; c++; }
+        }
+        out[i] = s / c;
+      }
+      return out;
+    }
+    GR = smooth(GR, 2); RHOB = smooth(RHOB, 2); NPHI = smooth(NPHI, 2); RT = smooth(RT, 2);
+
+    /* ====================================================================
+       2. INVERSE — the interpretation the visitor controls.
+       ==================================================================== */
+
+    var VSH_MODELS = {
+      linear:    function (igr) { return igr; },
+      larionovT: function (igr) { return 0.083 * (Math.pow(2, 3.7 * igr) - 1); },
+      larionovO: function (igr) { return 0.33 * (Math.pow(2, 2 * igr) - 1); },
+      steiber:   function (igr) { return igr / (3 - 2 * igr); },
+      clavier:   function (igr) {
+        var v = 3.38 - Math.pow(igr + 0.7, 2);
+        return v <= 0 ? 1 : 1.7 - Math.sqrt(v);
+      }
+    };
+
+    var vsh = new Float64Array(n), phie = new Float64Array(n),
+        swc = new Float64Array(n), pay = new Uint8Array(n);
+
+    function clamp(x, lo, hi) { return x < lo ? lo : x > hi ? hi : x; }
+
+    var state = {
+      method: 'larionovT', grClean: 20, grShale: 150,
+      rhoMa: 2.65, rhoF: 1.00, rw: 0.05, a: 1.00, m: 2.00, nExp: 2.00,
+      vshCut: 0.40, phiCut: 0.10, swCut: 0.60
+    };
+
+    var summary = { net: 0, gross: BASE - TOP, ntg: 0, phi: 0, sw: 0, truth: 0 };
+
+    function compute() {
+      var span = state.grShale - state.grClean;
+      if (Math.abs(span) < 1) span = 1;
+      var model = VSH_MODELS[state.method] || VSH_MODELS.larionovT;
+      var denom = state.rhoMa - state.rhoF;
+      if (Math.abs(denom) < 0.05) denom = 0.05;
+
+      var payCount = 0, sPhi = 0, sSw = 0, truthCount = 0;
+
+      for (var i = 0; i < n; i++) {
+        var igr = clamp((GR[i] - state.grClean) / span, 0, 1);
+        var v = clamp(model(igr), 0, 1);
+        vsh[i] = v;
+
+        var phiD = (state.rhoMa - RHOB[i]) / denom;
+        var phiN = NPHI[i];
+        var pe = 0.5 * ((phiD - v * PHI_D_SH) + (phiN - v * PHI_N_SH));
+        pe = clamp(pe, 0.001, 0.45);
+        phie[i] = pe;
+
+        var sat = Math.pow((state.a * state.rw) / (Math.pow(pe, state.m) * RT[i]), 1 / state.nExp);
+        sat = clamp(sat, 0, 1);
+        swc[i] = sat;
+
+        var isPay = (v <= state.vshCut) && (pe >= state.phiCut) && (sat <= state.swCut);
+        pay[i] = isPay ? 1 : 0;
+        if (isPay) { payCount++; sPhi += pe; sSw += sat; }
+
+        // Same cutoffs applied to the properties the logs were built from.
+        if (vshT[i] <= state.vshCut && phiT[i] >= state.phiCut && swT[i] <= state.swCut) truthCount++;
+      }
+
+      summary.net = payCount * STEP;
+      summary.ntg = summary.net / summary.gross;
+      summary.phi = payCount ? sPhi / payCount : 0;
+      summary.sw = payCount ? sSw / payCount : 0;
+      summary.truth = truthCount * STEP;
+    }
+
+    /* ====================================================================
+       3. RENDER
+       ==================================================================== */
+
+    var cv = document.getElementById('logCanvas');
+    var ctx = cv.getContext('2d');
+    var DEPTH_W = 54, PAY_W = 40, HEAD_H = 46, PAD_B = 16;
+    var cssW = 900, cssH = 860;
+    var hoverY = null;
+
+    var TRACKS = [
+      { key: 'GR',   title: 'GR',        unit: 'API',  min: 0,    max: 200 },
+      { key: 'DN',   title: 'RHOB/NPHI', unit: '',     min: 0,    max: 1 },
+      { key: 'RT',   title: 'RT',        unit: 'Ω·m',  min: 0.2,  max: 200, log: true },
+      { key: 'VSH',  title: 'Vsh',       unit: 'v/v',  min: 0,    max: 1 },
+      { key: 'PHIE', title: 'Φe',        unit: 'v/v',  min: 0,    max: 0.35 },
+      { key: 'SW',   title: 'Sw',        unit: 'v/v',  min: 0,    max: 1 }
+    ];
+
+    function resize() {
+      var shell = cv.parentElement;
+      var avail = shell.clientWidth - 28;
+      cssW = Math.max(760, avail);
+      cssH = 860;
+      var dpr = window.devicePixelRatio || 1;
+      cv.width = Math.round(cssW * dpr);
+      cv.height = Math.round(cssH * dpr);
+      cv.style.width = cssW + 'px';
+      cv.style.height = cssH + 'px';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function yOf(d) {
+      var plotH = cssH - HEAD_H - PAD_B;
+      return HEAD_H + (d - TOP) / (BASE - TOP) * plotH;
+    }
+    function depthAt(y) {
+      var plotH = cssH - HEAD_H - PAD_B;
+      return TOP + (y - HEAD_H) / plotH * (BASE - TOP);
+    }
+    function xOf(t, v, w, tr) {
+      var f;
+      if (tr.log) {
+        var lo = Math.log10(tr.min), hi = Math.log10(tr.max);
+        f = (Math.log10(Math.max(v, tr.min)) - lo) / (hi - lo);
+      } else {
+        f = (v - tr.min) / (tr.max - tr.min);
+      }
+      return t + clamp(f, 0, 1) * w;
+    }
+
+    function drawCurve(t, w, tr, arr, color, width) {
+      ctx.beginPath();
+      ctx.strokeStyle = color;
+      ctx.lineWidth = width || 1.2;
+      ctx.lineJoin = 'round';
+      for (var i = 0; i < n; i++) {
+        var x = xOf(t, arr[i], w, tr), y = yOf(depth[i]);
+        i ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+      }
+      ctx.stroke();
+    }
+
+    function render() {
+      var plotBottom = cssH - PAD_B;
+      ctx.clearRect(0, 0, cssW, cssH);
+      ctx.fillStyle = '#0a1220';
+      ctx.fillRect(0, 0, cssW, cssH);
+
+      var trackW = (cssW - DEPTH_W - PAY_W) / TRACKS.length;
+
+      // ---- depth grid + labels
+      ctx.font = '10px "JetBrains Mono", monospace';
+      ctx.textBaseline = 'middle';
+      for (var d = TOP; d <= BASE; d += 10) {
+        var y = yOf(d);
+        var major = (d % 50 === 0);
+        ctx.strokeStyle = major ? 'rgba(148,163,184,.26)' : 'rgba(148,163,184,.10)';
+        ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(DEPTH_W, y); ctx.lineTo(cssW, y); ctx.stroke();
+        if (major) {
+          ctx.fillStyle = '#7e90ab'; ctx.textAlign = 'right';
+          ctx.fillText(String(d), DEPTH_W - 8, y);
+        }
+      }
+      ctx.save();
+      ctx.translate(14, (HEAD_H + plotBottom) / 2);
+      ctx.rotate(-Math.PI / 2);
+      ctx.textAlign = 'center'; ctx.fillStyle = '#7e90ab';
+      ctx.fillText('DEPTH (m)', 0, 0);
+      ctx.restore();
+
+      // ---- each track
+      TRACKS.forEach(function (tr, ti) {
+        var t = DEPTH_W + ti * trackW, w = trackW - 8;
+
+        ctx.strokeStyle = 'rgba(148,163,184,.22)';
+        ctx.lineWidth = 1;
+        ctx.strokeRect(t + 0.5, HEAD_H + 0.5, w, plotBottom - HEAD_H);
+
+        ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+        ctx.font = '600 12px Inter, sans-serif';
+        ctx.fillStyle = '#e8eef8';
+        ctx.fillText(tr.title + (tr.unit ? ' (' + tr.unit + ')' : ''), t + w / 2, 18);
+
+        ctx.font = '9px "JetBrains Mono", monospace';
+        ctx.fillStyle = '#7e90ab';
+        ctx.textAlign = 'left';
+        ctx.fillText(tr.key === 'DN' ? '1.95' : String(tr.min), t + 2, 34);
+        ctx.textAlign = 'right';
+        ctx.fillText(tr.key === 'DN' ? '2.95' : String(tr.max), t + w - 2, 34);
+        ctx.textBaseline = 'middle';
+
+        if (tr.key === 'GR') {
+          // sand / shale line pickers
+          [[state.grClean, '#22d3ee'], [state.grShale, '#f87171']].forEach(function (p) {
+            var x = xOf(t, p[0], w, tr);
+            ctx.save(); ctx.setLineDash([4, 4]);
+            ctx.strokeStyle = p[1]; ctx.lineWidth = 1.2;
+            ctx.beginPath(); ctx.moveTo(x, HEAD_H); ctx.lineTo(x, plotBottom); ctx.stroke();
+            ctx.restore();
+          });
+          drawCurve(t, w, tr, GR, '#4ade80', 1.3);
+
+        } else if (tr.key === 'DN') {
+          var rhoTr = { min: 1.95, max: 2.95 };
+          var nphiTr = { min: 0.45, max: -0.15 };
+          // shale crossover shading: neutron right of density
+          ctx.save();
+          ctx.beginPath();
+          for (var i2 = 0; i2 < n; i2++) {
+            var xr = xOf(t, RHOB[i2], w, rhoTr);
+            i2 ? ctx.lineTo(xr, yOf(depth[i2])) : ctx.moveTo(xr, yOf(depth[i2]));
+          }
+          for (var i3 = n - 1; i3 >= 0; i3--) {
+            ctx.lineTo(xOf(t, NPHI[i3], w, nphiTr), yOf(depth[i3]));
+          }
+          ctx.closePath();
+          ctx.fillStyle = 'rgba(56,189,248,.10)';
+          ctx.fill();
+          ctx.restore();
+          drawCurve(t, w, rhoTr, RHOB, '#f59e0b', 1.2);
+          drawCurve(t, w, nphiTr, NPHI, '#38bdf8', 1.2);
+
+        } else if (tr.key === 'RT') {
+          drawCurve(t, w, tr, RT, '#f87171', 1.2);
+
+        } else if (tr.key === 'VSH') {
+          drawCurve(t, w, tr, vsh, '#a78bfa', 1.3);
+          cutoff(t, w, tr, state.vshCut, '#a78bfa');
+
+        } else if (tr.key === 'PHIE') {
+          drawCurve(t, w, tr, phie, '#2dd4bf', 1.3);
+          cutoff(t, w, tr, state.phiCut, '#2dd4bf');
+
+        } else if (tr.key === 'SW') {
+          drawCurve(t, w, tr, swc, '#60a5fa', 1.3);
+          cutoff(t, w, tr, state.swCut, '#60a5fa');
+        }
+      });
+
+      function cutoff(t, w, tr, val, color) {
+        var x = xOf(t, val, w, tr);
+        ctx.save();
+        ctx.setLineDash([5, 3]);
+        ctx.strokeStyle = color; ctx.globalAlpha = .85; ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.moveTo(x, HEAD_H); ctx.lineTo(x, plotBottom); ctx.stroke();
+        ctx.restore();
+      }
+
+      // ---- pay flag column
+      var px = cssW - PAY_W + 4, pw = PAY_W - 10;
+      ctx.strokeStyle = 'rgba(148,163,184,.22)';
+      ctx.strokeRect(px + 0.5, HEAD_H + 0.5, pw, plotBottom - HEAD_H);
+      ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+      ctx.font = '600 11px Inter, sans-serif'; ctx.fillStyle = '#34d399';
+      ctx.fillText('PAY', px + pw / 2, 18);
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = 'rgba(52,211,153,.85)';
+      var runStart = -1;
+      for (var q = 0; q <= n; q++) {
+        var on = q < n && pay[q];
+        if (on && runStart < 0) runStart = q;
+        if (!on && runStart >= 0) {
+          var y0 = yOf(depth[runStart]), y1 = yOf(depth[q - 1]);
+          ctx.fillRect(px + 1, y0, pw - 2, Math.max(1, y1 - y0));
+          runStart = -1;
+        }
+      }
+
+      // ---- hover crosshair
+      if (hoverY !== null && hoverY > HEAD_H && hoverY < plotBottom) {
+        var hd = depthAt(hoverY);
+        var idx = clamp(Math.round((hd - TOP) / STEP), 0, n - 1);
+        ctx.save();
+        ctx.strokeStyle = 'rgba(232,238,248,.5)';
+        ctx.lineWidth = 1; ctx.setLineDash([3, 3]);
+        ctx.beginPath(); ctx.moveTo(DEPTH_W, hoverY); ctx.lineTo(cssW, hoverY); ctx.stroke();
+        ctx.restore();
+
+        var lines = [
+          depth[idx].toFixed(1) + ' m',
+          'GR   ' + GR[idx].toFixed(1),
+          'RT   ' + RT[idx].toFixed(2),
+          'Vsh  ' + vsh[idx].toFixed(3),
+          'Φe   ' + phie[idx].toFixed(3),
+          'Sw   ' + swc[idx].toFixed(3),
+          pay[idx] ? 'PAY' : '—'
+        ];
+        var bw = 96, bh = lines.length * 14 + 12;
+        var bx = clamp(DEPTH_W + 10, 0, cssW - bw - 6);
+        var by = clamp(hoverY - bh / 2, HEAD_H + 2, plotBottom - bh - 2);
+        ctx.fillStyle = 'rgba(5,10,20,.93)';
+        ctx.strokeStyle = 'rgba(148,163,184,.35)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.rect(bx, by, bw, bh);
+        ctx.fill(); ctx.stroke();
+        ctx.font = '10px "JetBrains Mono", monospace';
+        ctx.textAlign = 'left';
+        lines.forEach(function (ln, li) {
+          ctx.fillStyle = li === 0 ? '#e8eef8' : (ln === 'PAY' ? '#34d399' : '#aebdd4');
+          ctx.fillText(ln, bx + 8, by + 14 + li * 14);
+        });
+      }
+    }
+
+    /* ====================================================================
+       4. WIRING
+       ==================================================================== */
+
+    function fmt(x, dp) { return x.toFixed(dp === undefined ? 2 : dp); }
+
+    function paint() {
+      compute();
+      document.getElementById('outNetPay').textContent = fmt(summary.net, 1);
+      document.getElementById('outGross').textContent = fmt(summary.gross, 0);
+      document.getElementById('outNTG').textContent = fmt(summary.ntg, 3);
+      document.getElementById('outPhi').textContent = summary.net ? fmt(summary.phi, 3) : '—';
+      document.getElementById('outSw').textContent = summary.net ? fmt(summary.sw, 3) : '—';
+      document.getElementById('outTruth').textContent = fmt(summary.truth, 1);
+      render();
+    }
+
+    var SLIDERS = [
+      ['grClean', 'grCleanVal', 'grClean', 0, ' API'],
+      ['grShale', 'grShaleVal', 'grShale', 0, ' API'],
+      ['vshCut',  'vshCutVal',  'vshCut',  2, ' v/v'],
+      ['phiCut',  'phiCutVal',  'phiCut',  3, ' v/v'],
+      ['swCut',   'swCutVal',   'swCut',   2, ' v/v']
+    ];
+    SLIDERS.forEach(function (s) {
+      var el = document.getElementById(s[0]), out = document.getElementById(s[1]);
+      el.addEventListener('input', function () {
+        state[s[2]] = parseFloat(el.value);
+        out.textContent = fmt(state[s[2]], s[3]) + s[4];
+        paint();
+      });
+    });
+
+    [['rhoMa', 'rhoMa'], ['rhoF', 'rhoF'], ['rw', 'rw'],
+     ['aFactor', 'a'], ['mExp', 'm'], ['nExp', 'nExp']].forEach(function (p) {
+      var el = document.getElementById(p[0]);
+      el.addEventListener('input', function () {
+        var v = parseFloat(el.value);
+        if (!isNaN(v)) { state[p[1]] = v; paint(); }
+      });
+    });
+
+    document.getElementById('vshMethod').addEventListener('change', function (e) {
+      state.method = e.target.value; paint();
+    });
+
+    document.getElementById('resetBtn').addEventListener('click', function () {
+      var d = { method: 'larionovT', grClean: 20, grShale: 150, rhoMa: 2.65, rhoF: 1.00,
+                rw: 0.05, a: 1.00, m: 2.00, nExp: 2.00, vshCut: 0.40, phiCut: 0.10, swCut: 0.60 };
+      Object.keys(d).forEach(function (k) { state[k] = d[k]; });
+      document.getElementById('vshMethod').value = d.method;
+      SLIDERS.forEach(function (s) {
+        var el = document.getElementById(s[0]);
+        el.value = state[s[2]];
+        document.getElementById(s[1]).textContent = fmt(state[s[2]], s[3]) + s[4];
+      });
+      [['rhoMa', 'rhoMa'], ['rhoF', 'rhoF'], ['rw', 'rw'],
+       ['aFactor', 'a'], ['mExp', 'm'], ['nExp', 'nExp']].forEach(function (p) {
+        document.getElementById(p[0]).value = state[p[1]];
+      });
+      paint();
+    });
+
+    cv.addEventListener('mousemove', function (e) {
+      var r = cv.getBoundingClientRect();
+      hoverY = (e.clientY - r.top) * (cssH / r.height);
+      render();
+    });
+    cv.addEventListener('mouseleave', function () { hoverY = null; render(); });
+
+    var rafPending = false;
+    window.addEventListener('resize', function () {
+      if (rafPending) return;
+      rafPending = true;
+      window.requestAnimationFrame(function () { rafPending = false; resize(); render(); });
+    });
+
+    resize();
+    paint();
+  }());
+  </script>
+</body>
+
+</html>

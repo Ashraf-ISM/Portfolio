@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Geophysics &amp; Petrophysics Writing | Md Ashraf Ali</title>
+  <meta name="description"
+    content="Technical notes on petrophysics, well-log QC, Archie's equation, and machine learning for geoscience by Md Ashraf Ali, Applied Geophysicist.">
+  <meta name="author" content="Md Ashraf Ali">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://ash-geophysics.netlify.app/blog/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Md Ashraf Ali — Applied Geophysicist">
+  <meta property="og:url" content="https://ash-geophysics.netlify.app/blog/">
+  <meta property="og:title" content="Geophysics &amp; Petrophysics Writing | Md Ashraf Ali">
+  <meta property="og:description"
+    content="Technical notes on formation evaluation, well-log QC, and machine learning for geoscience.">
+  <meta property="og:image" content="https://ash-geophysics.netlify.app/assets/img/social-preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Md Ashraf Ali — Applied Geophysicist, IIT (ISM) Dhanbad">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Geophysics &amp; Petrophysics Writing | Md Ashraf Ali">
+  <meta name="twitter:description"
+    content="Technical notes on formation evaluation, well-log QC, and machine learning for geoscience.">
+  <meta name="twitter:image" content="https://ash-geophysics.netlify.app/assets/img/social-preview.png">
+  <link rel="icon" href="/assets/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/icons/apple-touch-icon.png">
+  <meta name="theme-color" content="#0d7377">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/content.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Blog",
+        "name": "Md Ashraf Ali — Geophysics & Petrophysics Writing",
+        "description": "Technical notes on petrophysics, well-log interpretation, and machine learning for geoscience.",
+        "url": "https://ash-geophysics.netlify.app/blog/",
+        "author": { "@type": "Person", "@id": "https://ash-geophysics.netlify.app/#person", "name": "Md Ashraf Ali" },
+        "publisher": { "@type": "Person", "@id": "https://ash-geophysics.netlify.app/#person", "name": "Md Ashraf Ali" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Portfolio", "item": "https://ash-geophysics.netlify.app/" },
+          { "@type": "ListItem", "position": 2, "name": "Writing", "item": "https://ash-geophysics.netlify.app/blog/" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="doc-header">
+    <div class="doc-header-inner">
+      <a class="doc-brand" href="/">Md Ashraf <span>Ali</span></a>
+      <nav class="doc-nav" aria-label="Site">
+        <a href="/#services">Projects</a>
+        <a href="/demo/log-analysis-lab.html">Log Lab</a>
+        <a href="/petrophysics_gui.html">PetroARX</a>
+        <a href="/" class="home">← Portfolio</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap">
+      <div class="doc-hero">
+        <p class="eyebrow">Writing</p>
+        <h1>Petrophysics, Seismology &amp; Geoscience ML Notes</h1>
+        <p class="standfirst">
+          Formation evaluation, log quality control, and where machine learning genuinely helps in
+          geoscience — as opposed to where it is decoration. Short, specific, and built on worked numbers
+          rather than assertions.
+        </p>
+      </div>
+
+      <div class="post-list" id="blog-post-list">
+
+        <a class="post-item post-item--media" href="/blog/ai-ml-in-geoscience.html" data-post-slug="ai-ml-in-geoscience">
+          <div class="post-item-content">
+            <div class="doc-meta" style="margin:0 0 4px;">
+              <span class="tag">Geoscience AI/ML</span>
+              <span>29 November 2026</span><span class="dot">·</span><span>10 min</span>
+            </div>
+            <h2>AI &amp; Machine Learning in Geoscience: Where It Actually Works</h2>
+            <p>
+              Why subsurface data breaks textbook ML, four workflows where machine learning genuinely
+              outperforms classical tools (log QC, electrofacies, seismic, earthquake declustering), and
+              why physics-informed features beat bigger models.
+            </p>
+          </div>
+          <div class="post-item-thumb">
+            <picture>
+              <source type="image/webp" srcset="/assets/img/opt/thumbs/ml-facies-classification-480.webp">
+              <img src="/assets/img/opt/thumbs/ml-facies-classification-480.jpg"
+                alt="Machine learning electrofacies classification well log track" width="480" height="458"
+                loading="lazy" decoding="async">
+            </picture>
+          </div>
+        </a>
+
+        <a class="post-item" href="/blog/shale-volume-models-in-practice.html" data-post-slug="shale-volume-models-in-practice">
+          <div class="doc-meta" style="margin:0 0 4px;">
+            <span class="tag">Formation evaluation</span>
+            <span>29 September 2026</span><span class="dot">·</span><span>7 min</span>
+          </div>
+          <h2>Four shale-volume models, one gamma ray log</h2>
+          <p>
+            Linear, Larionov, Steiber and Clavier applied to the same curve moved net pay by 14% in my test
+            case — and the sand and shale line picks moved it further still. Which transform to pick, and
+            why it is the wrong thing to argue about.
+          </p>
+        </a>
+
+        <a class="post-item" href="/blog/isolation-forest-for-log-qc.html" data-post-slug="isolation-forest-for-log-qc">
+          <div class="doc-meta" style="margin:0 0 4px;">
+            <span class="tag">Machine learning</span>
+            <span>29 September 2026</span><span class="dot">·</span><span>8 min</span>
+          </div>
+          <h2>Why Isolation Forest earns its place in log QC</h2>
+          <p>
+            Not because it is machine learning, but because log suites are multimodal and multivariate and
+            z-scores are neither. What changes when you switch, why the feature engineering matters more
+            than the algorithm, and why "anomalous" never means "wrong".
+          </p>
+        </a>
+
+        <a class="post-item" href="/blog/archie-assumptions.html" data-post-slug="archie-assumptions">
+          <div class="doc-meta" style="margin:0 0 4px;">
+            <span class="tag">Petrophysics</span>
+            <span>29 September 2026</span><span class="dot">·</span><span>9 min</span>
+          </div>
+          <h2>Archie's four assumptions and where they break</h2>
+          <p>
+            An empirical fit to clean water-wet sandstone from 1942, still load-bearing for most of the
+            world's reserves. The four conditions it assumes, which direction each violation pushes your
+            saturation, and why the cementation exponent deserves more scrutiny than the cutoffs.
+          </p>
+        </a>
+
+      </div>
+
+      <div class="callout" style="margin-top:3em;">
+        <div class="callout-title">Prefer to poke at something?</div>
+        <p>
+          The <a href="/demo/log-analysis-lab.html">Well-Log Analysis Lab</a> runs the whole formation
+          evaluation chain live in your browser — the worked numbers quoted across these posts are all
+          reproducible in it in about fifteen seconds.
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="doc-foot">
+    <div class="doc-foot-inner">
+      <small>© 2025–2026 Md Ashraf Ali · Applied Geophysicist, IIT (ISM) Dhanbad</small>
+      <nav class="doc-foot-links" aria-label="Related">
+        <a href="/">Portfolio</a>
+        <a href="/case-studies/petroarx.html">PetroARX case study</a>
+        <a href="/case-studies/earthquake-declustering.html">Declustering case study</a>
+        <a href="mailto:ashraf.ism49@gmail.com">Contact</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="/assets/js/blog-engine.js" defer></script>
+  <script src="/assets/js/blog-public.js" defer></script>
+</body>
+
+</html>
