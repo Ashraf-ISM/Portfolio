@@ -45,8 +45,7 @@
     rel="stylesheet">
 
   <!-- Preload the hero image -->
-  <link rel="preload" as="image" href="assets/img/petroarx-ui/splash-1536.webp" type="image/webp"
-    fetchpriority="high">
+  <link rel="preload" as="image" href="assets/img/petroarx-ui/splash-1536.webp" type="image/webp" fetchpriority="high">
 
   <!-- Structured data: SoftwareApplication + Breadcrumbs -->
   <script type="application/ld+json">
@@ -130,9 +129,16 @@
       --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     }
 
-    *, *::before, *::after { box-sizing: border-box; }
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
 
-    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 88px;
+    }
 
     body {
       margin: 0;
@@ -157,34 +163,82 @@
       pointer-events: none;
     }
 
-    img { max-width: 100%; display: block; }
-    a { color: var(--blue); }
+    img {
+      max-width: 100%;
+      display: block;
+    }
 
-    .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 var(--gutter); }
+    a {
+      color: var(--blue);
+    }
 
-    h1, h2, h3, h4 { line-height: 1.18; letter-spacing: -0.02em; margin: 0; font-weight: 700; }
-    h2 { font-size: clamp(1.8rem, 3.6vw, 2.6rem); }
-    h3 { font-size: 1.14rem; font-weight: 650; }
-    p { margin: 0; }
+    .wrap {
+      max-width: var(--maxw);
+      margin: 0 auto;
+      padding: 0 var(--gutter);
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      margin: 0;
+      font-weight: 700;
+    }
+
+    h2 {
+      font-size: clamp(1.8rem, 3.6vw, 2.6rem);
+    }
+
+    h3 {
+      font-size: 1.14rem;
+      font-weight: 650;
+    }
+
+    p {
+      margin: 0;
+    }
 
     .skip-link {
-      position: absolute; left: -9999px; top: 0; z-index: 200;
-      background: var(--blue); color: #001225; padding: 12px 20px;
-      border-radius: 0 0 10px 0; font-weight: 700;
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      z-index: 200;
+      background: var(--blue);
+      color: #001225;
+      padding: 12px 20px;
+      border-radius: 0 0 10px 0;
+      font-weight: 700;
     }
-    .skip-link:focus { left: 0; }
 
-    :focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; border-radius: 6px; }
+    .skip-link:focus {
+      left: 0;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--cyan);
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
 
     /* ---------------------------------------------------- header --- */
     .scroll-progress {
-      position: fixed; top: 0; left: 0; height: 2px; width: 0;
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 0;
       background: linear-gradient(90deg, var(--blue), var(--cyan));
-      z-index: 120; transition: width .1s linear;
+      z-index: 120;
+      transition: width .1s linear;
     }
 
     .site-header {
-      position: sticky; top: 0; z-index: 100;
+      position: sticky;
+      top: 0;
+      z-index: 100;
       background: rgba(5, 10, 20, .82);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
@@ -192,394 +246,1026 @@
     }
 
     .site-header .wrap {
-      display: flex; align-items: center; gap: 20px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
       height: 64px;
     }
 
-    .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; color: var(--text); flex-shrink: 0; }
-    .brand-mark {
-      width: 30px; height: 30px; border-radius: 9px; flex-shrink: 0;
-      background: linear-gradient(145deg, var(--blue-deep), var(--cyan));
-      display: grid; place-items: center;
-      font-weight: 800; font-size: .84rem; color: #02121f; letter-spacing: -.04em;
-    }
-    .brand-name { font-weight: 700; letter-spacing: -.02em; font-size: 1.02rem; }
-    .brand-ver {
-      font-family: var(--mono); font-size: .68rem; color: var(--cyan);
-      border: 1px solid rgba(34, 211, 238, .34); border-radius: 999px;
-      padding: 1px 7px; margin-left: 2px;
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      color: var(--text);
+      flex-shrink: 0;
     }
 
-    .site-nav { display: flex; gap: 4px; margin-left: auto; align-items: center; }
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      flex-shrink: 0;
+      background: linear-gradient(145deg, var(--blue-deep), var(--cyan));
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: .84rem;
+      color: #02121f;
+      letter-spacing: -.04em;
+    }
+
+    .brand-name {
+      font-weight: 700;
+      letter-spacing: -.02em;
+      font-size: 1.02rem;
+    }
+
+    .brand-ver {
+      font-family: var(--mono);
+      font-size: .68rem;
+      color: var(--cyan);
+      border: 1px solid rgba(34, 211, 238, .34);
+      border-radius: 999px;
+      padding: 1px 7px;
+      margin-left: 2px;
+    }
+
+    .site-nav {
+      display: flex;
+      gap: 4px;
+      margin-left: auto;
+      align-items: center;
+    }
+
     .site-nav a {
-      color: var(--text-2); text-decoration: none; font-size: .88rem; font-weight: 500;
-      padding: 7px 12px; border-radius: 9px; transition: background .18s, color .18s;
+      color: var(--text-2);
+      text-decoration: none;
+      font-size: .88rem;
+      font-weight: 500;
+      padding: 7px 12px;
+      border-radius: 9px;
+      transition: background .18s, color .18s;
       white-space: nowrap;
     }
-    .site-nav a:hover { color: var(--text); background: rgba(148, 163, 184, .10); }
-    .site-nav a.current { color: var(--cyan); background: rgba(34, 211, 238, .10); }
-    .site-nav .nav-home { color: var(--text); border: 1px solid var(--border-strong); }
-    .site-nav .nav-home:hover { border-color: var(--blue); }
 
-    @media (max-width: 1080px) { .site-nav .opt { display: none; } }
+    .site-nav a:hover {
+      color: var(--text);
+      background: rgba(148, 163, 184, .10);
+    }
+
+    .site-nav a.current {
+      color: var(--cyan);
+      background: rgba(34, 211, 238, .10);
+    }
+
+    .site-nav .nav-home {
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+    }
+
+    .site-nav .nav-home:hover {
+      border-color: var(--blue);
+    }
+
+    @media (max-width: 1080px) {
+      .site-nav .opt {
+        display: none;
+      }
+    }
+
     @media (max-width: 720px) {
-      .site-nav a:not(.nav-home) { display: none; }
-      .site-header .wrap { height: 58px; }
+      .site-nav a:not(.nav-home) {
+        display: none;
+      }
+
+      .site-header .wrap {
+        height: 58px;
+      }
     }
 
     /* ---------------------------------------------------- section --- */
-    section { padding: clamp(56px, 8vw, 104px) 0; }
-    .section-head { max-width: 720px; margin-bottom: 44px; }
+    section {
+      padding: clamp(56px, 8vw, 104px) 0;
+    }
+
+    .section-head {
+      max-width: 720px;
+      margin-bottom: 44px;
+    }
+
     .eyebrow {
-      font-family: var(--mono); font-size: .74rem; letter-spacing: .16em;
-      text-transform: uppercase; color: var(--cyan); margin-bottom: 14px;
-      display: flex; align-items: center; gap: 10px;
+      font-family: var(--mono);
+      font-size: .74rem;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
+
     .eyebrow::before {
-      content: ""; width: 26px; height: 1px; background: var(--cyan); opacity: .6;
+      content: "";
+      width: 26px;
+      height: 1px;
+      background: var(--cyan);
+      opacity: .6;
     }
-    .section-desc { color: var(--text-2); margin-top: 14px; font-size: 1.04rem; }
+
+    .section-desc {
+      color: var(--text-2);
+      margin-top: 14px;
+      font-size: 1.04rem;
+    }
 
     /* ---------------------------------------------------- hero ----- */
-    .hero { padding-top: clamp(40px, 6vw, 72px); padding-bottom: clamp(48px, 7vw, 88px); }
-    .hero-grid {
-      display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
-      gap: clamp(32px, 5vw, 64px); align-items: center;
+    .hero {
+      padding-top: clamp(40px, 6vw, 72px);
+      padding-bottom: clamp(48px, 7vw, 88px);
     }
-    @media (max-width: 940px) { .hero-grid { grid-template-columns: 1fr; } }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+      gap: clamp(32px, 5vw, 64px);
+      align-items: center;
+    }
+
+    @media (max-width: 940px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+    }
 
     .hero h1 {
-      font-size: clamp(2.5rem, 6vw, 4rem); font-weight: 800;
-      letter-spacing: -.035em; margin-bottom: 18px;
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      font-weight: 800;
+      letter-spacing: -.035em;
+      margin-bottom: 18px;
     }
+
     .hero h1 .accent {
       background: linear-gradient(100deg, var(--blue) 10%, var(--cyan) 90%);
-      -webkit-background-clip: text; background-clip: text; color: transparent;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
     }
-    .hero-tagline {
-      font-family: var(--mono); font-size: .82rem; letter-spacing: .2em;
-      text-transform: uppercase; color: var(--muted); margin-bottom: 22px;
-    }
-    .hero-lede { font-size: 1.1rem; color: var(--text-2); margin-bottom: 30px; max-width: 54ch; }
 
-    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 26px; }
+    .hero-tagline {
+      font-family: var(--mono);
+      font-size: .82rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 22px;
+    }
+
+    .hero-lede {
+      font-size: 1.1rem;
+      color: var(--text-2);
+      margin-bottom: 30px;
+      max-width: 54ch;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 26px;
+    }
+
     .pill {
-      font-size: .78rem; font-weight: 550; padding: 5px 12px; border-radius: 999px;
-      border: 1px solid var(--border-strong); color: var(--text-2);
+      font-size: .78rem;
+      font-weight: 550;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      color: var(--text-2);
       background: rgba(148, 163, 184, .05);
     }
-    .pill.hot { border-color: rgba(34, 211, 238, .4); color: var(--cyan); background: rgba(34, 211, 238, .07); }
 
-    .btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
+    .pill.hot {
+      border-color: rgba(34, 211, 238, .4);
+      color: var(--cyan);
+      background: rgba(34, 211, 238, .07);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
     .btn {
-      display: inline-flex; align-items: center; gap: 9px;
-      padding: 12px 22px; border-radius: 11px; font-weight: 600; font-size: .94rem;
-      text-decoration: none; border: 1px solid transparent; cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 12px 22px;
+      border-radius: 11px;
+      font-weight: 600;
+      font-size: .94rem;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
       transition: transform .18s, box-shadow .18s, background .18s, border-color .18s;
       font-family: inherit;
     }
-    .btn svg { width: 17px; height: 17px; flex-shrink: 0; }
+
+    .btn svg {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+    }
+
     .btn-primary {
       background: linear-gradient(140deg, var(--blue-deep), var(--blue));
-      color: #fff; box-shadow: 0 8px 28px -10px rgba(59, 158, 255, .8);
+      color: #fff;
+      box-shadow: 0 8px 28px -10px rgba(59, 158, 255, .8);
     }
-    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 34px -10px rgba(59, 158, 255, .9); }
-    .btn-ghost { border-color: var(--border-strong); color: var(--text); background: rgba(148, 163, 184, .05); }
-    .btn-ghost:hover { border-color: var(--blue); background: rgba(59, 158, 255, .10); transform: translateY(-2px); }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 34px -10px rgba(59, 158, 255, .9);
+    }
+
+    .btn-ghost {
+      border-color: var(--border-strong);
+      color: var(--text);
+      background: rgba(148, 163, 184, .05);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--blue);
+      background: rgba(59, 158, 255, .10);
+      transform: translateY(-2px);
+    }
 
     .hero-shot {
-      border-radius: var(--radius-lg); overflow: hidden;
-      border: 1px solid var(--border-strong); box-shadow: var(--shadow-lg);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-lg);
       position: relative;
     }
-    .hero-shot img { width: 100%; height: auto; }
+
+    .hero-shot img {
+      width: 100%;
+      height: auto;
+    }
 
     /* ---------------------------------------------------- stat band  */
     .stat-band {
-      border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
       background: linear-gradient(180deg, rgba(12, 21, 36, .7), rgba(8, 16, 31, .4));
       padding: 0;
     }
+
     .stat-grid {
-      display: grid; grid-template-columns: repeat(4, 1fr);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
     }
+
     .stat {
-      padding: 30px 26px; border-right: 1px solid var(--border);
+      padding: 30px 26px;
+      border-right: 1px solid var(--border);
     }
-    .stat:last-child { border-right: 0; }
+
+    .stat:last-child {
+      border-right: 0;
+    }
+
     .stat-value {
-      font-size: clamp(1.7rem, 3vw, 2.3rem); font-weight: 800; letter-spacing: -.03em;
+      font-size: clamp(1.7rem, 3vw, 2.3rem);
+      font-weight: 800;
+      letter-spacing: -.03em;
       background: linear-gradient(120deg, var(--text) 30%, var(--blue));
-      -webkit-background-clip: text; background-clip: text; color: transparent;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
       line-height: 1.1;
     }
-    .stat-label { font-size: .84rem; color: var(--muted); margin-top: 6px; }
+
+    .stat-label {
+      font-size: .84rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
     @media (max-width: 860px) {
-      .stat-grid { grid-template-columns: repeat(2, 1fr); }
-      .stat:nth-child(2) { border-right: 0; }
-      .stat:nth-child(-n+2) { border-bottom: 1px solid var(--border); }
+      .stat-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .stat:nth-child(2) {
+        border-right: 0;
+      }
+
+      .stat:nth-child(-n+2) {
+        border-bottom: 1px solid var(--border);
+      }
     }
 
     /* ---------------------------------------------------- video ---- */
     .video-frame {
-      position: relative; border-radius: var(--radius-lg); overflow: hidden;
-      border: 1px solid var(--border-strong); box-shadow: var(--shadow-lg);
-      background: var(--surface); aspect-ratio: 16 / 9;
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-lg);
+      background: var(--surface);
+      aspect-ratio: 16 / 9;
     }
-    .video-frame video { width: 100%; height: 100%; object-fit: cover; display: block; background: #000; }
+
+    .video-frame video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      background: #000;
+    }
+
     .video-poster {
-      position: absolute; inset: 0; width: 100%; height: 100%;
-      border: 0; padding: 0; cursor: pointer; background: #000;
-      display: block; color: inherit; font: inherit;
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+      background: #000;
+      display: block;
+      color: inherit;
+      font: inherit;
     }
-    .video-poster img { width: 100%; height: 100%; object-fit: cover; opacity: .5; transition: opacity .3s, transform .5s; }
-    .video-poster:hover img { opacity: .62; transform: scale(1.02); }
+
+    .video-poster img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: .5;
+      transition: opacity .3s, transform .5s;
+    }
+
+    .video-poster:hover img {
+      opacity: .62;
+      transform: scale(1.02);
+    }
+
     /* Radial pass keeps the play label legible over the light dashboard screenshot. */
     .video-poster::after {
-      content: ""; position: absolute; inset: 0;
+      content: "";
+      position: absolute;
+      inset: 0;
       background:
         radial-gradient(closest-side at 50% 48%, rgba(5, 10, 20, .88), rgba(5, 10, 20, .3) 100%),
         linear-gradient(180deg, rgba(5, 10, 20, .45), rgba(5, 10, 20, .8));
     }
+
     .play-badge {
-      position: absolute; inset: 0; display: grid; place-content: center; justify-items: center;
-      gap: 14px; z-index: 2; text-align: center; padding: 20px;
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-content: center;
+      justify-items: center;
+      gap: 14px;
+      z-index: 2;
+      text-align: center;
+      padding: 20px;
     }
+
     .play-ring {
-      width: 76px; height: 76px; border-radius: 50%;
-      background: rgba(59, 158, 255, .16); border: 1px solid rgba(59, 158, 255, .5);
-      display: grid; place-items: center; backdrop-filter: blur(6px);
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      background: rgba(59, 158, 255, .16);
+      border: 1px solid rgba(59, 158, 255, .5);
+      display: grid;
+      place-items: center;
+      backdrop-filter: blur(6px);
       transition: transform .25s, background .25s;
     }
-    .video-poster:hover .play-ring { transform: scale(1.08); background: rgba(59, 158, 255, .28); }
-    .play-ring svg { width: 26px; height: 26px; fill: #fff; margin-left: 4px; }
-    .play-label { font-weight: 650; font-size: 1rem; }
-    .play-sub { font-size: .84rem; color: var(--text-2); font-family: var(--mono); }
+
+    .video-poster:hover .play-ring {
+      transform: scale(1.08);
+      background: rgba(59, 158, 255, .28);
+    }
+
+    .play-ring svg {
+      width: 26px;
+      height: 26px;
+      fill: #fff;
+      margin-left: 4px;
+    }
+
+    .play-label {
+      font-weight: 650;
+      font-size: 1rem;
+    }
+
+    .play-sub {
+      font-size: .84rem;
+      color: var(--text-2);
+      font-family: var(--mono);
+    }
 
     .video-note {
-      margin-top: 16px; font-size: .88rem; color: var(--muted);
-      display: flex; align-items: flex-start; gap: 9px;
+      margin-top: 16px;
+      font-size: .88rem;
+      color: var(--muted);
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
     }
+
     .video-note code {
-      font-family: var(--mono); font-size: .84em; color: var(--cyan);
-      background: rgba(34, 211, 238, .08); padding: 2px 6px; border-radius: 5px;
+      font-family: var(--mono);
+      font-size: .84em;
+      color: var(--cyan);
+      background: rgba(34, 211, 238, .08);
+      padding: 2px 6px;
+      border-radius: 5px;
     }
+
     .video-fallback {
-      position: absolute; inset: 0; display: none; place-content: center; justify-items: center;
-      gap: 10px; text-align: center; padding: 30px; background: var(--surface-2); z-index: 3;
+      position: absolute;
+      inset: 0;
+      display: none;
+      place-content: center;
+      justify-items: center;
+      gap: 10px;
+      text-align: center;
+      padding: 30px;
+      background: var(--surface-2);
+      z-index: 3;
     }
-    .video-fallback.show { display: grid; }
+
+    .video-fallback.show {
+      display: grid;
+    }
 
     /* ---------------------------------------------------- cards ---- */
     .card-grid {
-      display: grid; gap: 18px;
+      display: grid;
+      gap: 18px;
       grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
     }
+
     .card {
       background: linear-gradient(165deg, var(--surface-2), var(--surface));
-      border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 26px 24px; transition: border-color .25s, transform .25s, box-shadow .25s;
-      position: relative; overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px 24px;
+      transition: border-color .25s, transform .25s, box-shadow .25s;
+      position: relative;
+      overflow: hidden;
     }
+
     .card::before {
-      content: ""; position: absolute; top: 0; left: 24px; right: 24px; height: 1px;
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 24px;
+      right: 24px;
+      height: 1px;
       background: linear-gradient(90deg, transparent, var(--blue), transparent);
-      opacity: 0; transition: opacity .25s;
+      opacity: 0;
+      transition: opacity .25s;
     }
-    .card:hover { border-color: var(--border-strong); transform: translateY(-3px); box-shadow: var(--shadow); }
-    .card:hover::before { opacity: .7; }
+
+    .card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-3px);
+      box-shadow: var(--shadow);
+    }
+
+    .card:hover::before {
+      opacity: .7;
+    }
+
     .card-icon {
-      width: 40px; height: 40px; border-radius: 11px; display: grid; place-items: center;
-      background: rgba(59, 158, 255, .10); border: 1px solid rgba(59, 158, 255, .22);
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      background: rgba(59, 158, 255, .10);
+      border: 1px solid rgba(59, 158, 255, .22);
       margin-bottom: 16px;
     }
-    .card-icon svg { width: 20px; height: 20px; stroke: var(--blue); fill: none; stroke-width: 1.7; }
-    .card h3 { margin-bottom: 9px; }
-    .card p { color: var(--text-2); font-size: .93rem; }
+
+    .card-icon svg {
+      width: 20px;
+      height: 20px;
+      stroke: var(--blue);
+      fill: none;
+      stroke-width: 1.7;
+    }
+
+    .card h3 {
+      margin-bottom: 9px;
+    }
+
+    .card p {
+      color: var(--text-2);
+      font-size: .93rem;
+    }
 
     /* ---------------------------------------------------- workflow - */
     .flow {
-      display: grid; gap: 12px;
+      display: grid;
+      gap: 12px;
       grid-template-columns: repeat(auto-fit, minmax(168px, 1fr));
       counter-reset: step;
     }
+
     .flow-step {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 12px; padding: 18px 16px; position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 16px;
+      position: relative;
       transition: border-color .25s, background .25s;
     }
-    .flow-step:hover { border-color: var(--blue); background: var(--surface-2); }
-    .flow-step::before {
-      counter-increment: step; content: counter(step, decimal-leading-zero);
-      font-family: var(--mono); font-size: .7rem; color: var(--blue);
-      display: block; margin-bottom: 8px; letter-spacing: .08em;
+
+    .flow-step:hover {
+      border-color: var(--blue);
+      background: var(--surface-2);
     }
-    .flow-step strong { display: block; font-size: .95rem; font-weight: 650; margin-bottom: 4px; }
-    .flow-step span { font-size: .82rem; color: var(--muted); }
+
+    .flow-step::before {
+      counter-increment: step;
+      content: counter(step, decimal-leading-zero);
+      font-family: var(--mono);
+      font-size: .7rem;
+      color: var(--blue);
+      display: block;
+      margin-bottom: 8px;
+      letter-spacing: .08em;
+    }
+
+    .flow-step strong {
+      display: block;
+      font-size: .95rem;
+      font-weight: 650;
+      margin-bottom: 4px;
+    }
+
+    .flow-step span {
+      font-size: .82rem;
+      color: var(--muted);
+    }
 
     /* ---------------------------------------------------- gallery -- */
     .filter-bar {
-      display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 30px;
-      padding: 6px; border: 1px solid var(--border); border-radius: 14px;
-      background: rgba(12, 21, 36, .6); width: fit-content; max-width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 30px;
+      padding: 6px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: rgba(12, 21, 36, .6);
+      width: fit-content;
+      max-width: 100%;
     }
+
     .filter-btn {
-      font-family: inherit; font-size: .86rem; font-weight: 550;
-      padding: 8px 16px; border-radius: 9px; cursor: pointer;
-      background: transparent; border: 0; color: var(--text-2);
+      font-family: inherit;
+      font-size: .86rem;
+      font-weight: 550;
+      padding: 8px 16px;
+      border-radius: 9px;
+      cursor: pointer;
+      background: transparent;
+      border: 0;
+      color: var(--text-2);
       transition: background .2s, color .2s;
     }
-    .filter-btn:hover { background: rgba(148, 163, 184, .10); color: var(--text); }
+
+    .filter-btn:hover {
+      background: rgba(148, 163, 184, .10);
+      color: var(--text);
+    }
+
     .filter-btn[aria-pressed="true"] {
       background: linear-gradient(140deg, var(--blue-deep), var(--blue));
       color: #fff;
     }
 
     .shot-grid {
-      display: grid; gap: 22px;
+      display: grid;
+      gap: 22px;
       grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
     }
+
     .shot {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
       transition: border-color .25s, transform .25s, box-shadow .25s;
     }
-    .shot:hover { border-color: var(--border-strong); transform: translateY(-4px); box-shadow: var(--shadow-lg); }
-    .shot[hidden] { display: none; }
+
+    .shot:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .shot[hidden] {
+      display: none;
+    }
 
     .shot-media {
-      position: relative; margin: 0; padding: 0; border: 0; width: 100%;
-      background: #0a1220; cursor: zoom-in; display: block; overflow: hidden;
+      position: relative;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      width: 100%;
+      background: #0a1220;
+      cursor: zoom-in;
+      display: block;
+      overflow: hidden;
       border-bottom: 1px solid var(--border);
       aspect-ratio: 1920 / 1030;
     }
-    .shot-media img { width: 100%; height: 100%; object-fit: cover; object-position: top center; transition: transform .45s; }
-    .shot:hover .shot-media img { transform: scale(1.035); }
-    .shot-media::after {
-      content: "⤢"; position: absolute; right: 10px; bottom: 10px;
-      width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center;
-      background: rgba(5, 10, 20, .8); border: 1px solid var(--border-strong);
-      color: var(--cyan); font-size: .9rem; opacity: 0; transition: opacity .25s;
-    }
-    .shot:hover .shot-media::after { opacity: 1; }
 
-    .shot-body { padding: 20px 22px 22px; flex: 1; display: flex; flex-direction: column; }
-    .shot-tag {
-      font-family: var(--mono); font-size: .66rem; letter-spacing: .12em; text-transform: uppercase;
-      color: var(--cyan); margin-bottom: 9px;
+    .shot-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      transition: transform .45s;
     }
-    .shot-body h3 { margin-bottom: 8px; }
-    .shot-body p { color: var(--text-2); font-size: .89rem; }
+
+    .shot:hover .shot-media img {
+      transform: scale(1.035);
+    }
+
+    .shot-media::after {
+      content: "⤢";
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      background: rgba(5, 10, 20, .8);
+      border: 1px solid var(--border-strong);
+      color: var(--cyan);
+      font-size: .9rem;
+      opacity: 0;
+      transition: opacity .25s;
+    }
+
+    .shot:hover .shot-media::after {
+      opacity: 1;
+    }
+
+    .shot-body {
+      padding: 20px 22px 22px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .shot-tag {
+      font-family: var(--mono);
+      font-size: .66rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 9px;
+    }
+
+    .shot-body h3 {
+      margin-bottom: 8px;
+    }
+
+    .shot-body p {
+      color: var(--text-2);
+      font-size: .89rem;
+    }
 
     /* ---------------------------------------------------- lightbox - */
     .lightbox {
-      position: fixed; inset: 0; z-index: 150; display: none;
-      background: rgba(3, 7, 14, .94); backdrop-filter: blur(8px);
+      position: fixed;
+      inset: 0;
+      z-index: 150;
+      display: none;
+      background: rgba(3, 7, 14, .94);
+      backdrop-filter: blur(8px);
       padding: clamp(16px, 4vw, 48px);
-      grid-template-rows: 1fr auto; gap: 24px;
+      grid-template-rows: 1fr auto;
+      gap: 24px;
     }
-    .lightbox[open] { display: grid; }
-    .lightbox-stage { display: grid; place-items: center; min-height: 0; }
+
+    .lightbox[open] {
+      display: grid;
+    }
+
+    .lightbox-stage {
+      display: grid;
+      place-items: center;
+      min-height: 0;
+    }
+
     .lightbox-stage img {
-      max-width: 100%; max-height: 100%; width: auto; height: auto;
-      border-radius: 10px; border: 1px solid var(--border-strong); box-shadow: var(--shadow-lg);
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-lg);
     }
+
     .lightbox-bar {
-      display: flex; align-items: center; gap: 16px; justify-content: center;
-      max-width: 900px; margin: 0 auto; text-align: center;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      justify-content: center;
+      max-width: 900px;
+      margin: 0 auto;
+      text-align: center;
     }
+
     /* Caption takes the slack so the arrows stay on the same row as the text. */
-    .lightbox-caption { flex: 1 1 auto; min-width: 0; }
-    .lb-btn { flex: 0 0 auto; }
-    .lightbox-caption h3 { font-size: 1.05rem; margin-bottom: 4px; }
-    .lightbox-caption p { color: var(--text-2); font-size: .88rem; }
+    .lightbox-caption {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
     .lb-btn {
-      width: 42px; height: 42px; border-radius: 11px; cursor: pointer;
-      background: rgba(148, 163, 184, .10); border: 1px solid var(--border-strong);
-      color: var(--text); font-size: 1.1rem; display: grid; place-items: center;
+      flex: 0 0 auto;
+    }
+
+    .lightbox-caption h3 {
+      font-size: 1.05rem;
+      margin-bottom: 4px;
+    }
+
+    .lightbox-caption p {
+      color: var(--text-2);
+      font-size: .88rem;
+    }
+
+    .lb-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      cursor: pointer;
+      background: rgba(148, 163, 184, .10);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      font-size: 1.1rem;
+      display: grid;
+      place-items: center;
       transition: background .2s, border-color .2s;
     }
-    .lb-btn:hover { background: rgba(59, 158, 255, .18); border-color: var(--blue); }
-    .lb-close { position: absolute; top: 16px; right: 16px; }
-    .lb-count { font-family: var(--mono); font-size: .78rem; color: var(--muted); }
+
+    .lb-btn:hover {
+      background: rgba(59, 158, 255, .18);
+      border-color: var(--blue);
+    }
+
+    .lb-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+    }
+
+    .lb-count {
+      font-family: var(--mono);
+      font-size: .78rem;
+      color: var(--muted);
+    }
 
     /* ---------------------------------------------------- ml panel - */
-    .ml-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 20px; }
+    .ml-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+      gap: 20px;
+    }
+
     .ml-card {
       background: linear-gradient(165deg, var(--surface-2), var(--surface));
-      border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
     }
+
     .ml-card-head {
-      padding: 22px 24px 18px; border-bottom: 1px solid var(--border);
+      padding: 22px 24px 18px;
+      border-bottom: 1px solid var(--border);
     }
-    .ml-card-head h3 { margin-bottom: 6px; }
-    .ml-card-head p { color: var(--text-2); font-size: .9rem; }
-    .ml-metrics { display: grid; grid-template-columns: repeat(3, 1fr); }
-    .ml-metric { padding: 16px 12px; text-align: center; border-right: 1px solid var(--border); }
-    .ml-metric:last-child { border-right: 0; }
+
+    .ml-card-head h3 {
+      margin-bottom: 6px;
+    }
+
+    .ml-card-head p {
+      color: var(--text-2);
+      font-size: .9rem;
+    }
+
+    .ml-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .ml-metric {
+      padding: 16px 12px;
+      text-align: center;
+      border-right: 1px solid var(--border);
+    }
+
+    .ml-metric:last-child {
+      border-right: 0;
+    }
+
     .ml-metric b {
-      display: block; font-family: var(--mono); font-size: 1.12rem; font-weight: 500; color: var(--cyan);
+      display: block;
+      font-family: var(--mono);
+      font-size: 1.12rem;
+      font-weight: 500;
+      color: var(--cyan);
     }
-    .ml-metric span { font-size: .72rem; color: var(--muted); }
+
+    .ml-metric span {
+      font-size: .72rem;
+      color: var(--muted);
+    }
+
     .ml-foot {
-      padding: 14px 24px; border-top: 1px solid var(--border);
-      font-family: var(--mono); font-size: .76rem; color: var(--muted);
+      padding: 14px 24px;
+      border-top: 1px solid var(--border);
+      font-family: var(--mono);
+      font-size: .76rem;
+      color: var(--muted);
     }
 
     /* ---------------------------------------------------- tech ----- */
-    .tech-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 18px; }
-    .tech-card {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 24px;
+    .tech-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 18px;
     }
-    .tech-card h3 { margin-bottom: 16px; display: flex; align-items: center; gap: 9px; font-size: 1rem; }
-    .tech-card h3 .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--blue); flex-shrink: 0; }
-    .tech-list { list-style: none; margin: 0; padding: 0; }
+
+    .tech-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+
+    .tech-card h3 {
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 1rem;
+    }
+
+    .tech-card h3 .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--blue);
+      flex-shrink: 0;
+    }
+
+    .tech-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
     /* Label above value: keeps long values from ragging in a narrow column. */
     .tech-list li {
-      display: grid; gap: 3px;
-      padding: 10px 0; border-bottom: 1px dashed var(--border);
+      display: grid;
+      gap: 3px;
+      padding: 10px 0;
+      border-bottom: 1px dashed var(--border);
     }
-    .tech-list li:last-child { border-bottom: 0; }
-    .tech-list span { color: var(--muted); font-size: .78rem; }
-    .tech-list strong { font-family: var(--mono); font-weight: 500; color: var(--text); font-size: .84rem; }
+
+    .tech-list li:last-child {
+      border-bottom: 0;
+    }
+
+    .tech-list span {
+      color: var(--muted);
+      font-size: .78rem;
+    }
+
+    .tech-list strong {
+      font-family: var(--mono);
+      font-weight: 500;
+      color: var(--text);
+      font-size: .84rem;
+    }
 
     /* ---------------------------------------------------- cta ------ */
     .cta {
-      border: 1px solid var(--border-strong); border-radius: var(--radius-lg);
-      padding: clamp(36px, 6vw, 60px); text-align: center;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: clamp(36px, 6vw, 60px);
+      text-align: center;
       background:
         radial-gradient(700px 300px at 50% 0%, rgba(59, 158, 255, .16), transparent 70%),
         linear-gradient(170deg, var(--surface-2), var(--surface));
     }
-    .cta h2 { margin-bottom: 14px; }
-    .cta p { color: var(--text-2); max-width: 60ch; margin: 0 auto 28px; }
-    .cta .btn-row { justify-content: center; }
-    .btn[aria-disabled="true"] { opacity: .5; cursor: not-allowed; }
+
+    .cta h2 {
+      margin-bottom: 14px;
+    }
+
+    .cta p {
+      color: var(--text-2);
+      max-width: 60ch;
+      margin: 0 auto 28px;
+    }
+
+    .cta .btn-row {
+      justify-content: center;
+    }
+
+    .btn[aria-disabled="true"] {
+      opacity: .5;
+      cursor: not-allowed;
+    }
 
     /* ---------------------------------------------------- footer --- */
     .site-footer {
-      border-top: 1px solid var(--border); padding: 44px 0 56px;
+      border-top: 1px solid var(--border);
+      padding: 44px 0 56px;
       background: rgba(5, 10, 20, .6);
     }
+
     .footer-grid {
-      display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: center;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      justify-content: space-between;
+      align-items: center;
     }
-    .footer-links { display: flex; flex-wrap: wrap; gap: 20px; }
-    .footer-links a { color: var(--text-2); text-decoration: none; font-size: .9rem; }
-    .footer-links a:hover { color: var(--cyan); }
-    .footer-meta { color: var(--muted); font-size: .84rem; }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-links a {
+      color: var(--text-2);
+      text-decoration: none;
+      font-size: .9rem;
+    }
+
+    .footer-links a:hover {
+      color: var(--cyan);
+    }
+
+    .footer-meta {
+      color: var(--muted);
+      font-size: .84rem;
+    }
 
     /* ---------------------------------------------------- motion --- */
-    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
-    .reveal.in { opacity: 1; transform: none; }
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+
+    .reveal.in {
+      opacity: 1;
+      transform: none;
+    }
 
     @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after {
-        animation-duration: .01ms !important; transition-duration: .01ms !important;
+      html {
+        scroll-behavior: auto;
       }
-      .reveal { opacity: 1; transform: none; }
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
     }
   </style>
 </head>
@@ -631,11 +1317,16 @@
             </div>
             <div class="btn-row">
               <a class="btn btn-primary" href="#demo">
-                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M8 5v14l11-7z" />
+                </svg>
                 Watch the walkthrough
               </a>
               <a class="btn btn-ghost" href="#gallery">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 15l5-5 4 4 3-3 6 6"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" rx="2" />
+                  <path d="M3 15l5-5 4 4 3-3 6 6" />
+                </svg>
                 Explore the interface
               </a>
             </div>
@@ -682,47 +1373,38 @@
     <!-- ============================================ DEMO =========== -->
     <section id="demo">
       <div class="wrap">
+
         <div class="section-head reveal">
           <p class="eyebrow">Walkthrough</p>
           <h2>See a full interpretation run</h2>
           <p class="section-desc">
-            A recorded session through the platform — loading a LAS file, running quality control,
-            computing shale volume, porosity and saturation, then reading the net-pay result.
+            Explore PetroARX in action — from loading LAS data and performing
+            quality control to calculating shale volume, porosity, water
+            saturation, and identifying net pay.
           </p>
         </div>
 
         <div class="video-frame reveal" id="videoFrame">
-          <button class="video-poster" id="videoPoster" type="button"
-            aria-label="Play the PetroARX walkthrough video">
-            <picture>
-              <source type="image/webp"
-                srcset="assets/img/petroarx-ui/dashboard-1600.webp"
-                sizes="(min-width: 1240px) 1192px, 94vw">
-              <img src="assets/img/petroarx-ui/dashboard-1600.jpg" width="1600" height="858" loading="lazy"
-                decoding="async" alt="">
-            </picture>
-            <span class="play-badge">
-              <span class="play-ring" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-              </span>
-              <span class="play-label">Play walkthrough</span>
-              <span class="play-sub">PetroARX v1.0 · full session</span>
-            </span>
-          </button>
-          <div class="video-fallback" id="videoFallback">
-            <strong>Walkthrough recording coming soon</strong>
-            <p style="color: var(--text-2); font-size: .9rem; max-width: 46ch;">
-              The screen recording is still being produced. Every screen it will cover is
-              already captured in the interface gallery below.
-            </p>
-            <a class="btn btn-ghost" href="#gallery" style="margin-top: 6px;">Browse the interface instead</a>
-          </div>
+
+          <video id="petroarxVideo" controls playsinline preload="metadata"
+            poster="assets/img/petroarx-ui/dashboard-1600.jpg" width="100%" aria-label="PetroARX software walkthrough">
+            <source src="assets/video/petroarx-demo.mp4" type="video/mp4">
+
+            Your browser does not support HTML5 video.
+            <a href="assets/video/petroarx-demo.mp4">
+              Download the PetroARX walkthrough.
+            </a>
+          </video>
+
         </div>
+
         <p class="video-note">
           <span aria-hidden="true">↳</span>
-          <span>Drop the recording at <code>assets/video/petroarx-demo.mp4</code> and this player picks it up
-            automatically — no other change needed.</span>
+          <span>
+            PetroARX v1.0 · Complete software walkthrough
+          </span>
         </p>
+
       </div>
     </section>
 
@@ -740,70 +1422,97 @@
 
         <div class="card-grid">
           <article class="card reveal">
-            <div class="card-icon"><svg viewBox="0 0 24 24"><path d="M3 7a9 3 0 1018 0 9 3 0 10-18 0M3 7v10c0 1.66 4 3 9 3s9-1.34 9-3V7M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></svg></div>
+            <div class="card-icon"><svg viewBox="0 0 24 24">
+                <path
+                  d="M3 7a9 3 0 1018 0 9 3 0 10-18 0M3 7v10c0 1.66 4 3 9 3s9-1.34 9-3V7M3 12c0 1.66 4 3 9 3s9-1.34 9-3" />
+              </svg></div>
             <h3>Well data management</h3>
             <p>Import and manage LAS 2.0/3.0 and CSV datasets with full curve metadata and unit validation,
               organised into projects by field, basin and operator.</p>
           </article>
 
           <article class="card reveal">
-            <div class="card-icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></div>
+            <div class="card-icon"><svg viewBox="0 0 24 24">
+                <circle cx="11" cy="11" r="7" />
+                <path d="M20 20l-3.5-3.5" />
+              </svg></div>
             <h3>Quality control engine</h3>
             <p>Automated QC for missing values, outliers and spikes using IQR, Z-score and Isolation Forest,
               with before/after comparison and a depth-indexed issues register.</p>
           </article>
 
           <article class="card reveal">
-            <div class="card-icon"><svg viewBox="0 0 24 24"><path d="M4 20V4M9 20V9M14 20v-7M19 20V6"/></svg></div>
+            <div class="card-icon"><svg viewBox="0 0 24 24">
+                <path d="M4 20V4M9 20V9M14 20v-7M19 20V6" />
+              </svg></div>
             <h3>Multi-track log viewer</h3>
             <p>Configurable depth-track plots, triple-combo presets, crossplots, histograms, pair plots and
               violin plots, all synchronised to the active depth range.</p>
           </article>
 
           <article class="card reveal">
-            <div class="card-icon"><svg viewBox="0 0 24 24"><path d="M12 2l8 4.5v9L12 20l-8-4.5v-9z"/><path d="M12 20V11M4 6.5L12 11l8-4.5"/></svg></div>
+            <div class="card-icon"><svg viewBox="0 0 24 24">
+                <path d="M12 2l8 4.5v9L12 20l-8-4.5v-9z" />
+                <path d="M12 20V11M4 6.5L12 11l8-4.5" />
+              </svg></div>
             <h3>3D wellbore visualisation</h3>
             <p>Trajectories rendered as colour tubes with log ribbons, formation tops and perforations,
               under full camera, lighting and cross-section control.</p>
           </article>
 
           <article class="card reveal">
-            <div class="card-icon"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 8h14M7 13h10M9 18h6"/></svg></div>
+            <div class="card-icon"><svg viewBox="0 0 24 24">
+                <path d="M12 3v18M5 8h14M7 13h10M9 18h6" />
+              </svg></div>
             <h3>Petrophysical modules</h3>
             <p>Integrated shale volume, porosity, water saturation, permeability and net-pay workflows,
               each with its own parameter panel and result summary.</p>
           </article>
 
           <article class="card reveal">
-            <div class="card-icon"><svg viewBox="0 0 24 24"><path d="M12 3a4 4 0 00-4 4 3 3 0 00-1 5.83V17a3 3 0 006 0V3zM12 3a4 4 0 014 4 3 3 0 011 5.83V17a3 3 0 01-6 0"/></svg></div>
+            <div class="card-icon"><svg viewBox="0 0 24 24">
+                <path
+                  d="M12 3a4 4 0 00-4 4 3 3 0 00-1 5.83V17a3 3 0 006 0V3zM12 3a4 4 0 014 4 3 3 0 011 5.83V17a3 3 0 01-6 0" />
+              </svg></div>
             <h3>AI analytics</h3>
             <p>Facies classification, missing-log prediction and ML-driven quality control, trained inside
               the application with cross-validation and uncertainty reporting.</p>
           </article>
 
           <article class="card reveal">
-            <div class="card-icon"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></div>
+            <div class="card-icon"><svg viewBox="0 0 24 24">
+                <path d="M3 17l6-6 4 4 8-8" />
+                <path d="M14 7h7v7" />
+              </svg></div>
             <h3>Advanced interpretation</h3>
             <p>Pore-pressure prediction, geomechanics analysis and image-log processing, plus multi-mineral
               ELAN inversion with a least-squares solver.</p>
           </article>
 
           <article class="card reveal">
-            <div class="card-icon"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><path d="M7 10l5 5 5-5M12 15V3"/></svg></div>
+            <div class="card-icon"><svg viewBox="0 0 24 24">
+                <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4" />
+                <path d="M7 10l5 5 5-5M12 15V3" />
+              </svg></div>
             <h3>Open data downloader</h3>
             <p>A curated, searchable index of 150+ public seismic, well-log, geological, satellite and
               research datasets, filterable by category, access type and region.</p>
           </article>
 
           <article class="card reveal">
-            <div class="card-icon"><svg viewBox="0 0 24 24"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/></svg></div>
+            <div class="card-icon"><svg viewBox="0 0 24 24">
+                <path d="M8 8l-4 4 4 4M16 8l4 4-4 4M14 5l-4 14" />
+              </svg></div>
             <h3>Embedded Python console</h3>
             <p>The active well is exposed as a DataFrame so any workflow the interface does not cover
               can be scripted in place and run against live data.</p>
           </article>
 
           <article class="card reveal">
-            <div class="card-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h4"/></svg></div>
+            <div class="card-icon"><svg viewBox="0 0 24 24">
+                <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" />
+                <path d="M14 2v6h6M9 13h6M9 17h4" />
+              </svg></div>
             <h3>Reporting and export</h3>
             <p>Export cleaned curves, computed logs, QC registers and figures as PDF, PNG, SVG or CSV,
               with an export-report action on every analysis tab.</p>
@@ -824,8 +1533,10 @@
         </div>
         <div class="flow reveal">
           <div class="flow-step"><strong>Ingest</strong><span>LAS 2.0/3.0 and CSV, with unit validation</span></div>
-          <div class="flow-step"><strong>Inspect</strong><span>Coverage, null fraction, per-curve statistics</span></div>
-          <div class="flow-step"><strong>Quality control</strong><span>Statistical and Isolation Forest passes</span></div>
+          <div class="flow-step"><strong>Inspect</strong><span>Coverage, null fraction, per-curve statistics</span>
+          </div>
+          <div class="flow-step"><strong>Quality control</strong><span>Statistical and Isolation Forest passes</span>
+          </div>
           <div class="flow-step"><strong>Visualise</strong><span>Multi-track, crossplots, 3D trajectory</span></div>
           <div class="flow-step"><strong>Shale volume</strong><span>Larionov, Clavier, Steiber or linear</span></div>
           <div class="flow-step"><strong>Porosity</strong><span>Density, neutron and sonic, shale corrected</span></div>
@@ -851,7 +1562,8 @@
           <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">All screens</button>
           <button class="filter-btn" type="button" data-filter="data" aria-pressed="false">Data</button>
           <button class="filter-btn" type="button" data-filter="qc" aria-pressed="false">Quality control</button>
-          <button class="filter-btn" type="button" data-filter="visualization" aria-pressed="false">Visualisation</button>
+          <button class="filter-btn" type="button" data-filter="visualization"
+            aria-pressed="false">Visualisation</button>
           <button class="filter-btn" type="button" data-filter="petrophysics" aria-pressed="false">Petrophysics</button>
           <button class="filter-btn" type="button" data-filter="ai" aria-pressed="false">AI &amp; ML</button>
           <button class="filter-btn" type="button" data-filter="platform" aria-pressed="false">Platform</button>
@@ -859,363 +1571,469 @@
 
         <div class="shot-grid" id="shotGrid">
           <article class="shot" data-cat="platform">
-            <button class="shot-media" type="button"
-              data-full="assets/img/petroarx-ui/dashboard-1600.jpg"
-              data-full-webp="assets/img/petroarx-ui/dashboard-1600.webp"
-              data-title="Project dashboard"
+            <button class="shot-media" type="button" data-full="assets/img/petroarx-ui/dashboard-1600.jpg"
+              data-full-webp="assets/img/petroarx-ui/dashboard-1600.webp" data-title="Project dashboard"
               data-desc="Active well, depth range, data-integrity score and a dynamic log-availability radar, with quick actions into every major module."
               aria-label="Enlarge screenshot: Project dashboard">
               <picture>
-                <source type="image/webp" srcset="assets/img/petroarx-ui/dashboard-800.webp 800w, assets/img/petroarx-ui/dashboard-1600.webp 1600w" sizes="(min-width: 1240px) 384px, (min-width: 700px) 46vw, 92vw">
-                <img src="assets/img/petroarx-ui/dashboard-800.jpg" srcset="assets/img/petroarx-ui/dashboard-800.jpg 800w, assets/img/petroarx-ui/dashboard-1600.jpg 1600w" sizes="(min-width: 1240px) 384px, (min-width: 700px) 46vw, 92vw" width="800" height="429" loading="eager" decoding="async" alt="PetroARX dashboard showing active well summary cards, a gamma ray distribution plot and a log availability radar chart scoring the dataset at 98 percent.">
+                <source type="image/webp"
+                  srcset="assets/img/petroarx-ui/dashboard-800.webp 800w, assets/img/petroarx-ui/dashboard-1600.webp 1600w"
+                  sizes="(min-width: 1240px) 384px, (min-width: 700px) 46vw, 92vw">
+                <img src="assets/img/petroarx-ui/dashboard-800.jpg"
+                  srcset="assets/img/petroarx-ui/dashboard-800.jpg 800w, assets/img/petroarx-ui/dashboard-1600.jpg 1600w"
+                  sizes="(min-width: 1240px) 384px, (min-width: 700px) 46vw, 92vw" width="800" height="429"
+                  loading="eager" decoding="async"
+                  alt="PetroARX dashboard showing active well summary cards, a gamma ray distribution plot and a log availability radar chart scoring the dataset at 98 percent.">
               </picture>
             </button>
             <div class="shot-body">
               <p class="shot-tag">Project workspace</p>
               <h3>Project dashboard</h3>
-              <p>Active well, depth range, data-integrity score and a dynamic log-availability radar, with quick actions into every major module.</p>
+              <p>Active well, depth range, data-integrity score and a dynamic log-availability radar, with quick actions
+                into every major module.</p>
             </div>
           </article>
           <article class="shot" data-cat="data">
-            <button class="shot-media" type="button"
-              data-full="assets/img/petroarx-ui/new-project-1600.jpg"
-              data-full-webp="assets/img/petroarx-ui/new-project-1600.webp"
-              data-title="New project"
+            <button class="shot-media" type="button" data-full="assets/img/petroarx-ui/new-project-1600.jpg"
+              data-full-webp="assets/img/petroarx-ui/new-project-1600.webp" data-title="New project"
               data-desc="Project identity is captured first — field, basin, country and operator — so every well imported afterwards inherits that context."
               aria-label="Enlarge screenshot: New project">
               <picture>
-                <source type="image/webp" srcset="assets/img/petroarx-ui/new-project-800.webp 800w, assets/img/petroarx-ui/new-project-1600.webp 1600w" sizes="(min-width: 1240px) 384px, (min-width: 700px) 46vw, 92vw">
-                <img src="assets/img/petroarx-ui/new-project-800.jpg" srcset="assets/img/petroarx-ui/new-project-800.jpg 800w, assets/img/petroarx-ui/new-project-1600.jpg 1600w" sizes="(min-width: 1240px) 384px, (min-width: 700px) 46vw, 92vw" width="800" height="429" loading="eager" decoding="async" alt="PetroARX new project dialog with fields for project name, field name, basin, country and operator.">
+                <source type="image/webp"
+                  srcset="assets/img/petroarx-ui/new-project-800.webp 800w, assets/img/petroarx-ui/new-project-1600.webp 1600w"
+                  sizes="(min-width: 1240px) 384px, (min-width: 700px) 46vw, 92vw">
+                <img src="assets/img/petroarx-ui/new-project-800.jpg"
+                  srcset="assets/img/petroarx-ui/new-project-800.jpg 800w, assets/img/petroarx-ui/new-project-1600.jpg 1600w"
+                  sizes="(min-width: 1240px) 384px, (min-width: 700px) 46vw, 92vw" width="800" height="429"
+                  loading="eager" decoding="async"
+                  alt="PetroARX new project dialog with fields for project name, field name, basin, country and operator.">
               </picture>
             </button>
             <div class="shot-body">
               <p class="shot-tag">Project setup</p>
               <h3>New project</h3>
-              <p>Project identity is captured first — field, basin, country and operator — so every well imported afterwards inherits that context.</p>
+              <p>Project identity is captured first — field, basin, country and operator — so every well imported
+                afterwards inherits that context.</p>
             </div>
           </article>
           <article class="shot" data-cat="data">
-            <button class="shot-media" type="button"
-              data-full="assets/img/petroarx-ui/data-info-stats-1600.jpg"
+            <button class="shot-media" type="button" data-full="assets/img/petroarx-ui/data-info-stats-1600.jpg"
               data-full-webp="assets/img/petroarx-ui/data-info-stats-1600.webp"
               data-title="Dataset overview and statistics"
               data-desc="Depth range, sample count, curve count and average null percentage, backed by per-curve min, max, mean and standard deviation plus a coverage matrix."
               aria-label="Enlarge screenshot: Dataset overview and statistics">
               <picture>
-                <source type="image/webp" srcset="assets/img/petroarx-ui/data-info-stats-800.webp 800w, assets/img/petroarx-ui/data-info-stats-1600.webp 1600w" sizes="(min-width: 1240px) 384px, (min-width: 700px) 46vw, 92vw">
-                <img src="assets/img/petroarx-ui/data-info-stats-800.jpg" srcset="assets/img/petroarx-ui/data-info-stats-800.jpg 800w, assets/img/petroarx-ui/data-info-stats-1600.jpg 1600w" sizes="(min-width: 1240px) 384px, (min-width: 700px) 46vw, 92vw" width="800" height="429" loading="lazy" decoding="async" fetchpriority="low" alt="PetroARX data information tab listing a 3918 to 4146 metre depth range, 1495 samples and 8 curves, with curve statistics and data coverage tables.">
+                <source type="image/webp"
+                  srcset="assets/img/petroarx-ui/data-info-stats-800.webp 800w, assets/img/petroarx-ui/data-info-stats-1600.webp 1600w"
+                  sizes="(min-width: 1240px) 384px, (min-width: 700px) 46vw, 92vw">
+                <img src="assets/img/petroarx-ui/data-info-stats-800.jpg"
+                  srcset="assets/img/petroarx-ui/data-info-stats-800.jpg 800w, assets/img/petroarx-ui/data-info-stats-1600.jpg 1600w"
+                  sizes="(min-width: 1240px) 384px, (min-width: 700px) 46vw, 92vw" width="800" height="429"
+                  loading="lazy" decoding="async" fetchpriority="low"
+                  alt="PetroARX data information tab listing a 3918 to 4146 metre depth range, 1495 samples and 8 curves, with curve statistics and data coverage tables.">
               </picture>
             </button>
             <div class="shot-body">
               <p class="shot-tag">Dataset</p>
               <h3>Dataset overview and statistics</h3>
-              <p>Depth range, sample count, curve count and average null percentage, backed by per-curve min, max, mean and standard deviation plus a coverage matrix.</p>
+              <p>Depth range, sample count, curve count and average null percentage, backed by per-curve min, max, mean
+                and standard deviation plus a coverage matrix.</p>
             </div>
           </article>
           <article class="shot" data-cat="data">
-            <button class="shot-media" type="button"
-              data-full="assets/img/petroarx-ui/curve-metadata-1600.jpg"
+            <button class="shot-media" type="button" data-full="assets/img/petroarx-ui/curve-metadata-1600.jpg"
               data-full-webp="assets/img/petroarx-ui/curve-metadata-1600.webp"
               data-title="Well data table and distributions"
               data-desc="The full curve table with column rename and undo, alongside histogram and boxplot views of whichever curve is selected."
               aria-label="Enlarge screenshot: Well data table and distributions">
               <picture>
-                <source type="image/webp" srcset="assets/img/petroarx-ui/curve-metadata-800.webp 800w, assets/img/petroarx-ui/curve-metadata-1600.webp 1600w" sizes="(min-width: 1240px) 384px, (min-width: 700px) 46vw, 92vw">
-                <img src="assets/img/petroarx-ui/curve-metadata-800.jpg" srcset="assets/img/petroarx-ui/curve-metadata-800.jpg 800w, assets/img/petroarx-ui/curve-metadata-1600.jpg 1600w" sizes="(min-width: 1240px) 384px, (min-width: 700px) 46vw, 92vw" width="800" height="429" loading="lazy" decoding="async" fetchpriority="low" alt="PetroARX well data table of depth, CALI, GR, RHOB, RT, TNPH, NPHI, TCMR and CMFF values above a caliper histogram and boxplot.">
+                <source type="image/webp"
+                  srcset="assets/img/petroarx-ui/curve-metadata-800.webp 800w, assets/img/petroarx-ui/curve-metadata-1600.webp 1600w"
+                  sizes="(min-width: 1240px) 384px, (min-width: 700px) 46vw, 92vw">
+                <img src="assets/img/petroarx-ui/curve-metadata-800.jpg"
+                  srcset="assets/img/petroarx-ui/curve-metadata-800.jpg 800w, assets/img/petroarx-ui/curve-metadata-1600.jpg 1600w"
+                  sizes="(min-width: 1240px) 384px, (min-width: 700px) 46vw, 92vw" width="800" height="429"
+                  loading="lazy" decoding="async" fetchpriority="low"
+                  alt="PetroARX well data table of depth, CALI, GR, RHOB, RT, TNPH, NPHI, TCMR and CMFF values above a caliper histogram and boxplot.">
               </picture>
             </button>
             <div class="shot-body">
               <p class="shot-tag">Dataset</p>
               <h3>Well data table and distributions</h3>
-              <p>The full curve table with column rename and undo, alongside histogram and boxplot views of whichever curve is selected.</p>
+              <p>The full curve table with column rename and undo, alongside histogram and boxplot views of whichever
+                curve is selected.</p>
             </div>
           </article>
           <article class="shot" data-cat="data">
-            <button class="shot-media" type="button"
-              data-full="assets/img/petroarx-ui/data-downloader-1600.jpg"
-              data-full-webp="assets/img/petroarx-ui/data-downloader-1600.webp"
-              data-title="Open data downloader"
+            <button class="shot-media" type="button" data-full="assets/img/petroarx-ui/data-downloader-1600.jpg"
+              data-full-webp="assets/img/petroarx-ui/data-downloader-1600.webp" data-title="Open data downloader"
               data-desc="A searchable index of 150+ verified public sources across seismic, well log, geological, satellite and research categories, filterable by access type and region."
               aria-label="Enlarge screenshot: Open data downloader">
               <picture>
-                <source type="image/webp" srcset="assets/img/petroarx-ui/data-downloader-800.webp 800w, assets/img/petroarx-ui/data-downloader-1600.webp 1600w" sizes="(min-width: 1240px) 384px, (min-width: 700px) 46vw, 92vw">
-                <img src="assets/img/petroarx-ui/data-downloader-800.jpg" srcset="assets/img/petroarx-ui/data-downloader-800.jpg 800w, assets/img/petroarx-ui/data-downloader-1600.jpg 1600w" sizes="(min-width: 1240px) 384px, (min-width: 700px) 46vw, 92vw" width="800" height="429" loading="lazy" decoding="async" fetchpriority="low" alt="PetroARX data downloader listing public seismic datasets including Equinor Volve, Parihaka-3D, F3 Netherlands and Teapot Dome with access types and URLs.">
+                <source type="image/webp"
+                  srcset="assets/img/petroarx-ui/data-downloader-800.webp 800w, assets/img/petroarx-ui/data-downloader-1600.webp 1600w"
+                  sizes="(min-width: 1240px) 384px, (min-width: 700px) 46vw, 92vw">
+                <img src="assets/img/petroarx-ui/data-downloader-800.jpg"
+                  srcset="assets/img/petroarx-ui/data-downloader-800.jpg 800w, assets/img/petroarx-ui/data-downloader-1600.jpg 1600w"
+                  sizes="(min-width: 1240px) 384px, (min-width: 700px) 46vw, 92vw" width="800" height="429"
+                  loading="lazy" decoding="async" fetchpriority="low"
+                  alt="PetroARX data downloader listing public seismic datasets including Equinor Volve, Parihaka-3D, F3 Netherlands and Teapot Dome with access types and URLs.">
               </picture>
             </button>
             <div class="shot-body">
               <p class="shot-tag">Open data</p>
               <h3>Open data downloader</h3>
-              <p>A searchable index of 150+ verified public sources across seismic, well log, geological, satellite and research categories, filterable by access type and region.</p>
+              <p>A searchable index of 150+ verified public sources across seismic, well log, geological, satellite and
+                research categories, filterable by access type and region.</p>
             </div>
           </article>
           <article class="shot" data-cat="qc">
-            <button class="shot-media" type="button"
-              data-full="assets/img/petroarx-ui/qc-statistical-1600.jpg"
-              data-full-webp="assets/img/petroarx-ui/qc-statistical-1600.webp"
-              data-title="Statistical quality control"
+            <button class="shot-media" type="button" data-full="assets/img/petroarx-ui/qc-statistical-1600.jpg"
+              data-full-webp="assets/img/petroarx-ui/qc-statistical-1600.webp" data-title="Statistical quality control"
               data-desc="Missing values, outliers, spikes and negatives are flagged per curve, with before-and-after histograms, boxplots and a depth-indexed issues table."
               aria-label="Enlarge screenshot: Statistical quality control">
               <picture>
-                <source type="image/webp" srcset="assets/img/petroarx-ui/qc-statistical-800.webp 800w, assets/img/petroarx-ui/qc-statistical-1600.webp 1600w" sizes="(min-width: 1240px) 384px, (min-width: 700px) 46vw, 92vw">
-                <img src="assets/img/petroarx-ui/qc-statistical-800.jpg" srcset="assets/img/petroarx-ui/qc-statistical-800.jpg 800w, assets/img/petroarx-ui/qc-statistical-1600.jpg 1600w" sizes="(min-width: 1240px) 384px, (min-width: 700px) 46vw, 92vw" width="800" height="429" loading="lazy" decoding="async" fetchpriority="low" alt="PetroARX statistical quality control tab showing a neutron porosity log with flagged outliers and spikes, before and after histograms, and a detected issues table.">
+                <source type="image/webp"
+                  srcset="assets/img/petroarx-ui/qc-statistical-800.webp 800w, assets/img/petroarx-ui/qc-statistical-1600.webp 1600w"
+                  sizes="(min-width: 1240px) 384px, (min-width: 700px) 46vw, 92vw">
+                <img src="assets/img/petroarx-ui/qc-statistical-800.jpg"
+                  srcset="assets/img/petroarx-ui/qc-statistical-800.jpg 800w, assets/img/petroarx-ui/qc-statistical-1600.jpg 1600w"
+                  sizes="(min-width: 1240px) 384px, (min-width: 700px) 46vw, 92vw" width="800" height="429"
+                  loading="lazy" decoding="async" fetchpriority="low"
+                  alt="PetroARX statistical quality control tab showing a neutron porosity log with flagged outliers and spikes, before and after histograms, and a detected issues table.">
               </picture>
             </button>
             <div class="shot-body">
               <p class="shot-tag">Quality control</p>
               <h3>Statistical quality control</h3>
-              <p>Missing values, outliers, spikes and negatives are flagged per curve, with before-and-after histograms, boxplots and a depth-indexed issues table.</p>
+              <p>Missing values, outliers, spikes and negatives are flagged per curve, with before-and-after histograms,
+                boxplots and a depth-indexed issues table.</p>
             </div>
           </article>
           <article class="shot" data-cat="qc">
-            <button class="shot-media" type="button"
-              data-full="assets/img/petroarx-ui/qc-ml-1600.jpg"
-              data-full-webp="assets/img/petroarx-ui/qc-ml-1600.webp"
-              data-title="Machine-learning quality control"
+            <button class="shot-media" type="button" data-full="assets/img/petroarx-ui/qc-ml-1600.jpg"
+              data-full-webp="assets/img/petroarx-ui/qc-ml-1600.webp" data-title="Machine-learning quality control"
               data-desc="Isolation Forest anomaly detection across multi-curve features, reporting an anomaly score against depth, per-feature contributions and an exportable anomaly register."
               aria-label="Enlarge screenshot: Machine-learning quality control">
               <picture>
-                <source type="image/webp" srcset="assets/img/petroarx-ui/qc-ml-800.webp 800w, assets/img/petroarx-ui/qc-ml-1600.webp 1600w" sizes="(min-width: 1240px) 384px, (min-width: 700px) 46vw, 92vw">
-                <img src="assets/img/petroarx-ui/qc-ml-800.jpg" srcset="assets/img/petroarx-ui/qc-ml-800.jpg 800w, assets/img/petroarx-ui/qc-ml-1600.jpg 1600w" sizes="(min-width: 1240px) 384px, (min-width: 700px) 46vw, 92vw" width="800" height="429" loading="lazy" decoding="async" fetchpriority="low" alt="PetroARX machine learning quality control tab running Isolation Forest on a TCMR curve, with anomaly score versus depth, feature contribution bars and a detected anomalies table.">
+                <source type="image/webp"
+                  srcset="assets/img/petroarx-ui/qc-ml-800.webp 800w, assets/img/petroarx-ui/qc-ml-1600.webp 1600w"
+                  sizes="(min-width: 1240px) 384px, (min-width: 700px) 46vw, 92vw">
+                <img src="assets/img/petroarx-ui/qc-ml-800.jpg"
+                  srcset="assets/img/petroarx-ui/qc-ml-800.jpg 800w, assets/img/petroarx-ui/qc-ml-1600.jpg 1600w"
+                  sizes="(min-width: 1240px) 384px, (min-width: 700px) 46vw, 92vw" width="800" height="429"
+                  loading="lazy" decoding="async" fetchpriority="low"
+                  alt="PetroARX machine learning quality control tab running Isolation Forest on a TCMR curve, with anomaly score versus depth, feature contribution bars and a detected anomalies table.">
               </picture>
             </button>
             <div class="shot-body">
               <p class="shot-tag">Quality control</p>
               <h3>Machine-learning quality control</h3>
-              <p>Isolation Forest anomaly detection across multi-curve features, reporting an anomaly score against depth, per-feature contributions and an exportable anomaly register.</p>
+              <p>Isolation Forest anomaly detection across multi-curve features, reporting an anomaly score against
+                depth, per-feature contributions and an exportable anomaly register.</p>
             </div>
           </article>
           <article class="shot" data-cat="visualization">
-            <button class="shot-media" type="button"
-              data-full="assets/img/petroarx-ui/multi-track-plot-1600.jpg"
-              data-full-webp="assets/img/petroarx-ui/multi-track-plot-1600.webp"
-              data-title="Multi-track log plot"
+            <button class="shot-media" type="button" data-full="assets/img/petroarx-ui/multi-track-plot-1600.jpg"
+              data-full-webp="assets/img/petroarx-ui/multi-track-plot-1600.webp" data-title="Multi-track log plot"
               data-desc="Caliper, gamma ray, density, resistivity, neutron and magnetic resonance curves on synchronised depth tracks, from triple-combo or custom presets."
               aria-label="Enlarge screenshot: Multi-track log plot">
               <picture>
-                <source type="image/webp" srcset="assets/img/petroarx-ui/multi-track-plot-800.webp 800w, assets/img/petroarx-ui/multi-track-plot-1600.webp 1600w" sizes="(min-width: 1240px) 384px, (min-width: 700px) 46vw, 92vw">
-                <img src="assets/img/petroarx-ui/multi-track-plot-800.jpg" srcset="assets/img/petroarx-ui/multi-track-plot-800.jpg 800w, assets/img/petroarx-ui/multi-track-plot-1600.jpg 1600w" sizes="(min-width: 1240px) 384px, (min-width: 700px) 46vw, 92vw" width="800" height="429" loading="lazy" decoding="async" fetchpriority="low" alt="PetroARX multi-track log plot with eight synchronised depth tracks for CALI, GR, RHOB, RT, TNPH, NPHI, TCMR and CMFF.">
+                <source type="image/webp"
+                  srcset="assets/img/petroarx-ui/multi-track-plot-800.webp 800w, assets/img/petroarx-ui/multi-track-plot-1600.webp 1600w"
+                  sizes="(min-width: 1240px) 384px, (min-width: 700px) 46vw, 92vw">
+                <img src="assets/img/petroarx-ui/multi-track-plot-800.jpg"
+                  srcset="assets/img/petroarx-ui/multi-track-plot-800.jpg 800w, assets/img/petroarx-ui/multi-track-plot-1600.jpg 1600w"
+                  sizes="(min-width: 1240px) 384px, (min-width: 700px) 46vw, 92vw" width="800" height="429"
+                  loading="lazy" decoding="async" fetchpriority="low"
+                  alt="PetroARX multi-track log plot with eight synchronised depth tracks for CALI, GR, RHOB, RT, TNPH, NPHI, TCMR and CMFF.">
               </picture>
             </button>
             <div class="shot-body">
               <p class="shot-tag">Log display</p>
               <h3>Multi-track log plot</h3>
-              <p>Caliper, gamma ray, density, resistivity, neutron and magnetic resonance curves on synchronised depth tracks, from triple-combo or custom presets.</p>
+              <p>Caliper, gamma ray, density, resistivity, neutron and magnetic resonance curves on synchronised depth
+                tracks, from triple-combo or custom presets.</p>
             </div>
           </article>
           <article class="shot" data-cat="visualization">
-            <button class="shot-media" type="button"
-              data-full="assets/img/petroarx-ui/3d-well-1600.jpg"
-              data-full-webp="assets/img/petroarx-ui/3d-well-1600.webp"
-              data-title="3D well trajectory viewer"
+            <button class="shot-media" type="button" data-full="assets/img/petroarx-ui/3d-well-1600.jpg"
+              data-full-webp="assets/img/petroarx-ui/3d-well-1600.webp" data-title="3D well trajectory viewer"
               data-desc="The deviation path rendered as a colour tube carrying a gamma ray ribbon, with formation tops, a depth scale bar and full camera and lighting control."
               aria-label="Enlarge screenshot: 3D well trajectory viewer">
               <picture>
-                <source type="image/webp" srcset="assets/img/petroarx-ui/3d-well-800.webp 800w, assets/img/petroarx-ui/3d-well-1600.webp 1600w" sizes="(min-width: 1240px) 384px, (min-width: 700px) 46vw, 92vw">
-                <img src="assets/img/petroarx-ui/3d-well-800.jpg" srcset="assets/img/petroarx-ui/3d-well-800.jpg 800w, assets/img/petroarx-ui/3d-well-1600.jpg 1600w" sizes="(min-width: 1240px) 384px, (min-width: 700px) 46vw, 92vw" width="800" height="429" loading="lazy" decoding="async" fetchpriority="low" alt="PetroARX 3D well module showing a deviated trajectory drawn as a rainbow coloured tube against a dark grid, with layer and annotation controls.">
+                <source type="image/webp"
+                  srcset="assets/img/petroarx-ui/3d-well-800.webp 800w, assets/img/petroarx-ui/3d-well-1600.webp 1600w"
+                  sizes="(min-width: 1240px) 384px, (min-width: 700px) 46vw, 92vw">
+                <img src="assets/img/petroarx-ui/3d-well-800.jpg"
+                  srcset="assets/img/petroarx-ui/3d-well-800.jpg 800w, assets/img/petroarx-ui/3d-well-1600.jpg 1600w"
+                  sizes="(min-width: 1240px) 384px, (min-width: 700px) 46vw, 92vw" width="800" height="429"
+                  loading="lazy" decoding="async" fetchpriority="low"
+                  alt="PetroARX 3D well module showing a deviated trajectory drawn as a rainbow coloured tube against a dark grid, with layer and annotation controls.">
               </picture>
             </button>
             <div class="shot-body">
               <p class="shot-tag">3D</p>
               <h3>3D well trajectory viewer</h3>
-              <p>The deviation path rendered as a colour tube carrying a gamma ray ribbon, with formation tops, a depth scale bar and full camera and lighting control.</p>
+              <p>The deviation path rendered as a colour tube carrying a gamma ray ribbon, with formation tops, a depth
+                scale bar and full camera and lighting control.</p>
             </div>
           </article>
           <article class="shot" data-cat="visualization">
-            <button class="shot-media" type="button"
-              data-full="assets/img/petroarx-ui/advanced-crossplot-1600.jpg"
+            <button class="shot-media" type="button" data-full="assets/img/petroarx-ui/advanced-crossplot-1600.jpg"
               data-full-webp="assets/img/petroarx-ui/advanced-crossplot-1600.webp"
               data-title="Advanced crossplot studio"
               data-desc="Density–neutron, Pickett, M-N and Buckles templates with sandstone, limestone and dolomite lines, gas-effect shading and a gamma ray colour axis."
               aria-label="Enlarge screenshot: Advanced crossplot studio">
               <picture>
-                <source type="image/webp" srcset="assets/img/petroarx-ui/advanced-crossplot-800.webp 800w, assets/img/petroarx-ui/advanced-crossplot-1600.webp 1600w" sizes="(min-width: 1240px) 384px, (min-width: 700px) 46vw, 92vw">
-                <img src="assets/img/petroarx-ui/advanced-crossplot-800.jpg" srcset="assets/img/petroarx-ui/advanced-crossplot-800.jpg 800w, assets/img/petroarx-ui/advanced-crossplot-1600.jpg 1600w" sizes="(min-width: 1240px) 384px, (min-width: 700px) 46vw, 92vw" width="800" height="429" loading="lazy" decoding="async" fetchpriority="low" alt="PetroARX advanced crossplot window plotting neutron porosity against bulk density coloured by gamma ray, with lithology lines and a gas effect zone.">
+                <source type="image/webp"
+                  srcset="assets/img/petroarx-ui/advanced-crossplot-800.webp 800w, assets/img/petroarx-ui/advanced-crossplot-1600.webp 1600w"
+                  sizes="(min-width: 1240px) 384px, (min-width: 700px) 46vw, 92vw">
+                <img src="assets/img/petroarx-ui/advanced-crossplot-800.jpg"
+                  srcset="assets/img/petroarx-ui/advanced-crossplot-800.jpg 800w, assets/img/petroarx-ui/advanced-crossplot-1600.jpg 1600w"
+                  sizes="(min-width: 1240px) 384px, (min-width: 700px) 46vw, 92vw" width="800" height="429"
+                  loading="lazy" decoding="async" fetchpriority="low"
+                  alt="PetroARX advanced crossplot window plotting neutron porosity against bulk density coloured by gamma ray, with lithology lines and a gas effect zone.">
               </picture>
             </button>
             <div class="shot-body">
               <p class="shot-tag">Crossplots</p>
               <h3>Advanced crossplot studio</h3>
-              <p>Density–neutron, Pickett, M-N and Buckles templates with sandstone, limestone and dolomite lines, gas-effect shading and a gamma ray colour axis.</p>
+              <p>Density–neutron, Pickett, M-N and Buckles templates with sandstone, limestone and dolomite lines,
+                gas-effect shading and a gamma ray colour axis.</p>
             </div>
           </article>
           <article class="shot" data-cat="visualization">
-            <button class="shot-media" type="button"
-              data-full="assets/img/petroarx-ui/pair-plot-1600.jpg"
-              data-full-webp="assets/img/petroarx-ui/pair-plot-1600.webp"
-              data-title="Pair plot and violin matrix"
+            <button class="shot-media" type="button" data-full="assets/img/petroarx-ui/pair-plot-1600.jpg"
+              data-full-webp="assets/img/petroarx-ui/pair-plot-1600.webp" data-title="Pair plot and violin matrix"
               data-desc="Cross-curve relationships across the whole log suite in one matrix, with histogram and violin alternatives for single-curve distributions."
               aria-label="Enlarge screenshot: Pair plot and violin matrix">
               <picture>
-                <source type="image/webp" srcset="assets/img/petroarx-ui/pair-plot-800.webp 800w, assets/img/petroarx-ui/pair-plot-1600.webp 1600w" sizes="(min-width: 1240px) 384px, (min-width: 700px) 46vw, 92vw">
-                <img src="assets/img/petroarx-ui/pair-plot-800.jpg" srcset="assets/img/petroarx-ui/pair-plot-800.jpg 800w, assets/img/petroarx-ui/pair-plot-1600.jpg 1600w" sizes="(min-width: 1240px) 384px, (min-width: 700px) 46vw, 92vw" width="800" height="429" loading="lazy" decoding="async" fetchpriority="low" alt="PetroARX pair plot matrix of CALI, GR, RHOB and TNPH scatter panels coloured by depth.">
+                <source type="image/webp"
+                  srcset="assets/img/petroarx-ui/pair-plot-800.webp 800w, assets/img/petroarx-ui/pair-plot-1600.webp 1600w"
+                  sizes="(min-width: 1240px) 384px, (min-width: 700px) 46vw, 92vw">
+                <img src="assets/img/petroarx-ui/pair-plot-800.jpg"
+                  srcset="assets/img/petroarx-ui/pair-plot-800.jpg 800w, assets/img/petroarx-ui/pair-plot-1600.jpg 1600w"
+                  sizes="(min-width: 1240px) 384px, (min-width: 700px) 46vw, 92vw" width="800" height="429"
+                  loading="lazy" decoding="async" fetchpriority="low"
+                  alt="PetroARX pair plot matrix of CALI, GR, RHOB and TNPH scatter panels coloured by depth.">
               </picture>
             </button>
             <div class="shot-body">
               <p class="shot-tag">Crossplots</p>
               <h3>Pair plot and violin matrix</h3>
-              <p>Cross-curve relationships across the whole log suite in one matrix, with histogram and violin alternatives for single-curve distributions.</p>
+              <p>Cross-curve relationships across the whole log suite in one matrix, with histogram and violin
+                alternatives for single-curve distributions.</p>
             </div>
           </article>
           <article class="shot" data-cat="petrophysics">
-            <button class="shot-media" type="button"
-              data-full="assets/img/petroarx-ui/vsh-calculation-1600.jpg"
-              data-full-webp="assets/img/petroarx-ui/vsh-calculation-1600.webp"
-              data-title="Shale volume"
+            <button class="shot-media" type="button" data-full="assets/img/petroarx-ui/vsh-calculation-1600.jpg"
+              data-full-webp="assets/img/petroarx-ui/vsh-calculation-1600.webp" data-title="Shale volume"
               data-desc="Sand and shale lines picked automatically by percentile, from the histogram peak or by hand, then transformed and summarised as net sand against high shale."
               aria-label="Enlarge screenshot: Shale volume">
               <picture>
-                <source type="image/webp" srcset="assets/img/petroarx-ui/vsh-calculation-800.webp 800w, assets/img/petroarx-ui/vsh-calculation-1600.webp 1600w" sizes="(min-width: 1240px) 384px, (min-width: 700px) 46vw, 92vw">
-                <img src="assets/img/petroarx-ui/vsh-calculation-800.jpg" srcset="assets/img/petroarx-ui/vsh-calculation-800.jpg 800w, assets/img/petroarx-ui/vsh-calculation-1600.jpg 1600w" sizes="(min-width: 1240px) 384px, (min-width: 700px) 46vw, 92vw" width="800" height="429" loading="lazy" decoding="async" fetchpriority="low" alt="PetroARX shale volume tab with sand and shale line pickers at 22.59 and 154.26 API, a Vsh track, a gamma ray histogram and a result summary reporting 87.4 percent net sand.">
+                <source type="image/webp"
+                  srcset="assets/img/petroarx-ui/vsh-calculation-800.webp 800w, assets/img/petroarx-ui/vsh-calculation-1600.webp 1600w"
+                  sizes="(min-width: 1240px) 384px, (min-width: 700px) 46vw, 92vw">
+                <img src="assets/img/petroarx-ui/vsh-calculation-800.jpg"
+                  srcset="assets/img/petroarx-ui/vsh-calculation-800.jpg 800w, assets/img/petroarx-ui/vsh-calculation-1600.jpg 1600w"
+                  sizes="(min-width: 1240px) 384px, (min-width: 700px) 46vw, 92vw" width="800" height="429"
+                  loading="lazy" decoding="async" fetchpriority="low"
+                  alt="PetroARX shale volume tab with sand and shale line pickers at 22.59 and 154.26 API, a Vsh track, a gamma ray histogram and a result summary reporting 87.4 percent net sand.">
               </picture>
             </button>
             <div class="shot-body">
               <p class="shot-tag">Formation evaluation</p>
               <h3>Shale volume</h3>
-              <p>Sand and shale lines picked automatically by percentile, from the histogram peak or by hand, then transformed and summarised as net sand against high shale.</p>
+              <p>Sand and shale lines picked automatically by percentile, from the histogram peak or by hand, then
+                transformed and summarised as net sand against high shale.</p>
             </div>
           </article>
           <article class="shot" data-cat="petrophysics">
-            <button class="shot-media" type="button"
-              data-full="assets/img/petroarx-ui/vsh-comparison-1600.jpg"
+            <button class="shot-media" type="button" data-full="assets/img/petroarx-ui/vsh-comparison-1600.jpg"
               data-full-webp="assets/img/petroarx-ui/vsh-comparison-1600.webp"
               data-title="Shale volume model comparison"
               data-desc="Linear, Larionov Tertiary, Larionov Older, Clavier and Steiber overlaid on the same interval, so the choice of transform becomes an evidenced decision rather than a default."
               aria-label="Enlarge screenshot: Shale volume model comparison">
               <picture>
-                <source type="image/webp" srcset="assets/img/petroarx-ui/vsh-comparison-800.webp 800w, assets/img/petroarx-ui/vsh-comparison-1600.webp 1600w" sizes="(min-width: 1240px) 384px, (min-width: 700px) 46vw, 92vw">
-                <img src="assets/img/petroarx-ui/vsh-comparison-800.jpg" srcset="assets/img/petroarx-ui/vsh-comparison-800.jpg 800w, assets/img/petroarx-ui/vsh-comparison-1600.jpg 1600w" sizes="(min-width: 1240px) 384px, (min-width: 700px) 46vw, 92vw" width="800" height="429" loading="lazy" decoding="async" fetchpriority="low" alt="PetroARX Vsh model comparison window overlaying five shale volume transforms against the gamma ray curve, with the theoretical model curves plotted alongside.">
+                <source type="image/webp"
+                  srcset="assets/img/petroarx-ui/vsh-comparison-800.webp 800w, assets/img/petroarx-ui/vsh-comparison-1600.webp 1600w"
+                  sizes="(min-width: 1240px) 384px, (min-width: 700px) 46vw, 92vw">
+                <img src="assets/img/petroarx-ui/vsh-comparison-800.jpg"
+                  srcset="assets/img/petroarx-ui/vsh-comparison-800.jpg 800w, assets/img/petroarx-ui/vsh-comparison-1600.jpg 1600w"
+                  sizes="(min-width: 1240px) 384px, (min-width: 700px) 46vw, 92vw" width="800" height="429"
+                  loading="lazy" decoding="async" fetchpriority="low"
+                  alt="PetroARX Vsh model comparison window overlaying five shale volume transforms against the gamma ray curve, with the theoretical model curves plotted alongside.">
               </picture>
             </button>
             <div class="shot-body">
               <p class="shot-tag">Formation evaluation</p>
               <h3>Shale volume model comparison</h3>
-              <p>Linear, Larionov Tertiary, Larionov Older, Clavier and Steiber overlaid on the same interval, so the choice of transform becomes an evidenced decision rather than a default.</p>
+              <p>Linear, Larionov Tertiary, Larionov Older, Clavier and Steiber overlaid on the same interval, so the
+                choice of transform becomes an evidenced decision rather than a default.</p>
             </div>
           </article>
           <article class="shot" data-cat="petrophysics">
-            <button class="shot-media" type="button"
-              data-full="assets/img/petroarx-ui/porosity-1600.jpg"
-              data-full-webp="assets/img/petroarx-ui/porosity-1600.webp"
-              data-title="Porosity calculation"
+            <button class="shot-media" type="button" data-full="assets/img/petroarx-ui/porosity-1600.jpg"
+              data-full-webp="assets/img/petroarx-ui/porosity-1600.webp" data-title="Porosity calculation"
               data-desc="Density, neutron and sonic porosity derived from matrix and fluid properties, with optional shale correction and a combined effective-porosity track."
               aria-label="Enlarge screenshot: Porosity calculation">
               <picture>
-                <source type="image/webp" srcset="assets/img/petroarx-ui/porosity-800.webp 800w, assets/img/petroarx-ui/porosity-1600.webp 1600w" sizes="(min-width: 1240px) 384px, (min-width: 700px) 46vw, 92vw">
-                <img src="assets/img/petroarx-ui/porosity-800.jpg" srcset="assets/img/petroarx-ui/porosity-800.jpg 800w, assets/img/petroarx-ui/porosity-1600.jpg 1600w" sizes="(min-width: 1240px) 384px, (min-width: 700px) 46vw, 92vw" width="800" height="429" loading="lazy" decoding="async" fetchpriority="low" alt="PetroARX porosity calculation tab with matrix and fluid parameter inputs beside gamma ray, density-neutron and effective porosity tracks.">
+                <source type="image/webp"
+                  srcset="assets/img/petroarx-ui/porosity-800.webp 800w, assets/img/petroarx-ui/porosity-1600.webp 1600w"
+                  sizes="(min-width: 1240px) 384px, (min-width: 700px) 46vw, 92vw">
+                <img src="assets/img/petroarx-ui/porosity-800.jpg"
+                  srcset="assets/img/petroarx-ui/porosity-800.jpg 800w, assets/img/petroarx-ui/porosity-1600.jpg 1600w"
+                  sizes="(min-width: 1240px) 384px, (min-width: 700px) 46vw, 92vw" width="800" height="429"
+                  loading="lazy" decoding="async" fetchpriority="low"
+                  alt="PetroARX porosity calculation tab with matrix and fluid parameter inputs beside gamma ray, density-neutron and effective porosity tracks.">
               </picture>
             </button>
             <div class="shot-body">
               <p class="shot-tag">Formation evaluation</p>
               <h3>Porosity calculation</h3>
-              <p>Density, neutron and sonic porosity derived from matrix and fluid properties, with optional shale correction and a combined effective-porosity track.</p>
+              <p>Density, neutron and sonic porosity derived from matrix and fluid properties, with optional shale
+                correction and a combined effective-porosity track.</p>
             </div>
           </article>
           <article class="shot" data-cat="petrophysics">
-            <button class="shot-media" type="button"
-              data-full="assets/img/petroarx-ui/water-saturation-1600.jpg"
-              data-full-webp="assets/img/petroarx-ui/water-saturation-1600.webp"
-              data-title="Water saturation"
+            <button class="shot-media" type="button" data-full="assets/img/petroarx-ui/water-saturation-1600.jpg"
+              data-full-webp="assets/img/petroarx-ui/water-saturation-1600.webp" data-title="Water saturation"
               data-desc="Archie saturation from resistivity and effective porosity with tortuosity, cementation and saturation exponents, plus a data-quality panel that states its own assumptions."
               aria-label="Enlarge screenshot: Water saturation">
               <picture>
-                <source type="image/webp" srcset="assets/img/petroarx-ui/water-saturation-800.webp 800w, assets/img/petroarx-ui/water-saturation-1600.webp 1600w" sizes="(min-width: 1240px) 384px, (min-width: 700px) 46vw, 92vw">
-                <img src="assets/img/petroarx-ui/water-saturation-800.jpg" srcset="assets/img/petroarx-ui/water-saturation-800.jpg 800w, assets/img/petroarx-ui/water-saturation-1600.jpg 1600w" sizes="(min-width: 1240px) 384px, (min-width: 700px) 46vw, 92vw" width="800" height="429" loading="lazy" decoding="async" fetchpriority="low" alt="PetroARX water saturation tab showing Archie parameters, gamma ray, resistivity and saturation tracks, an average Sw of 0.47 and 75 metres of net pay.">
+                <source type="image/webp"
+                  srcset="assets/img/petroarx-ui/water-saturation-800.webp 800w, assets/img/petroarx-ui/water-saturation-1600.webp 1600w"
+                  sizes="(min-width: 1240px) 384px, (min-width: 700px) 46vw, 92vw">
+                <img src="assets/img/petroarx-ui/water-saturation-800.jpg"
+                  srcset="assets/img/petroarx-ui/water-saturation-800.jpg 800w, assets/img/petroarx-ui/water-saturation-1600.jpg 1600w"
+                  sizes="(min-width: 1240px) 384px, (min-width: 700px) 46vw, 92vw" width="800" height="429"
+                  loading="lazy" decoding="async" fetchpriority="low"
+                  alt="PetroARX water saturation tab showing Archie parameters, gamma ray, resistivity and saturation tracks, an average Sw of 0.47 and 75 metres of net pay.">
               </picture>
             </button>
             <div class="shot-body">
               <p class="shot-tag">Formation evaluation</p>
               <h3>Water saturation</h3>
-              <p>Archie saturation from resistivity and effective porosity with tortuosity, cementation and saturation exponents, plus a data-quality panel that states its own assumptions.</p>
+              <p>Archie saturation from resistivity and effective porosity with tortuosity, cementation and saturation
+                exponents, plus a data-quality panel that states its own assumptions.</p>
             </div>
           </article>
           <article class="shot" data-cat="petrophysics">
-            <button class="shot-media" type="button"
-              data-full="assets/img/petroarx-ui/formation-evaluation-1600.jpg"
+            <button class="shot-media" type="button" data-full="assets/img/petroarx-ui/formation-evaluation-1600.jpg"
               data-full-webp="assets/img/petroarx-ui/formation-evaluation-1600.webp"
               data-title="Formation evaluation and net pay"
               data-desc="Gamma ray, shale volume, porosity and saturation computed together over the chosen interval, resolved into a pay-zone summary table and a net-pay flag overview."
               aria-label="Enlarge screenshot: Formation evaluation and net pay">
               <picture>
-                <source type="image/webp" srcset="assets/img/petroarx-ui/formation-evaluation-800.webp 800w, assets/img/petroarx-ui/formation-evaluation-1600.webp 1600w" sizes="(min-width: 1240px) 384px, (min-width: 700px) 46vw, 92vw">
-                <img src="assets/img/petroarx-ui/formation-evaluation-800.jpg" srcset="assets/img/petroarx-ui/formation-evaluation-800.jpg 800w, assets/img/petroarx-ui/formation-evaluation-1600.jpg 1600w" sizes="(min-width: 1240px) 384px, (min-width: 700px) 46vw, 92vw" width="800" height="429" loading="lazy" decoding="async" fetchpriority="low" alt="PetroARX formation evaluation tab with four computed log tracks, a pay summary table and a net pay flag strip across the interval.">
+                <source type="image/webp"
+                  srcset="assets/img/petroarx-ui/formation-evaluation-800.webp 800w, assets/img/petroarx-ui/formation-evaluation-1600.webp 1600w"
+                  sizes="(min-width: 1240px) 384px, (min-width: 700px) 46vw, 92vw">
+                <img src="assets/img/petroarx-ui/formation-evaluation-800.jpg"
+                  srcset="assets/img/petroarx-ui/formation-evaluation-800.jpg 800w, assets/img/petroarx-ui/formation-evaluation-1600.jpg 1600w"
+                  sizes="(min-width: 1240px) 384px, (min-width: 700px) 46vw, 92vw" width="800" height="429"
+                  loading="lazy" decoding="async" fetchpriority="low"
+                  alt="PetroARX formation evaluation tab with four computed log tracks, a pay summary table and a net pay flag strip across the interval.">
               </picture>
             </button>
             <div class="shot-body">
               <p class="shot-tag">Formation evaluation</p>
               <h3>Formation evaluation and net pay</h3>
-              <p>Gamma ray, shale volume, porosity and saturation computed together over the chosen interval, resolved into a pay-zone summary table and a net-pay flag overview.</p>
+              <p>Gamma ray, shale volume, porosity and saturation computed together over the chosen interval, resolved
+                into a pay-zone summary table and a net-pay flag overview.</p>
             </div>
           </article>
           <article class="shot" data-cat="ai">
-            <button class="shot-media" type="button"
-              data-full="assets/img/petroarx-ui/facies-classification-1600.jpg"
-              data-full-webp="assets/img/petroarx-ui/facies-classification-1600.webp"
-              data-title="Facies classification"
+            <button class="shot-media" type="button" data-full="assets/img/petroarx-ui/facies-classification-1600.jpg"
+              data-full-webp="assets/img/petroarx-ui/facies-classification-1600.webp" data-title="Facies classification"
               data-desc="A Random Forest, XGBoost and SVM ensemble across six facies classes, with configurable train/test splits, balanced class weights, early stopping and a live training log."
               aria-label="Enlarge screenshot: Facies classification">
               <picture>
-                <source type="image/webp" srcset="assets/img/petroarx-ui/facies-classification-800.webp 800w, assets/img/petroarx-ui/facies-classification-1600.webp 1600w" sizes="(min-width: 1240px) 384px, (min-width: 700px) 46vw, 92vw">
-                <img src="assets/img/petroarx-ui/facies-classification-800.jpg" srcset="assets/img/petroarx-ui/facies-classification-800.jpg 800w, assets/img/petroarx-ui/facies-classification-1600.jpg 1600w" sizes="(min-width: 1240px) 384px, (min-width: 700px) 46vw, 92vw" width="800" height="429" loading="lazy" decoding="async" fetchpriority="low" alt="PetroARX facies classification window on the model training step, showing training setup controls, a training pipeline table and a running training log.">
+                <source type="image/webp"
+                  srcset="assets/img/petroarx-ui/facies-classification-800.webp 800w, assets/img/petroarx-ui/facies-classification-1600.webp 1600w"
+                  sizes="(min-width: 1240px) 384px, (min-width: 700px) 46vw, 92vw">
+                <img src="assets/img/petroarx-ui/facies-classification-800.jpg"
+                  srcset="assets/img/petroarx-ui/facies-classification-800.jpg 800w, assets/img/petroarx-ui/facies-classification-1600.jpg 1600w"
+                  sizes="(min-width: 1240px) 384px, (min-width: 700px) 46vw, 92vw" width="800" height="429"
+                  loading="lazy" decoding="async" fetchpriority="low"
+                  alt="PetroARX facies classification window on the model training step, showing training setup controls, a training pipeline table and a running training log.">
               </picture>
             </button>
             <div class="shot-body">
               <p class="shot-tag">Machine learning</p>
               <h3>Facies classification</h3>
-              <p>A Random Forest, XGBoost and SVM ensemble across six facies classes, with configurable train/test splits, balanced class weights, early stopping and a live training log.</p>
+              <p>A Random Forest, XGBoost and SVM ensemble across six facies classes, with configurable train/test
+                splits, balanced class weights, early stopping and a live training log.</p>
             </div>
           </article>
           <article class="shot" data-cat="ai">
-            <button class="shot-media" type="button"
-              data-full="assets/img/petroarx-ui/missing-log-prediction-1600.jpg"
+            <button class="shot-media" type="button" data-full="assets/img/petroarx-ui/missing-log-prediction-1600.jpg"
               data-full-webp="assets/img/petroarx-ui/missing-log-prediction-1600.webp"
               data-title="Missing log prediction"
               data-desc="An XGBoost regressor trained on complete wells reconstructs absent curves, reporting actual against predicted tracks, residual analysis and a 95% uncertainty band."
               aria-label="Enlarge screenshot: Missing log prediction">
               <picture>
-                <source type="image/webp" srcset="assets/img/petroarx-ui/missing-log-prediction-800.webp 800w, assets/img/petroarx-ui/missing-log-prediction-1600.webp 1600w" sizes="(min-width: 1240px) 384px, (min-width: 700px) 46vw, 92vw">
-                <img src="assets/img/petroarx-ui/missing-log-prediction-800.jpg" srcset="assets/img/petroarx-ui/missing-log-prediction-800.jpg 800w, assets/img/petroarx-ui/missing-log-prediction-1600.jpg 1600w" sizes="(min-width: 1240px) 384px, (min-width: 700px) 46vw, 92vw" width="800" height="429" loading="lazy" decoding="async" fetchpriority="low" alt="PetroARX missing log prediction window with target log selection, input feature list, model configuration and training progress panels, plus residual and uncertainty plots.">
+                <source type="image/webp"
+                  srcset="assets/img/petroarx-ui/missing-log-prediction-800.webp 800w, assets/img/petroarx-ui/missing-log-prediction-1600.webp 1600w"
+                  sizes="(min-width: 1240px) 384px, (min-width: 700px) 46vw, 92vw">
+                <img src="assets/img/petroarx-ui/missing-log-prediction-800.jpg"
+                  srcset="assets/img/petroarx-ui/missing-log-prediction-800.jpg 800w, assets/img/petroarx-ui/missing-log-prediction-1600.jpg 1600w"
+                  sizes="(min-width: 1240px) 384px, (min-width: 700px) 46vw, 92vw" width="800" height="429"
+                  loading="lazy" decoding="async" fetchpriority="low"
+                  alt="PetroARX missing log prediction window with target log selection, input feature list, model configuration and training progress panels, plus residual and uncertainty plots.">
               </picture>
             </button>
             <div class="shot-body">
               <p class="shot-tag">Machine learning</p>
               <h3>Missing log prediction</h3>
-              <p>An XGBoost regressor trained on complete wells reconstructs absent curves, reporting actual against predicted tracks, residual analysis and a 95% uncertainty band.</p>
+              <p>An XGBoost regressor trained on complete wells reconstructs absent curves, reporting actual against
+                predicted tracks, residual analysis and a 95% uncertainty band.</p>
             </div>
           </article>
           <article class="shot" data-cat="platform">
-            <button class="shot-media" type="button"
-              data-full="assets/img/petroarx-ui/python-console-1600.jpg"
-              data-full-webp="assets/img/petroarx-ui/python-console-1600.webp"
-              data-title="Embedded Python console"
+            <button class="shot-media" type="button" data-full="assets/img/petroarx-ui/python-console-1600.jpg"
+              data-full-webp="assets/img/petroarx-ui/python-console-1600.webp" data-title="Embedded Python console"
               data-desc="The active well is exposed as a DataFrame and a data service, so bespoke calculations run in place against live project data."
               aria-label="Enlarge screenshot: Embedded Python console">
               <picture>
-                <source type="image/webp" srcset="assets/img/petroarx-ui/python-console-800.webp 800w, assets/img/petroarx-ui/python-console-1600.webp 1600w" sizes="(min-width: 1240px) 384px, (min-width: 700px) 46vw, 92vw">
-                <img src="assets/img/petroarx-ui/python-console-800.jpg" srcset="assets/img/petroarx-ui/python-console-800.jpg 800w, assets/img/petroarx-ui/python-console-1600.jpg 1600w" sizes="(min-width: 1240px) 384px, (min-width: 700px) 46vw, 92vw" width="800" height="429" loading="lazy" decoding="async" fetchpriority="low" alt="PetroARX Python script console with an editor holding a sample script and a terminal output pane below it.">
+                <source type="image/webp"
+                  srcset="assets/img/petroarx-ui/python-console-800.webp 800w, assets/img/petroarx-ui/python-console-1600.webp 1600w"
+                  sizes="(min-width: 1240px) 384px, (min-width: 700px) 46vw, 92vw">
+                <img src="assets/img/petroarx-ui/python-console-800.jpg"
+                  srcset="assets/img/petroarx-ui/python-console-800.jpg 800w, assets/img/petroarx-ui/python-console-1600.jpg 1600w"
+                  sizes="(min-width: 1240px) 384px, (min-width: 700px) 46vw, 92vw" width="800" height="429"
+                  loading="lazy" decoding="async" fetchpriority="low"
+                  alt="PetroARX Python script console with an editor holding a sample script and a terminal output pane below it.">
               </picture>
             </button>
             <div class="shot-body">
               <p class="shot-tag">Extensibility</p>
               <h3>Embedded Python console</h3>
-              <p>The active well is exposed as a DataFrame and a data service, so bespoke calculations run in place against live project data.</p>
+              <p>The active well is exposed as a DataFrame and a data service, so bespoke calculations run in place
+                against live project data.</p>
             </div>
           </article>
           <article class="shot" data-cat="platform">
-            <button class="shot-media" type="button"
-              data-full="assets/img/petroarx-ui/about-1600.jpg"
-              data-full-webp="assets/img/petroarx-ui/about-1600.webp"
-              data-title="In-app information center"
+            <button class="shot-media" type="button" data-full="assets/img/petroarx-ui/about-1600.jpg"
+              data-full-webp="assets/img/petroarx-ui/about-1600.webp" data-title="In-app information center"
               data-desc="Workflow guidance, technology notes and keyboard shortcuts, versioned against the build so the documentation cannot drift from the release."
               aria-label="Enlarge screenshot: In-app information center">
               <picture>
-                <source type="image/webp" srcset="assets/img/petroarx-ui/about-800.webp 800w, assets/img/petroarx-ui/about-1600.webp 1600w" sizes="(min-width: 1240px) 384px, (min-width: 700px) 46vw, 92vw">
-                <img src="assets/img/petroarx-ui/about-800.jpg" srcset="assets/img/petroarx-ui/about-800.jpg 800w, assets/img/petroarx-ui/about-1600.jpg 1600w" sizes="(min-width: 1240px) 384px, (min-width: 700px) 46vw, 92vw" width="800" height="429" loading="lazy" decoding="async" fetchpriority="low" alt="PetroARX information center dialog listing core capabilities including well data management, the quality control engine and petrophysical modules.">
+                <source type="image/webp"
+                  srcset="assets/img/petroarx-ui/about-800.webp 800w, assets/img/petroarx-ui/about-1600.webp 1600w"
+                  sizes="(min-width: 1240px) 384px, (min-width: 700px) 46vw, 92vw">
+                <img src="assets/img/petroarx-ui/about-800.jpg"
+                  srcset="assets/img/petroarx-ui/about-800.jpg 800w, assets/img/petroarx-ui/about-1600.jpg 1600w"
+                  sizes="(min-width: 1240px) 384px, (min-width: 700px) 46vw, 92vw" width="800" height="429"
+                  loading="lazy" decoding="async" fetchpriority="low"
+                  alt="PetroARX information center dialog listing core capabilities including well data management, the quality control engine and petrophysical modules.">
               </picture>
             </button>
             <div class="shot-body">
               <p class="shot-tag">Documentation</p>
               <h3>In-app information center</h3>
-              <p>Workflow guidance, technology notes and keyboard shortcuts, versioned against the build so the documentation cannot drift from the release.</p>
+              <p>Workflow guidance, technology notes and keyboard shortcuts, versioned against the build so the
+                documentation cannot drift from the release.</p>
             </div>
           </article>
         </div>
@@ -1356,16 +2174,25 @@
           </p>
           <div class="btn-row">
             <a class="btn btn-primary" href="user-doc.html">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" />
+                <path d="M14 2v6h6" />
+              </svg>
               User guide
             </a>
             <a class="btn btn-ghost" href="https://github.com/Ashraf-ISM/Petrophysics-Gui/tree/Product-Development"
               target="_blank" rel="noopener noreferrer">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.21 11.39.6.11.82-.26.82-.58v-2.23c-3.34.73-4.04-1.42-4.04-1.42-.54-1.38-1.33-1.75-1.33-1.75-1.09-.75.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.49 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 016.01 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.25 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.8 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.82.58A12 12 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.21 11.39.6.11.82-.26.82-.58v-2.23c-3.34.73-4.04-1.42-4.04-1.42-.54-1.38-1.33-1.75-1.33-1.75-1.09-.75.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.49 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 016.01 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.25 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.8 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.82.58A12 12 0 0024 12c0-6.63-5.37-12-12-12z" />
+              </svg>
               Development repo
             </a>
             <a class="btn btn-ghost" href="mailto:ashraf.ism49@gmail.com?subject=PetroARX%20Demo%20Request">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="2" />
+                <path d="M22 6l-10 7L2 6" />
+              </svg>
               Request a demo
             </a>
           </div>
@@ -1497,7 +2324,7 @@
           frame.insertBefore(video, fallback);
           var played = video.play();
           // Autoplay with sound is blocked in most browsers; the controls still work.
-          if (played && typeof played.catch === 'function') { played.catch(function () {}); }
+          if (played && typeof played.catch === 'function') { played.catch(function () { }); }
         }
 
         poster.addEventListener('click', function () {

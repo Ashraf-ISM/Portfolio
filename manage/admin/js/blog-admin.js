@@ -560,7 +560,6 @@
       <a class="doc-brand" href="/">Md Ashraf <span>Ali</span></a>
       <nav class="doc-nav" aria-label="Site">
         <a href="/blog/">Writing</a>
-        <a href="/demo/log-analysis-lab.html">Log Lab</a>
         <a href="/petrophysics_gui.html">PetroARX</a>
         <a href="/" class="home">← Portfolio</a>
       </nav>

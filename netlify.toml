@@ -139,6 +139,11 @@
   to = "/user-doc.html"
   status = 301
 
+[[redirects]]
+  from = "/demo/log-analysis-lab.html"
+  to = "/petrophysics_gui.html"
+  status = 301
+
 # Deploy previews and branch deploys must never be indexed; only the
 # production canonical host may appear in search results.
 [[context.deploy-preview.headers]]
