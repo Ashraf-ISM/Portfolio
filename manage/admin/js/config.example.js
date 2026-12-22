@@ -15,6 +15,7 @@ window.ASHRAF_VAULT_CONFIG = {
   // Storage bucket names (must match schema.sql)
   BUCKET: "vault-files",
   BLOG_BUCKET: "blog-media",
+  LIBRARY_BUCKET: "public-library",
 
   // Soft limits enforced client-side before upload (server-side limits should
   // also be set in Supabase Storage settings for the bucket)
@@ -23,6 +24,10 @@ window.ASHRAF_VAULT_CONFIG = {
   ALLOWED_EXTENSIONS: [
     "pdf","doc","docx","xls","xlsx","ppt","pptx","txt","csv","zip",
     "png","jpg","jpeg","webp"
+  ],
+  ALLOWED_LIBRARY_EXTS: [
+    "pdf","ppt","pptx","doc","docx","xls","xlsx","txt","csv","md",
+    "zip","epub","las","png","jpg","jpeg","webp"
   ],
   ALLOWED_BLOG_IMAGE_EXTS: ["png","jpg","jpeg","webp","gif","avif"],
   ALLOWED_BLOG_VIDEO_EXTS: ["mp4","webm","mov","ogg"]

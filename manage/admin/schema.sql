@@ -269,6 +269,92 @@ create policy "blog_media_delete_own" on storage.objects
   );
 
 -- ============================================================================
+-- 8. PUBLIC LIBRARY DOCUMENTS (Geophysics notes, presentations, books, papers)
+--    Managed in /manage/admin/library.html; published items downloadable at /library/
+-- ============================================================================
+create table if not exists public.library_documents (
+  id             uuid primary key default gen_random_uuid(),
+  user_id        uuid not null references auth.users(id) on delete cascade,
+  title          text not null,
+  description    text not null default '',
+  category       text not null default 'Geophysics Notes',
+  tags           text[] not null default '{}',
+  author_source  text,
+  doc_year       text,
+  file_name      text not null,
+  storage_path   text,
+  file_url       text not null,
+  mime_type      text,
+  file_size      bigint not null default 0,
+  status         text not null default 'published' check (status in ('draft', 'published')),
+  featured       boolean not null default false,
+  published_at   timestamptz,
+  created_at     timestamptz not null default now(),
+  updated_at     timestamptz not null default now()
+);
+
+create index if not exists library_docs_status_pub_idx on public.library_documents (status, published_at desc);
+create index if not exists library_docs_category_idx   on public.library_documents (category, status);
+create index if not exists library_docs_user_idx       on public.library_documents (user_id, updated_at desc);
+
+drop trigger if exists trg_library_documents_updated_at on public.library_documents;
+create trigger trg_library_documents_updated_at
+  before update on public.library_documents
+  for each row execute function public.set_updated_at();
+
+alter table public.library_documents enable row level security;
+
+-- Anyone can browse & download published documents from anywhere
+drop policy if exists "library_select_published" on public.library_documents;
+create policy "library_select_published" on public.library_documents
+  for select using (status = 'published' or auth.uid() = user_id);
+
+-- Only the signed-in owner can upload, edit, publish, or delete documents
+drop policy if exists "library_insert_own" on public.library_documents;
+create policy "library_insert_own" on public.library_documents
+  for insert with check (auth.uid() = user_id);
+
+drop policy if exists "library_update_own" on public.library_documents;
+create policy "library_update_own" on public.library_documents
+  for update using (auth.uid() = user_id) with check (auth.uid() = user_id);
+
+drop policy if exists "library_delete_own" on public.library_documents;
+create policy "library_delete_own" on public.library_documents
+  for delete using (auth.uid() = user_id);
+
+-- ============================================================================
+-- 9. PUBLIC LIBRARY STORAGE BUCKET (public download from anywhere; owner write)
+-- ============================================================================
+insert into storage.buckets (id, name, public)
+values ('public-library', 'public-library', true)
+on conflict (id) do update set public = true;
+
+drop policy if exists "public_library_read" on storage.objects;
+create policy "public_library_read" on storage.objects
+  for select using (bucket_id = 'public-library');
+
+drop policy if exists "public_library_insert_own" on storage.objects;
+create policy "public_library_insert_own" on storage.objects
+  for insert with check (
+    bucket_id = 'public-library'
+    and auth.uid()::text = (storage.foldername(name))[1]
+  );
+
+drop policy if exists "public_library_update_own" on storage.objects;
+create policy "public_library_update_own" on storage.objects
+  for update using (
+    bucket_id = 'public-library'
+    and auth.uid()::text = (storage.foldername(name))[1]
+  );
+
+drop policy if exists "public_library_delete_own" on storage.objects;
+create policy "public_library_delete_own" on storage.objects
+  for delete using (
+    bucket_id = 'public-library'
+    and auth.uid()::text = (storage.foldername(name))[1]
+  );
+
+-- ============================================================================
 -- Done. Next steps live in README-ADMIN.md:
 --   1. Enable Email auth provider, create your one admin account.
 --   2. Copy your Project URL + anon key into admin/js/config.js (gitignored).
